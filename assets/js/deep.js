@@ -12,8 +12,17 @@
   const monthKey = d => d.slice(0, 7);
   const yearMode = D => D.step === "year";
   const keyOf = (D, d) => yearMode(D) ? d.slice(0, 4) : d.slice(0, 7);
+  /* phase mode (step: "phase"): D.phases = [{ key, label, short, from: "YYYY-MM-DD", to: "YYYY-MM-DD" }], for short events told in named stages */
+  const phaseMode = D => D.step === "phase";
+  const phaseIndex = (D, d) => D.phases.findIndex(p => d >= p.from && d <= p.to);
   function steps(D) {
     const out = [];
+    if (phaseMode(D)) {
+      D.phases.forEach(p => out.push({ key: p.key, label: p.label }));
+      if (D.incidents.some(i => i.d > D.phases[D.phases.length - 1].to)) out.push({ key: "after", label: D.afterLabel || "Afterwards" });
+      if (D.incidents.some(i => i.d < D.phases[0].from)) out.unshift({ key: "before", label: D.beforeLabel || "Before" });
+      return out;
+    }
     if (yearMode(D)) { for (let y = +D.start; y <= +D.end; y++) out.push({ key: String(y), label: String(y) }); }
     else { let [y, m] = D.start.split("-").map(Number); const [ey, em] = D.end.split("-").map(Number);
       while (y < ey || (y === ey && m <= em)) { out.push({ key: `${y}-${String(m).padStart(2, "0")}`, label: `${MONTHS[m - 1]} ${y}` }); m++; if (m > 12) { m = 1; y++; } } }
@@ -21,7 +30,9 @@
     if (D.incidents.some(i => keyOf(D, i.d) < D.start)) out.unshift({ key: "before", label: D.beforeLabel || "Before" });
     return out;
   }
-  const stepOf = (D, st, inc) => { const k = keyOf(D, inc.d); if (k > D.end) return st.length - 1; if (k < D.start) return 0; const i = st.findIndex(s => s.key === k); return i < 0 ? 0 : i; };
+  const stepOf = (D, st, inc) => {
+    if (phaseMode(D)) { const i = phaseIndex(D, inc.d), b = st[0].key === "before" ? 1 : 0; if (i >= 0) return i + b; return inc.d < D.phases[0].from ? 0 : st.length - 1; }
+    const k = keyOf(D, inc.d); if (k > D.end) return st.length - 1; if (k < D.start) return 0; const i = st.findIndex(s => s.key === k); return i < 0 ? 0 : i; };
   const fig = (k, w, cls = "") => { const m = MEDIA[k]; if (!m) return ""; return `<figure class="dp-fig ${cls}"><a href="${fileUrl(m.f)}" target="_blank" rel="noopener"><img loading="lazy" src="${fileUrl(m.f, w)}" alt="${esc(m.cap)}"></a><figcaption>${esc(m.cap)} <span class="credit">${credit(m)}</span></figcaption></figure>`; };
   const srcLinks = s => { const L = (s || []).filter(([, u]) => u); return L.length ? `<span class="dp-srcs">${L.map(([l, u], k) => `<a href="${u}" target="_blank" rel="noopener" title="${esc(l)}">${L.length > 1 ? `Source ${k + 1}` : "Source"} ↗</a>`).join("")}</span>` : ""; };
 
@@ -39,8 +50,27 @@
   }
 
   /* ---------- time scale: dates to positions on a continuous timeline ---------- */
+  const dnum = d => Date.UTC(...String(d).split("-").map((v, k) => k === 1 ? +v - 1 : +v)) / 864e5;
+  function phaseScale(D, incs) {
+    const P = D.phases, s0 = dnum(P[0].from), s1 = dnum(P[P.length - 1].to) + 1;
+    const before = incs.filter(i => dnum(i.d) < s0), after = incs.filter(i => dnum(i.d) >= s1);
+    const L = before.length ? 0.08 : 0, R = after.length ? 0.92 : 1, pos = new Map();
+    before.forEach((i, k) => pos.set(i.id, (k + 1) / (before.length + 1) * L));
+    after.forEach((i, k) => pos.set(i.id, R + (k + 1) / (after.length + 1) * (1 - R)));
+    incs.forEach(i => { if (!pos.has(i.id)) pos.set(i.id, L + (dnum(i.d) + 0.5 - s0) / (s1 - s0) * (R - L)); });
+    const label = f => {
+      if (f < L) return D.beforeLabel || "Before";
+      if (f > R) return D.afterLabel || "Afterwards";
+      const t = s0 + (f - L) / (R - L || 1) * (s1 - s0);
+      const p = P.find(p => t >= dnum(p.from) && t < dnum(p.to) + 1) || P[P.length - 1];
+      return p.label;
+    };
+    const ticks = P.slice(1).map(p => ({ f: L + (dnum(p.from) - s0) / (s1 - s0) * (R - L), t: p.short || p.label })).filter(t => t.f - L > 0.05 && R - t.f > 0.05);
+    return { pos, label, ticks, L, R, startLabel: P[0].short || P[0].label, endLabel: P[P.length - 1].short || P[P.length - 1].label };
+  }
   const tnum = d => { const [y, m = 1, dd = 1] = String(d).split("-").map(Number); return y + (m - 1) / 12 + (dd - 1) / 365; };
   function scale(D, incs) {
+    if (phaseMode(D)) return phaseScale(D, incs);
     const s0 = yearMode(D) ? +D.start : tnum(D.start + "-01"), s1 = yearMode(D) ? +D.end + 1 : tnum(D.end + "-01") + 1 / 12;
     const before = incs.filter(i => tnum(i.d) < s0), after = incs.filter(i => tnum(i.d) >= s1);
     const L = before.length ? 0.08 : 0, R = after.length ? 0.92 : 1;
@@ -378,7 +408,7 @@
     return `<article class="ex-card dp-excard">
       <div class="ex-img" style="${h ? `background-image:url('${fileUrl(h.f, 600)}')` : ""}"><span class="mo-yrs notranslate">${esc(D.years)}</span></div>
       <div class="ex-body"><h3>${esc(D.title)}</h3><p>${esc(D.teaser)}</p>
-        <div class="ex-btns"><button type="button" class="btn-play" data-go="deep/${D.id}">Open the map · ${D.incidents.length} events</button></div></div>
+        <div class="ex-btns"><button type="button" class="btn-play" data-go="deep/${D.id}">Open the map · ${D.n || D.incidents.length} events</button></div></div>
     </article>`;
   }).join("");
   if (ex) ex.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));

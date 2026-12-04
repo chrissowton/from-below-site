@@ -77,7 +77,7 @@ Aim to check a batch of stories each week, starting with those used in Pathways,
 
 ## Adding a primary source or a quotation
 
-In `data/primary-1.js` (or a new `data/primary-2.js`, added to `index.html` after `primary-1.js`), add an entry under the story's id:
+In `data/primary-1.js` (or a new `data/primary-2.js`, listed in `tools/scripts.txt` after `primary-1.js`), add an entry under the story's id:
 
 ```js
 peterloo: {
@@ -92,7 +92,7 @@ peterloo: {
 
 ## Running it
 
-It is a static site with no build step needed to view it. Open `index.html` in a browser, or publish with **GitHub Pages**:
+It is a static site. `node tools/build.js` builds the story pages and bundles the data files listed in `tools/scripts.txt` into two files in `assets/bundle/`: a small *core* file (everything the map and home page need) that loads first, and a *full* file (the stories' full text, the Library and the deep dives) that loads in the background. Pages other than the home map wait for the full file. The GitHub workflow runs the build on every push; run it yourself after editing data if you want to view the site locally. Open `index.html` in a browser, or publish with **GitHub Pages**:
 
 1. Upload the **contents** of this folder (so that `index.html` is at the top level of the repository, not inside a subfolder).
 2. Go to **Settings → Pages** and set **Source** to **GitHub Actions** (see *Automatic checks and publishing* above). If you prefer, *Deploy from a branch* (`main`, `/ (root)`) also works, but then you must run `node tools/build.js` yourself after changing stories.
@@ -107,7 +107,7 @@ Copy an existing entry in `data/moments.js`, `data/threads.js` or `data/pathways
 
 ## Adding a new event
 
-Add an object to one of the files in `data/` (or create a new `data/events-76.js` and add a `<script>` tag for it in `index.html`). New images go in `data/media-38.js` (or a new media file). Copy an existing event as a template. Fields:
+Add an object to one of the files in `data/` (or create a new `data/events-90.js` and add a line for it to `tools/scripts.txt`). New images go in `data/media-38.js` (or a new media file). Copy an existing event as a template. Fields:
 
 | Field | What it is |
 |---|---|

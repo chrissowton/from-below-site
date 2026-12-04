@@ -1,0 +1,13 @@
+/* Media for six new stories (2026-12-04, batch 4): Tonypandy, Pentrich, Nat Turner, the Veracruz tenant strike, Clay Cross, the Co-op City rent strike. Licences checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  tpShops: { f: "Tonypandy Riots 1910.jpeg", cap: "Tonypandy residents in front of the shops boarded up after the rioting of 8 November 1910.", by: "Unknown photographer", lic: "Public domain" },
+  tpPolice: { f: "Tonypandy riots 1.jpeg", cap: "Police block a street in the Rhondda during the Cambrian Combine dispute, 1910–11.", by: "Unknown photographer", lic: "Public domain" },
+  peWhiteHorse: { f: "Paul Hardy - The Nottingham Captain and the agitators at the White Horse, AD 1817.jpg", cap: "'The Nottingham Captain and the agitators at the White Horse, AD 1817': Jeremiah Brandreth at the Pentrich inn, imagined by Paul Hardy about 1909.", by: "Paul Hardy", lic: "Public domain" },
+  pePlaque: { f: "Pentrich Revolution plaque - geograph.org.uk - 1278348.jpg", cap: "One of the plaques marking the sites of the Pentrich Revolution of 1817.", by: "Alan Murray-Rust", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  ntCapture: { f: "Nat Turner captured.jpg", cap: "The discovery of Nat Turner by Benjamin Phipps, 30 October 1831, in a wood engraving.", by: "William Henry Shelton", lic: "Public domain" },
+  vcHuaca: { f: "Barrio la Huaca.jpg", cap: "La Huaca, the old working-class barrio of Veracruz where the tenant strike began in 1922, photographed in 2018.", by: "Ashley Celic Garcia Leyte", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  vcTejeda: { f: "General Adalberto Tejeda, Gobernador de Veracruz croop.jpg", cap: "Adalberto Tejeda, governor of Veracruz, who released the jailed tenant strikers in 1923. Photographed in 1931.", by: "Mayorga", lic: "Public domain" },
+  ccxMarket: { f: "Market Street, Clay Cross - geograph.org.uk - 878877.jpg", cap: "Market Street, Clay Cross, Derbyshire, in 2008.", by: "Stephen McKay", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  coTowers: { f: "APARTMENTS OF \"CO-OP CITY,\" A VAST HOUSING DEVELOPMENT IN THE BRONX, NOT FAR FROM PELHAM. THESE BUILDINGS STAND ON... - NARA - 549766.jpg", cap: "The towers of Co-op City in the Bronx in March 1973, the year building was finished. US National Archives.", by: "Gary Miller", lic: "Public domain" },
+  coToday: { f: "Co-op City from NE Thruway jeh.jpg", cap: "Co-op City from the New England Thruway, 2019.", by: "Jim Henderson", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" }
+});

@@ -88,14 +88,14 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "kinder" }, { id: "wavehill" }, { id: "chipko" },
-    { name: "The Putney Debates (1647)", text: "Debates in the New Model Army in which Levellers argued for a vote for ordinary men.", url: "https://en.wikipedia.org/w/index.php?search=Putney+Debates" },
-    { name: "The Peasants' Revolt (1381)", text: "A rising against serfdom and the poll tax, associated with the preacher John Ball.", url: "https://en.wikipedia.org/w/index.php?search=Peasants%27+Revolt" },
-    { name: "The Land Is Ours (1995– )", text: "A British land rights campaign that has staged occupations, including on St George's Hill.", url: "https://en.wikipedia.org/w/index.php?search=The+Land+Is+Ours" }
+    { name: "The Putney Debates (1647)", text: "Debates in the New Model Army in which Levellers argued for a vote for ordinary men.", url: "https://en.wikipedia.org/wiki/Putney_Debates" },
+    { name: "The Peasants' Revolt (1381)", text: "A rising against serfdom and the poll tax, associated with the preacher John Ball.", url: "https://en.wikipedia.org/wiki/Peasants'_Revolt" },
+    { name: "The Land Is Ours (1995– )", text: "A British land rights campaign that has staged occupations, including on St George's Hill.", url: "https://en.wikipedia.org/wiki/The_Land_is_Ours" }
   ],
   more: [
     ["read", "Christopher Hill — <em>The World Turned Upside Down</em> (1972)", ""],
     ["read", "John Gurney — <em>Gerrard Winstanley: The Digger's Life and Legacy</em> (2013)", ""],
-    ["read", "Gerrard Winstanley — <em>The True Levellers Standard Advanced</em> (1649)", "https://en.wikisource.org/w/index.php?search=True+Levellers+Standard+Advanced"],
+    ["read", "Gerrard Winstanley — <em>The True Levellers Standard Advanced</em> (1649)", "https://en.wikisource.org/wiki/The_True_Levellers_Standard_Advanced"],
     ["watch", "<em>Winstanley</em> (1975), directed by Kevin Brownlow and Andrew Mollo", ""],
     ["listen", "Leon Rosselson — 'The World Turned Upside Down' (1975)", ""],
     ["online", "Wikipedia: Diggers", "https://en.wikipedia.org/wiki/Diggers"]
@@ -189,8 +189,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "aba" },
-    { name: "The siege of La Paz (1781)", text: "Túpac Katari and Bartolina Sisa's Aymara rising, closely linked to Túpac Amaru's rebellion.", url: "https://en.wikipedia.org/w/index.php?search=Siege+of+La+Paz+1781" },
-    { name: "The Comunero Revolution, New Granada (1781)", text: "A tax revolt in present-day Colombia in the same year.", url: "https://en.wikipedia.org/w/index.php?search=Revolt+of+the+Comuneros+New+Granada" }
+    { name: "The siege of La Paz (1781)", text: "Túpac Katari and Bartolina Sisa's Aymara rising, closely linked to Túpac Amaru's rebellion.", url: "https://en.wikipedia.org/wiki/Siege_of_La_Paz" },
+    { name: "The Comunero Revolution, New Granada (1781)", text: "A tax revolt in present-day Colombia in the same year.", url: "https://en.wikipedia.org/wiki/Revolt_of_the_Comuneros_(New_Granada)" }
   ],
   more: [
     ["read", "Charles F. Walker — <em>The Tupac Amaru Rebellion</em> (2014)", ""],
@@ -285,8 +285,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "soweto" }, { id: "nzvote" },
-    { name: "The Māori Language Petition (1972)", text: "More than 30,000 signatures calling for te reo Māori to be taught in schools.", url: "https://en.wikipedia.org/w/index.php?search=M%C4%81ori+language+petition" },
-    { name: "Trefechan Bridge protest (1963)", text: "The first direct action by the Welsh Language Society, which blocked a bridge in Aberystwyth.", url: "https://en.wikipedia.org/w/index.php?search=Cymdeithas+yr+Iaith+Trefechan+Bridge" }
+    { name: "The Māori Language Petition (1972)", text: "More than 30,000 signatures calling for te reo Māori to be taught in schools.", url: "https://en.wikipedia.org/wiki/M%C4%81ori_language_revival" },
+    { name: "Trefechan Bridge protest (1963)", text: "The first direct action by the Welsh Language Society, which blocked a bridge in Aberystwyth.", url: "https://en.wikipedia.org/wiki/Welsh_Language_Society" }
   ],
   more: [
     ["online", "Banglapedia: Language Movement", "https://en.banglapedia.org/index.php?search=Language+Movement"],
@@ -385,8 +385,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "bengali" }, { id: "diggers" },
-    { name: "The trial of Galileo (1633)", text: "The Roman Inquisition's condemnation of Galileo for supporting the theory that the Earth moves around the Sun.", url: "https://en.wikipedia.org/w/index.php?search=Galileo+affair" },
-    { name: "Kitzmiller v. Dover (2005)", text: "A US federal court ruled that teaching 'intelligent design' in public schools was unconstitutional.", url: "https://en.wikipedia.org/w/index.php?search=Kitzmiller+v.+Dover" }
+    { name: "The trial of Galileo (1633)", text: "The Roman Inquisition's condemnation of Galileo for supporting the theory that the Earth moves around the Sun.", url: "https://en.wikipedia.org/wiki/Galileo_affair" },
+    { name: "Kitzmiller v. Dover (2005)", text: "A US federal court ruled that teaching 'intelligent design' in public schools was unconstitutional.", url: "https://en.wikipedia.org/wiki/Kitzmiller_v._Dover_Area_School_District" }
   ],
   more: [
     ["read", "Edward J. Larson — <em>Summer for the Gods</em> (1997)", ""],
@@ -481,8 +481,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "diggers" }, { id: "chipko" }, { id: "wavehill" },
-    { name: "The Land Reform (Scotland) Act 2003", text: "Legislation that created one of the most extensive rights of responsible access to land in Europe.", url: "https://en.wikipedia.org/w/index.php?search=Land+Reform+%28Scotland%29+Act+2003" },
-    { name: "Dartmoor wild camping case (2023)", text: "A legal battle over the right to camp on Dartmoor, which prompted large protest walks.", url: "https://en.wikipedia.org/w/index.php?search=Dartmoor+wild+camping+court+case" }
+    { name: "The Land Reform (Scotland) Act 2003", text: "Legislation that created one of the most extensive rights of responsible access to land in Europe.", url: "https://en.wikipedia.org/wiki/Land_Reform_(Scotland)_Act_2003" },
+    { name: "Dartmoor wild camping case (2023)", text: "A legal battle over the right to camp on Dartmoor, which prompted large protest walks.", url: "https://en.wikipedia.org/wiki/Dartmoor" }
   ],
   more: [
     ["read", "Tom Stephenson — <em>Forbidden Land</em> (1989)", ""],

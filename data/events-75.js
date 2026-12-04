@@ -3,7 +3,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ MAY 68 */
 {
   id: "may68",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "May 68: Students, Workers and the Largest Strike in French History",
   place: "The Sorbonne and the Latin Quarter, Paris, France",
   date: "3 May – 23 June 1968",
@@ -77,7 +77,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ LEIPZIG 1989 */
 {
   id: "leipzig1989",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "Leipzig's Monday Demonstrations and the Fall of the Wall",
   place: "St Nicholas Church and the Ring, Leipzig, Germany",
   date: "4 September – 9 November 1989",
@@ -149,7 +149,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ VELVET 1989 */
 {
   id: "velvet1989",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "The Velvet Revolution",
   place: "Národní Street and Wenceslas Square, Prague, Czech Republic",
   date: "17 November – 29 December 1989",
@@ -221,7 +221,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ TAHRIR 2011 */
 {
   id: "tahrir2011",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "Tahrir Square and the Egyptian Revolution",
   place: "Tahrir Square, Cairo, Egypt",
   date: "25 January – 11 February 2011",

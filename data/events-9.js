@@ -95,8 +95,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "egypt1919" }, { id: "maumau" }, { id: "iquique" },
-    { name: "The Thiaroye massacre (1944)", text: "French troops killed West African soldiers demanding their back pay in Senegal.", url: "https://en.wikipedia.org/w/index.php?search=Thiaroye+massacre" },
-    { name: "The Paris massacre of 1961", text: "Police killed Algerian demonstrators in Paris during the Algerian War.", url: "https://en.wikipedia.org/w/index.php?search=Paris+massacre+of+1961" }
+    { name: "The Thiaroye massacre (1944)", text: "French troops killed West African soldiers demanding their back pay in Senegal.", url: "https://en.wikipedia.org/wiki/Thiaroye_massacre" },
+    { name: "The Paris massacre of 1961", text: "Police killed Algerian demonstrators in Paris during the Algerian War.", url: "https://en.wikipedia.org/wiki/1961_Paris_massacre" }
   ],
   more: [
     ["read", "Alistair Horne — <em>A Savage War of Peace: Algeria 1954–1962</em> (1977)", ""],
@@ -196,8 +196,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "iquique" }, { id: "grunwick" }, { id: "ghana" },
-    { name: "The Mombasa general strike (1947)", text: "A general strike by African workers in colonial Kenya.", url: "https://en.wikipedia.org/w/index.php?search=Mombasa+general+strike+1947" },
-    { name: "The Nigerian general strike (1945)", text: "A strike of 30,000 workers that helped build the Nigerian nationalist movement.", url: "https://en.wikipedia.org/w/index.php?search=1945+Nigerian+general+strike" }
+    { id: "mombasa1947" },
+    { name: "The Nigerian general strike (1945)", text: "A strike of 30,000 workers that helped build the Nigerian nationalist movement.", url: "https://en.wikipedia.org/wiki/1945_Nigerian_general_strike" }
   ],
   more: [
     ["read", "Ousmane Sembène — <em>God's Bits of Wood</em> (novel, 1960)", ""],
@@ -289,8 +289,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "ayala" }, { id: "cochabamba" }, { id: "standingrock" },
-    { name: "The Battle of Seattle (1999)", text: "Mass protests against the World Trade Organization, inspired in part by the Zapatistas.", url: "https://en.wikipedia.org/w/index.php?search=1999+Seattle+WTO+protests" },
-    { name: "The Cherán uprising (2011)", text: "An Indigenous Purépecha town in Mexico that expelled loggers and cartels and governs itself.", url: "https://en.wikipedia.org/w/index.php?search=Cher%C3%A1n" }
+    { name: "The Battle of Seattle (1999)", text: "Mass protests against the World Trade Organization, inspired in part by the Zapatistas.", url: "https://en.wikipedia.org/wiki/1999_Seattle_WTO_protests" },
+    { name: "The Cherán uprising (2011)", text: "An Indigenous Purépecha town in Mexico that expelled loggers and cartels and governs itself.", url: "https://en.wikipedia.org/wiki/Cher%C3%A1n" }
   ],
   more: [
     ["read", "Subcomandante Marcos — <em>Our Word Is Our Weapon</em> (2001)", ""],
@@ -384,8 +384,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "zapatistas" }, { id: "standingrock" }, { id: "chipko" },
-    { name: "Irish water charges protests (2014–16)", text: "Mass protests against new domestic water charges in Ireland.", url: "https://en.wikipedia.org/w/index.php?search=Water+protests+in+Ireland" },
-    { name: "The Bolivian Gas War (2003)", text: "Protests over the export of natural gas that brought down a president.", url: "https://en.wikipedia.org/w/index.php?search=Bolivian+gas+conflict" }
+    { name: "Irish water charges protests (2014–16)", text: "Mass protests against new domestic water charges in Ireland.", url: "https://en.wikipedia.org/wiki/Right2Water" },
+    { name: "The Bolivian Gas War (2003)", text: "Protests over the export of natural gas that brought down a president.", url: "https://en.wikipedia.org/wiki/Bolivian_gas_war" }
   ],
   more: [
     ["read", "Oscar Olivera — <em>¡Cochabamba! Water War in Bolivia</em> (2004)", ""],
@@ -481,8 +481,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "greenham" }, { id: "plazademayo" }, { id: "peoplepower" },
-    { name: "Women's peace movement in Northern Ireland (1976)", text: "Mass peace marches led by women, whose leaders won the Nobel Peace Prize.", url: "https://en.wikipedia.org/w/index.php?search=Community+of+Peace+People" },
-    { name: "Women in Black (1988– )", text: "An international network of women holding silent vigils against war.", url: "https://en.wikipedia.org/w/index.php?search=Women+in+Black" }
+    { name: "Women's peace movement in Northern Ireland (1976)", text: "Mass peace marches led by women, whose leaders won the Nobel Peace Prize.", url: "https://en.wikipedia.org/wiki/Betty_Williams" },
+    { name: "Women in Black (1988– )", text: "An international network of women holding silent vigils against war.", url: "https://en.wikipedia.org/wiki/Women_in_Black" }
   ],
   more: [
     ["watch", "<em>Pray the Devil Back to Hell</em> (2008), directed by Gini Reticker", ""],
@@ -576,8 +576,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "egypt1919" }, { id: "peoplepower" }, { id: "solidarity" },
-    { name: "The Egyptian revolution of 2011", text: "Eighteen days of protest in Tahrir Square that ended the rule of Hosni Mubarak.", url: "https://en.wikipedia.org/w/index.php?search=Egyptian+revolution+of+2011" },
-    { name: "The Sudanese revolution (2018–19)", text: "Mass protests that brought down Omar al-Bashir.", url: "https://en.wikipedia.org/w/index.php?search=Sudanese+revolution" }
+    { name: "The Egyptian revolution of 2011", text: "Eighteen days of protest in Tahrir Square that ended the rule of Hosni Mubarak.", url: "https://en.wikipedia.org/wiki/2011_Egyptian_revolution" },
+    { name: "The Sudanese revolution (2018–19)", text: "Mass protests that brought down Omar al-Bashir.", url: "https://en.wikipedia.org/wiki/Sudanese_revolution" }
   ],
   more: [
     ["read", "Safwan M. Masri — <em>Tunisia: An Arab Anomaly</em> (2017)", ""],

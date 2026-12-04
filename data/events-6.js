@@ -88,13 +88,13 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "diggers" }, { id: "putney" }, { id: "tolpuddle" },
-    { name: "The German Peasants' War (1524–25)", text: "The largest popular uprising in Europe before the French Revolution.", url: "https://en.wikipedia.org/w/index.php?search=German+Peasants%27+War" },
-    { name: "The Poll Tax riots (1990)", text: "Mass protests against the Community Charge in Britain.", url: "https://en.wikipedia.org/w/index.php?search=Poll+tax+riots" }
+    { name: "The German Peasants' War (1524–25)", text: "The largest popular uprising in Europe before the French Revolution.", url: "https://en.wikipedia.org/wiki/German_Peasants'_War" },
+    { name: "The Poll Tax riots (1990)", text: "Mass protests against the Community Charge in Britain.", url: "https://en.wikipedia.org/wiki/Poll_tax_riots" }
   ],
   more: [
     ["read", "Juliet Barker — <em>England, Arise</em> (2014)", ""],
     ["read", "R.B. Dobson (ed.) — <em>The Peasants' Revolt of 1381</em> (sources in translation)", ""],
-    ["read", "William Morris — <em>A Dream of John Ball</em> (1888)", "https://en.wikisource.org/w/index.php?search=A+Dream+of+John+Ball"],
+    ["read", "William Morris — <em>A Dream of John Ball</em> (1888)", "https://en.wikipedia.org/wiki/A_Dream_of_John_Ball"],
     ["online", "Wikipedia: Peasants' Revolt", "https://en.wikipedia.org/wiki/Peasants%27_Revolt"]
   ]
 },
@@ -181,7 +181,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "diggers" }, { id: "peterloo" }, { id: "peasants" },
-    { name: "Chartism (1838–1857)", text: "A mass movement for the People's Charter, including votes for all men.", url: "https://en.wikipedia.org/w/index.php?search=Chartism" }
+    { name: "Chartism (1838–1857)", text: "A mass movement for the People's Charter, including votes for all men.", url: "https://en.wikipedia.org/wiki/Chartism" }
   ],
   more: [
     ["visit", "St Mary's Church, Putney — exhibition on the Putney Debates", ""],
@@ -278,7 +278,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "glasgow" }, { id: "wavehill" }, { id: "diggers" },
-    { name: "The Highland Land League (1880s)", text: "Scottish crofters' campaign for land rights, inspired by the Irish example.", url: "https://en.wikipedia.org/w/index.php?search=Highland+Land+League" }
+    { name: "The Highland Land League (1880s)", text: "Scottish crofters' campaign for land rights, inspired by the Irish example.", url: "https://en.wikipedia.org/wiki/Highland_Land_League" }
   ],
   more: [
     ["read", "Michael Davitt — <em>The Fall of Feudalism in Ireland</em> (1904)", ""],
@@ -372,7 +372,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "landwar" }, { id: "iceland" }, { id: "matchwomen" },
-    { name: "The St Pancras rent strike (1960)", text: "Council tenants in London resisted rent increases and evictions.", url: "https://en.wikipedia.org/w/index.php?search=St+Pancras+rent+strike" }
+    { id: "stpancras1960" }
   ],
   more: [
     ["read", "Joseph Melling — <em>Rent Strikes</em> (1983)", ""],
@@ -463,7 +463,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "saltmarch" }, { id: "maumau" }, { id: "aba" },
-    { name: "The Accra riots (1948)", text: "Riots that followed the police shooting of ex-servicemen, which set the independence movement in motion.", url: "https://en.wikipedia.org/w/index.php?search=1948+Accra+riots" }
+    { name: "The Accra riots (1948)", text: "Riots that followed the police shooting of ex-servicemen, which set the independence movement in motion.", url: "https://en.wikipedia.org/wiki/1948_Accra_riots" }
   ],
   more: [
     ["read", "Kwame Nkrumah — <em>Ghana: The Autobiography of Kwame Nkrumah</em> (1957)", ""],
@@ -562,8 +562,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "ghana" }, { id: "aba" },
-    { name: "The Algerian War of Independence (1954–62)", text: "A war of decolonisation against France, also marked by torture and mass violence.", url: "https://en.wikipedia.org/w/index.php?search=Algerian+War" },
-    { name: "The Malayan Emergency (1948–60)", text: "A British counter-insurgency campaign whose methods were applied in Kenya.", url: "https://en.wikipedia.org/w/index.php?search=Malayan+Emergency" }
+    { name: "The Algerian War of Independence (1954–62)", text: "A war of decolonisation against France, also marked by torture and mass violence.", url: "https://en.wikipedia.org/wiki/Algerian_War" },
+    { name: "The Malayan Emergency (1948–60)", text: "A British counter-insurgency campaign whose methods were applied in Kenya.", url: "https://en.wikipedia.org/wiki/Malayan_Emergency" }
   ],
   more: [
     ["read", "David Anderson — <em>Histories of the Hanged</em> (2005)", ""],
@@ -653,7 +653,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "bengali" }, { id: "maoripetition" },
-    { name: "The Irish language revival", text: "Campaigns since the late nineteenth century to restore Irish as a spoken language.", url: "https://en.wikipedia.org/w/index.php?search=Irish+language+revival" }
+    { name: "The Irish language revival", text: "Campaigns since the late nineteenth century to restore Irish as a spoken language.", url: "https://en.wikipedia.org/wiki/Gaelic_revival" }
   ],
   more: [
     ["online", "Cymdeithas yr Iaith (official website)", "https://cymdeithas.cymru/"],

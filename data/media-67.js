@@ -1,0 +1,15 @@
+/* Media for six new stories (2026-12-04, batch 2): the Mangrove Nine, Bristol 1831, George Square 1919, Jarrow, Masaniello, Nanny of the Maroons. Licences checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  mgPlaque: { f: "Frank Gilbert Crichlow plaque.jpg", cap: "The blue plaque to Frank Crichlow at the former site of the Mangrove restaurant, All Saints Road, Notting Hill, unveiled in 2011.", by: "Megalit", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  brQueenSquare: { f: "Queens square on the night of 30 October 1831.jpg", cap: "Queen Square, Bristol, on the night of 30 October 1831, painted by William James Müller, who watched the fires.", by: "William James Müller", lic: "Public domain" },
+  brMansionHouse: { f: "William James Müller (1812-1845) - Bristol Riots, The Burning of the Mansion House, Queen Square - M4123 - Bristol City Museum ^ Art Gallery.jpg", cap: "The burning of the Mansion House in Queen Square, 1831. W. J. Müller, Bristol Museum and Art Gallery.", by: "William James Müller", lic: "Public domain" },
+  brBishopsPalace: { f: "William James Müller (1812-1845) - Bristol Riots, The Burning of the Bishop's Palace - M4122 - Bristol City Museum ^ Art Gallery.jpg", cap: "The burning of the Bishop's Palace, Bristol, 1831. W. J. Müller, Bristol Museum and Art Gallery.", by: "William James Müller", lic: "Public domain" },
+  gsBatonCharge: { f: "George Square after police baton charge on Bloody Friday.jpg", cap: "George Square, Glasgow, after the police baton charge on 'Bloody Friday', 31 January 1919.", by: "Unknown photographer", lic: "Public domain" },
+  gsTanks: { f: "Tanks in the Cattle Market in Glasgow.jpg", cap: "Tanks and soldiers in the Cattle Market, Glasgow, on 4 February 1919 — after the rioting was over.", by: "Unknown photographer", lic: "Public domain" },
+  jwMarchers: { f: "Jarrow Marchers en route to London (3084877308).jpg", cap: "The Jarrow marchers on the road to London, October 1936.", by: "Unknown photographer (National Media Museum)", lic: "No known copyright restrictions" },
+  jwWilkinson: { f: "Ellen Cicely Wilkinson.jpg", cap: "Ellen Wilkinson, MP for Jarrow from 1935, photographed by Bassano in 1924.", by: "Bassano Ltd", lic: "Public domain" },
+  jwStatue: { f: "The Jarrow Crusaders in Jarrow - geograph.org.uk - 1393437.jpg", cap: "A memorial to the Jarrow Crusaders in Jarrow.", by: "Vin Mullen", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  msMercato: { f: "Domenico Gargiulo - Piazza del Mercato during the Revolt of Masaniello.jpg", cap: "The Piazza del Mercato in Naples during the revolt of Masaniello, painted by Domenico Gargiulo a few years later.", by: "Domenico Gargiulo", lic: "Public domain" },
+  msPortrait: { f: "Onofrio Palumbo - Masaniello.jpg", cap: "Probably a portrait of Masaniello, attributed to Onofrio Palumbo, around 1647.", by: "Attributed to Onofrio Palumbo", lic: "Public domain" },
+  mrBlueMountains: { f: "Blue Mountains, Jamaica.jpg", cap: "The Blue Mountains of eastern Jamaica, the stronghold of the Windward Maroons.", by: "Wolmadrian", lic: "Public domain" }
+});

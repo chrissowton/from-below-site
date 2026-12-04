@@ -1331,3 +1331,28 @@ a.st-link{text-decoration:none;color:inherit}
 .st-libpop a small{font-size:12.5px;color:var(--ink-3)}
 @media (max-width:640px){.lib-q{margin-left:0;width:100%}.lib-q input{width:100%;min-width:0}.lib-tl-wrap{padding:0 38px}}
 @media print{.lib-tl,.lib-tools{display:none}}
+
+/* ===== Still unfolding v3: a news ticker ===== */
+.og-block{margin-top:6px}
+.tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tk{display:flex;align-items:stretch;background:var(--ink);color:#fff;border-radius:8px;overflow:hidden;font-size:14.5px;line-height:1;min-height:46px}
+.tk-label{flex:none;display:flex;align-items:center;gap:9px;padding:0 16px 0 14px;background:var(--red);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.tk-label::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)}
+.tk-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:tkPulse 1.6s ease-in-out infinite}
+@keyframes tkPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.tk-view{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent)}
+.tk-track{display:flex;width:max-content;animation:tkRun 120s linear infinite}
+.tk-run{display:flex;align-items:center;flex:none}
+@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk:hover .tk-track,.tk:focus-within .tk-track,.tk.paused .tk-track{animation-play-state:paused}
+.tk-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;background:none;border:0;color:#fff;font:inherit;padding:14px 4px;cursor:pointer}
+.tk-item b{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#ff9b85;font-weight:800}
+.tk-t{font-weight:700}
+.tk-w{color:#c9c2b9;font-size:13.5px}
+.tk-item:hover .tk-t,.tk-item:focus-visible .tk-t{text-decoration:underline;text-underline-offset:3px}
+.tk-item:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:4px}
+.tk-sep{color:var(--red);font-size:9px;padding:0 18px;flex:none}
+.tk-pause{flex:none;width:44px;border:0;border-left:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:11px;cursor:pointer}
+.tk-pause:hover,.tk-pause:focus-visible{background:rgba(255,255,255,.12)}
+@media (max-width:640px){.tk{font-size:14px}.tk-label{padding:0 10px;font-size:10.5px;gap:7px;letter-spacing:.06em}.tk-w{display:none}.tk-pause{width:38px}.tk-still{display:none}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto;-webkit-mask:none;mask:none}.tk-run[aria-hidden]{display:none}.tk-pause{display:none}}

@@ -104,20 +104,25 @@
       document.getElementById("exb-og").hidden = false;
       const where = e => esc(e.country || String(e.place || "").split(",").pop().trim());
       const short = d => { const m = String(d || "").match(/^(\d{1,2}) (\w{3})\w* (\d{4})$/); return m ? `${m[1]} ${m[2]} ${m[3]}` : esc(d); };
-      ogList.innerHTML = og.map(e => `<button type="button" class="ogw-row" data-go="${e.id}">
-        <span class="ogw-where">${where(e)} <span>· ${yr(e.year)}</span></span>
-        <b class="ogw-title">${esc(e.title)}</b>
-        ${(e.ongoing.watch || []).length ? `<span class="ogw-watch"><i>Unresolved</i>${esc(e.ongoing.watch[0])}</span>` : ""}
-        <span class="ogw-foot"><span>Reviewed ${short(e.ongoing.asOf)}</span><span class="ogw-go" aria-hidden="true">→</span></span></button>`).join("");
+      const item = (e, dup) => `<button type="button" class="tk-item" data-go="${e.id}"${dup ? ' tabindex="-1"' : ""}><b>${where(e)}</b><span class="tk-t">${esc(e.title)}</span>${(e.ongoing.watch || []).length ? `<span class="tk-w">Unresolved: ${esc(e.ongoing.watch[0])}</span>` : ""}</button>`;
+      const run = dup => og.map(e => item(e, dup)).join('<span class="tk-sep" aria-hidden="true">◆</span>');
+      ogList.innerHTML = `<div class="tk-label"><span class="tk-dot" aria-hidden="true"></span><span><span class="tk-still">Still </span>unfolding</span></div>
+        <div class="tk-view"><div class="tk-track"><div class="tk-run">${run(false)}<span class="tk-sep" aria-hidden="true">◆</span></div><div class="tk-run" aria-hidden="true">${run(true)}<span class="tk-sep">◆</span></div></div></div>
+        <button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker"><span aria-hidden="true">❚❚</span></button>`;
+      const track = ogList.querySelector(".tk-track"), btn = ogList.querySelector(".tk-pause");
+      const speed = () => { const w = ogList.querySelector(".tk-run").offsetWidth; if (w) track.style.animationDuration = Math.round(w / 55) + "s"; };
+      requestAnimationFrame(speed); window.addEventListener("resize", speed);
+      btn.addEventListener("click", () => { const on = ogList.classList.toggle("paused"); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Play the ticker" : "Pause the ticker"); btn.firstElementChild.textContent = on ? "▶" : "❚❚"; });
     }
   }
   const srcStats = document.getElementById("src-stats");
   if (srcStats) {
     const E = window.EVENTS || [], X = window.EXTRAS || {};
-    const nSrc = E.reduce((a, e) => a + ((e.sources || []).length), 0);
+    const nSrc = window.FB_STATS ? window.FB_STATS.nSrc : E.reduce((a, e) => a + ((e.sources || []).length), 0);
     const nChecked = E.filter(e => e.checked || (window.REVIEWS && window.REVIEWS[e.id]) || (X[e.id] && X[e.id].checked)).length;
-    const nPrim = E.filter(e => X[e.id] && X[e.id].primary).length;
-    const nVoice = E.filter(e => X[e.id] && (X[e.id].voices || []).length).length;
+    const S = window.FB_STATS;                                   // counts worked out by tools/build.js, since full text loads later
+    const nPrim = S ? S.nPrim : E.filter(e => X[e.id] && X[e.id].primary).length;
+    const nVoice = S ? S.nVoice : E.filter(e => X[e.id] && (X[e.id].voices || []).length).length;
     const stat = (n, t) => `<div class="src-stat"><b>${n.toLocaleString("en-GB")}</b><span>${t}</span></div>`;
     srcStats.innerHTML = stat(E.length, "stories, each with numbered footnotes") + stat(nSrc, "cited sources, each with a link") + stat(nChecked, "stories fact-checked, with the date shown") + stat(nPrim, "stories with a primary source from the time") + stat(nVoice, "stories with first-hand quotations");
   }

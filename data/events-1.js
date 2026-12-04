@@ -68,8 +68,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "aba" }, { id: "saltmarch" },
-    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising of tens of thousands of enslaved people led by Samuel Sharpe, which hastened the abolition of slavery in the British Empire.", url: "https://en.wikipedia.org/w/index.php?search=Baptist+War+Jamaica" },
-    { name: "The Malê Revolt, Brazil (1835)", text: "An uprising of enslaved Muslim Africans in Salvador, Bahia.", url: "https://en.wikipedia.org/w/index.php?search=Mal%C3%AA+Revolt" }
+    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising of tens of thousands of enslaved people led by Samuel Sharpe, which hastened the abolition of slavery in the British Empire.", url: "https://en.wikipedia.org/wiki/Baptist_War" },
+    { name: "The Malê Revolt, Brazil (1835)", text: "An uprising of enslaved Muslim Africans in Salvador, Bahia.", url: "https://en.wikipedia.org/wiki/Mal%C3%AA_revolt" }
   ],
   more: [
     ["read", "C.L.R. James — <em>The Black Jacobins</em> (1938)", ""],
@@ -153,8 +153,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "selma" }, { id: "soweto" }, { id: "nzvote" },
-    { name: "The Kennington Common Chartist meeting (1848)", text: "A mass meeting in support of the People's Charter, the next great push for working-class suffrage.", url: "https://en.wikipedia.org/w/index.php?search=Kennington+Common+Chartist+1848" },
-    { name: "The Sharpeville massacre, South Africa (1960)", text: "Police opened fire on a crowd protesting against pass laws, killing 69 people.", url: "https://en.wikipedia.org/w/index.php?search=Sharpeville+massacre" }
+    { name: "The Kennington Common Chartist meeting (1848)", text: "A mass meeting in support of the People's Charter, the next great push for working-class suffrage.", url: "https://en.wikipedia.org/wiki/Kennington_Common" },
+    { name: "The Sharpeville massacre, South Africa (1960)", text: "Police opened fire on a crowd protesting against pass laws, killing 69 people.", url: "https://en.wikipedia.org/wiki/Sharpeville_massacre" }
   ],
   more: [
     ["visit", "People's History Museum, Manchester", "https://phm.org.uk/"],
@@ -201,7 +201,7 @@ window.EVENTS.push(
   gallery: ["tolDay"],
   sources: [
     ["Unlawful Oaths Act 1797 (37 Geo. 3 c. 123); see Wikipedia, 'Tolpuddle Martyrs'.", "https://en.wikipedia.org/wiki/Tolpuddle_Martyrs"],
-    ["<em>R v Lovelass and Others</em> (1834) 6 Carrington & Payne 596, 172 ER 1380; summary and extracts in Wikipedia, 'R v Lovelass'.", "https://en.wikipedia.org/w/index.php?search=R+v+Lovelass"],
+    ["<em>R v Lovelass and Others</em> (1834) 6 Carrington & Payne 596, 172 ER 1380; summary and extracts in Wikipedia, 'R v Lovelass'.", "https://en.wikipedia.org/wiki/R_v_Lovelass"],
     ["Encyclopaedia Britannica, 'Tolpuddle Martyrs': sentenced March 1834 to seven years' transportation.", "https://www.britannica.com/print/article/598686"],
     ["Wikipedia, 'Tolpuddle Martyrs', on the petition of c. 800,000 signatures.", "https://en.wikipedia.org/wiki/Tolpuddle_Martyrs"],
     ["London Remembers, 'Tolpuddle Martyrs at Copenhagen Fields', recording the march of 21 April 1834; BBC News, 27 November 2010.", "https://londonremembers.com/subjects/tolpuddle-martyrs"]
@@ -223,8 +223,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "matchwomen" }, { id: "lawrence" }, { id: "wavehill" },
-    { name: "The Swing Riots (1830–31)", text: "A wave of machine-breaking and protest by agricultural labourers across southern England.", url: "https://en.wikipedia.org/w/index.php?search=Swing+Riots" },
-    { name: "The Grunwick dispute (1976–78)", text: "A strike led by South Asian women workers in north London for union recognition.", url: "https://en.wikipedia.org/w/index.php?search=Grunwick+dispute" }
+    { name: "The Swing Riots (1830–31)", text: "A wave of machine-breaking and protest by agricultural labourers across southern England.", url: "https://en.wikipedia.org/wiki/Swing_Riots" },
+    { name: "The Grunwick dispute (1976–78)", text: "A strike led by South Asian women workers in north London for union recognition.", url: "https://en.wikipedia.org/wiki/Grunwick_dispute" }
   ],
   more: [
     ["visit", "Tolpuddle Martyrs Museum, Dorset", "https://www.tolpuddlemartyrs.org.uk/"],
@@ -275,7 +275,7 @@ window.EVENTS.push(
   sources: [
     ["Annie Besant, 'White Slavery in London', <em>The Link</em>, no. 21, 23 June 1888.", ""],
     ["Annie Besant, <em>An Autobiography</em> (1893), ch. 14, full text on Wikisource.", "https://en.wikisource.org/wiki/An_Autobiography/Chapter_XIV"],
-    ["Wikipedia, 'Matchgirls' strike', on the dismissal, the walk-out of c. 1,400 workers, the meetings of 11 and 16 July and the settlement.", "https://en.wikipedia.org/w/index.php?search=Matchgirls%27+strike"],
+    ["Wikipedia, 'Matchgirls' strike', on the dismissal, the walk-out of c. 1,400 workers, the meetings of 11 and 16 July and the settlement.", "https://en.wikipedia.org/wiki/Matchgirls'_strike"],
     ["Louise Raw, <em>Striking a Light: The Bryant and May Matchwomen and their Place in History</em> (Continuum, 2009).", ""]
   ],
   next: `
@@ -294,13 +294,13 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "lawrence" }, { id: "tolpuddle" },
-    { name: "The Great London Dock Strike (1889)", text: "A month-long strike of dock workers that marked the high point of New Unionism.", url: "https://en.wikipedia.org/w/index.php?search=London+Dock+strike+1889" },
-    { name: "The Ford sewing machinists' strike, Dagenham (1968)", text: "Women workers whose strike for equal grading helped lead to the Equal Pay Act 1970.", url: "https://en.wikipedia.org/w/index.php?search=Ford+sewing+machinists+strike+1968" }
+    { name: "The Great London Dock Strike (1889)", text: "A month-long strike of dock workers that marked the high point of New Unionism.", url: "https://en.wikipedia.org/wiki/1889_London_dock_strike" },
+    { name: "The Ford sewing machinists' strike, Dagenham (1968)", text: "Women workers whose strike for equal grading helped lead to the Equal Pay Act 1970.", url: "https://en.wikipedia.org/wiki/Ford_sewing_machinists_strike_of_1968" }
   ],
   more: [
     ["read", "Louise Raw — <em>Striking a Light</em> (2009)", ""],
     ["online", "Annie Besant, <em>An Autobiography</em>, chapter XIV (Wikisource)", "https://en.wikisource.org/wiki/An_Autobiography/Chapter_XIV"],
-    ["online", "Wikipedia: Matchgirls' strike", "https://en.wikipedia.org/w/index.php?search=Matchgirls%27+strike"],
+    ["online", "Wikipedia: Matchgirls' strike", "https://en.wikipedia.org/wiki/Matchgirls'_strike"],
     ["visit", "Bow Quarter (former Bryant & May factory) and the English Heritage blue plaque, Fairfield Road, London E3", ""]
   ]
 },
@@ -360,8 +360,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "peterloo" }, { id: "selma" },
-    { name: "Women's suffrage in the United Kingdom", text: "The long campaign of suffragists and suffragettes, culminating in the Representation of the People Acts of 1918 and 1928.", url: "https://en.wikipedia.org/w/index.php?search=Women%27s+suffrage+in+the+United+Kingdom" },
-    { name: "The Seneca Falls Convention (1848)", text: "The first women's rights convention in the United States.", url: "https://en.wikipedia.org/w/index.php?search=Seneca+Falls+Convention" }
+    { name: "Women's suffrage in the United Kingdom", text: "The long campaign of suffragists and suffragettes, culminating in the Representation of the People Acts of 1918 and 1928.", url: "https://en.wikipedia.org/wiki/Women's_suffrage_in_the_United_Kingdom" },
+    { name: "The Seneca Falls Convention (1848)", text: "The first women's rights convention in the United States.", url: "https://en.wikipedia.org/wiki/Seneca_Falls_Convention" }
   ],
   more: [
     ["online", "NZHistory: Women and the vote", "https://nzhistory.govt.nz/politics/womens-suffrage"],

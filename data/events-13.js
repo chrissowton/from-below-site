@@ -80,8 +80,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "wavehill" }, { id: "maoripetition" }, { id: "alcatraz" },
-    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp on the lawns of Parliament House in Canberra, still in place.", url: "https://en.wikipedia.org/w/index.php?search=Aboriginal+Tent+Embassy" },
-    { name: "The Freedom Ride (1965)", text: "Students led by Charles Perkins toured New South Wales to expose racial segregation.", url: "https://en.wikipedia.org/w/index.php?search=Freedom+Ride+(Australia)" }
+    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp on the lawns of Parliament House in Canberra, still in place.", url: "https://en.wikipedia.org/wiki/Aboriginal_Tent_Embassy" },
+    { name: "The Freedom Ride (1965)", text: "Students led by Charles Perkins toured New South Wales to expose racial segregation.", url: "https://en.wikipedia.org/wiki/Freedom_Ride_(Australia)" }
   ],
   more: [
     ["read", "Bain Attwood — <em>Rights for Aborigines</em> (2003)", ""],
@@ -174,8 +174,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "soweto" }, { id: "aba" }, { id: "iceland" },
-    { name: "The Defiance Campaign (1952)", text: "A mass campaign of civil disobedience against apartheid laws.", url: "https://en.wikipedia.org/w/index.php?search=Defiance+Campaign" },
-    { name: "The Sharpeville massacre (1960)", text: "Police killed 69 people protesting against the pass laws.", url: "https://en.wikipedia.org/w/index.php?search=Sharpeville+massacre" }
+    { name: "The Defiance Campaign (1952)", text: "A mass campaign of civil disobedience against apartheid laws.", url: "https://en.wikipedia.org/wiki/Defiance_Campaign" },
+    { name: "The Sharpeville massacre (1960)", text: "Police killed 69 people protesting against the pass laws.", url: "https://en.wikipedia.org/wiki/Sharpeville_massacre" }
   ],
   more: [
     ["read", "Helen Joseph — <em>Side by Side</em> (1986)", ""],
@@ -269,8 +269,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "solidarity" }, { id: "balticway" }, { id: "tiananmen" },
-    { name: "The Prague Spring (1968)", text: "Reforms in Czechoslovakia crushed by a Warsaw Pact invasion.", url: "https://en.wikipedia.org/w/index.php?search=Prague+Spring" },
-    { name: "The East German uprising (1953)", text: "Strikes and protests across East Germany crushed by Soviet tanks.", url: "https://en.wikipedia.org/w/index.php?search=East+German+uprising+of+1953" }
+    { name: "The Prague Spring (1968)", text: "Reforms in Czechoslovakia crushed by a Warsaw Pact invasion.", url: "https://en.wikipedia.org/wiki/Prague_Spring" },
+    { name: "The East German uprising (1953)", text: "Strikes and protests across East Germany crushed by Soviet tanks.", url: "https://en.wikipedia.org/wiki/East_German_uprising_of_1953" }
   ],
   more: [
     ["read", "Victor Sebestyen — <em>Twelve Days: Revolution 1956</em> (2006)", ""],
@@ -363,8 +363,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "standingrock" }, { id: "dayofmourning" }, { id: "wavehill" },
-    { name: "The occupation of Wounded Knee (1973)", text: "A 71-day armed occupation by the American Indian Movement in South Dakota.", url: "https://en.wikipedia.org/w/index.php?search=Wounded+Knee+incident" },
-    { name: "The Bastion Point occupation (1977–78)", text: "Ngāti Whātua protesters occupied land in Auckland for 506 days.", url: "https://en.wikipedia.org/w/index.php?search=Bastion+Point" }
+    { name: "The occupation of Wounded Knee (1973)", text: "A 71-day armed occupation by the American Indian Movement in South Dakota.", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation" },
+    { name: "The Bastion Point occupation (1977–78)", text: "Ngāti Whātua protesters occupied land in Auckland for 506 days.", url: "https://en.wikipedia.org/wiki/Bastion_Point" }
   ],
   more: [
     ["read", "Troy R. Johnson — <em>The Occupation of Alcatraz Island</em> (1996)", ""],
@@ -456,8 +456,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "hungary1956" }, { id: "solidarity" }, { id: "peoplepower" },
-    { name: "The Velvet Revolution (1989)", text: "Peaceful protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/w/index.php?search=Velvet+Revolution" },
-    { name: "The Hong Kong Way (2019)", text: "A human chain across Hong Kong inspired by the Baltic Way.", url: "https://en.wikipedia.org/w/index.php?search=Hong+Kong+Way" }
+    { name: "The Velvet Revolution (1989)", text: "Peaceful protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/wiki/Velvet_Revolution" },
+    { name: "The Hong Kong Way (2019)", text: "A human chain across Hong Kong inspired by the Baltic Way.", url: "https://en.wikipedia.org/wiki/Hong_Kong_Way" }
   ],
   more: [
     ["read", "Anatol Lieven — <em>The Baltic Revolution</em> (1993)", ""],
@@ -549,8 +549,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "chipko" }, { id: "tunisia" }, { id: "kinder" },
-    { name: "Occupy Wall Street (2011)", text: "A protest camp in New York against economic inequality.", url: "https://en.wikipedia.org/w/index.php?search=Occupy+Wall+Street" },
-    { name: "The Indignados movement, Spain (2011)", text: "Mass occupations of city squares against austerity.", url: "https://en.wikipedia.org/w/index.php?search=15-M+Movement" }
+    { name: "Occupy Wall Street (2011)", text: "A protest camp in New York against economic inequality.", url: "https://en.wikipedia.org/wiki/Occupy_Wall_Street" },
+    { name: "The Indignados movement, Spain (2011)", text: "Mass occupations of city squares against austerity.", url: "https://en.wikipedia.org/wiki/Anti-austerity_movement_in_Spain" }
   ],
   more: [
     ["read", "Zeynep Tufekci — <em>Twitter and Tear Gas</em> (2017)", ""],

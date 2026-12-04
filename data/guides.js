@@ -74,7 +74,7 @@ window.GUIDES = [
     ["Wikipedia, 'Land grabbing'.", "https://en.wikipedia.org/wiki/Land_grabbing"],
     ["Wikipedia, 'Tragedy of the commons'.", "https://en.wikipedia.org/wiki/Tragedy_of_the_commons"],
     ["Wikipedia, 'Commons'.", "https://en.wikipedia.org/wiki/Commons"],
-    ["Thomas More, Utopia (1516), Book I, in Ralph Robinson's translation of 1551 (Luminarium).", "https://luminarium.com/renlit/utopiaenclosures.htm"]
+    ["Thomas More, Utopia (1516), Book I, in Ralph Robinson's translation of 1551 (Luminarium).", "https://www.luminarium.org/renlit/utopiaenclosures.htm"]
   ]
 },
 {

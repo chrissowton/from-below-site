@@ -759,6 +759,11 @@
   }
   function route() {
     const id = location.hash.slice(1);
+    if (!window.FB_FULL_READY && window.FB_FULL && id && !["about", "stories", "explore"].includes(id)) {   // full text still loading
+      vc.innerHTML = `<div class="wrap" style="padding:90px 20px;text-align:center"><p class="eyebrow">Loading…</p></div>`; open();
+      window.FB_FULL.then(() => { if (location.hash.slice(1) === id) route(); });
+      return;
+    }
     const [kind, arg] = id.split("/");
     if (window.FB && FB.hooks.leaveView) FB.hooks.leaveView();
     if (byId[id]) { renderStory(byId[id]); open(); }

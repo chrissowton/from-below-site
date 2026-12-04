@@ -42,7 +42,7 @@ window.EVENTS.push(
 <p>On 16 August 1975, after an agreement was brokered with the Vestey company, Prime Minister Gough Whitlam travelled to Daguragu. In a ceremony captured in Mervyn Bishop's famous photograph, he poured a handful of soil into Vincent Lingiari's hand and handed over a lease to part of the Gurindji's land.[1][2]</p>`,
   gallery: ["rangiari"],
   sources: [
-    ["Wikipedia, 'Gurindji strike', on the walk-off, the move to Daguragu, the 1967 petition, Lingiari's words to Hardy, and the 1975 handover.", "https://en.wikipedia.org/w/index.php?search=Gurindji+strike"],
+    ["Wikipedia, 'Gurindji strike', on the walk-off, the move to Daguragu, the 1967 petition, Lingiari's words to Hardy, and the 1975 handover.", "https://en.wikipedia.org/wiki/Wave_Hill_walk-off"],
     ["Mervyn Bishop, photograph of Gough Whitlam and Vincent Lingiari, 16 August 1975 (Wikimedia Commons).", "https://commons.wikimedia.org/wiki/File:Prime_Minister_Gough_Whitlam_pours_soil_into_the_hand_of_traditional_land_owner_Vincent_Lingiari_1975_Mervyn_Bishop.jpg"],
     ["Charlie Ward, <em>A Handful of Sand: The Gurindji Struggle, After the Walk-off</em> (Monash University Publishing, 2016).", ""],
     ["Frank Hardy, <em>The Unlucky Australians</em> (Nelson, 1968).", ""]
@@ -63,15 +63,15 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "chipko" }, { id: "tolpuddle" }, { id: "lawrence" },
-    { name: "The 1946 Pilbara strike", text: "A three-year strike by Aboriginal pastoral workers in Western Australia.", url: "https://en.wikipedia.org/w/index.php?search=1946+Pilbara+strike" },
-    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp outside Parliament House in Canberra demanding land rights.", url: "https://en.wikipedia.org/w/index.php?search=Aboriginal+Tent+Embassy" }
+    { name: "The 1946 Pilbara strike", text: "A three-year strike by Aboriginal pastoral workers in Western Australia.", url: "https://en.wikipedia.org/wiki/Pilbara_strike" },
+    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp outside Parliament House in Canberra demanding land rights.", url: "https://en.wikipedia.org/wiki/Aboriginal_Tent_Embassy" }
   ],
   more: [
     ["read", "Charlie Ward — <em>A Handful of Sand</em> (2016)", ""],
     ["read", "Frank Hardy — <em>The Unlucky Australians</em> (1968)", ""],
     ["listen", "Paul Kelly and Kev Carmody — 'From Little Things Big Things Grow' (1991)", ""],
     ["visit", "Freedom Day Festival, Kalkarindji, held each August to mark the anniversary of the walk-off", ""],
-    ["online", "Wikipedia: Gurindji strike", "https://en.wikipedia.org/w/index.php?search=Gurindji+strike"]
+    ["online", "Wikipedia: Gurindji strike", "https://en.wikipedia.org/wiki/Wave_Hill_walk-off"]
   ]
 },
 /* ------------------------------------------------------------------ STONEWALL */
@@ -137,8 +137,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "cablestreet" }, { id: "soweto" },
-    { name: "The Compton's Cafeteria riot (1966)", text: "Trans women and drag queens resisted police harassment in San Francisco's Tenderloin district.", url: "https://en.wikipedia.org/w/index.php?search=Compton%27s+Cafeteria+riot" },
-    { name: "Lesbians and Gays Support the Miners (1984–85)", text: "LGBT activists in Britain raised funds for striking miners' families.", url: "https://en.wikipedia.org/w/index.php?search=Lesbians+and+Gays+Support+the+Miners" }
+    { name: "The Compton's Cafeteria riot (1966)", text: "Trans women and drag queens resisted police harassment in San Francisco's Tenderloin district.", url: "https://en.wikipedia.org/wiki/Compton's_Cafeteria_riot" },
+    { name: "Lesbians and Gays Support the Miners (1984–85)", text: "LGBT activists in Britain raised funds for striking miners' families.", url: "https://en.wikipedia.org/wiki/Lesbians_and_Gays_Support_the_Miners" }
   ],
   more: [
     ["visit", "Stonewall National Monument, Christopher Street, New York (US National Park Service)", "https://www.nps.gov/ston/"],
@@ -206,8 +206,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "wavehill" }, { id: "aba" }, { id: "saltmarch" },
-    { name: "The Khejarli massacre (1730)", text: "According to tradition, 363 members of the Bishnoi community, led by Amrita Devi, were killed defending khejri trees in Rajasthan.", url: "https://en.wikipedia.org/w/index.php?search=Khejarli+massacre" },
-    { name: "The Green Belt Movement, Kenya (1977– )", text: "Wangari Maathai's movement of women planting trees to restore land and livelihoods.", url: "https://en.wikipedia.org/w/index.php?search=Green+Belt+Movement" }
+    { name: "The Khejarli massacre (1730)", text: "According to tradition, 363 members of the Bishnoi community, led by Amrita Devi, were killed defending khejri trees in Rajasthan.", url: "https://en.wikipedia.org/wiki/Khejarli_massacre" },
+    { name: "The Green Belt Movement, Kenya (1977– )", text: "Wangari Maathai's movement of women planting trees to restore land and livelihoods.", url: "https://en.wikipedia.org/wiki/Green_Belt_Movement" }
   ],
   more: [
     ["read", "Ramachandra Guha — <em>The Unquiet Woods</em> (1989)", ""],
@@ -275,8 +275,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "selma" }, { id: "peterloo" }, { id: "stonewall" },
-    { name: "The Sharpeville massacre (1960)", text: "Police killed 69 people protesting against pass laws, leading to the banning of the ANC and PAC.", url: "https://en.wikipedia.org/w/index.php?search=Sharpeville+massacre" },
-    { name: "The Little Rock Nine (1957)", text: "Nine Black students who desegregated Little Rock Central High School in Arkansas.", url: "https://en.wikipedia.org/w/index.php?search=Little+Rock+Nine" }
+    { name: "The Sharpeville massacre (1960)", text: "Police killed 69 people protesting against pass laws, leading to the banning of the ANC and PAC.", url: "https://en.wikipedia.org/wiki/Sharpeville_massacre" },
+    { name: "The Little Rock Nine (1957)", text: "Nine Black students who desegregated Little Rock Central High School in Arkansas.", url: "https://en.wikipedia.org/wiki/Little_Rock_Nine" }
   ],
   more: [
     ["visit", "Hector Pieterson Memorial and Museum, Orlando West, Soweto", ""],
@@ -347,8 +347,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "cablestreet" }, { id: "soweto" }, { id: "nzvote" },
-    { name: "The Women in Black (1988– )", text: "Women's silent vigils against war and violence, begun in Jerusalem and spread worldwide.", url: "https://en.wikipedia.org/w/index.php?search=Women+in+Black" },
-    { name: "The Saturday Mothers, Turkey (1995– )", text: "Relatives of people forcibly disappeared in Turkey, holding weekly sit-ins in Istanbul.", url: "https://en.wikipedia.org/w/index.php?search=Saturday+Mothers" }
+    { name: "The Women in Black (1988– )", text: "Women's silent vigils against war and violence, begun in Jerusalem and spread worldwide.", url: "https://en.wikipedia.org/wiki/Women_in_Black" },
+    { name: "The Saturday Mothers, Turkey (1995– )", text: "Relatives of people forcibly disappeared in Turkey, holding weekly sit-ins in Istanbul.", url: "https://en.wikipedia.org/wiki/Saturday_Mothers" }
   ],
   more: [
     ["online", "Abuelas de Plaza de Mayo (official website)", "https://www.abuelas.org.ar/"],

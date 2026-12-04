@@ -1,0 +1,11 @@
+/* Media for six new stories (2026-12-04, batch 5): the Women's Peace Crusade, the Richmond Sixteen, Dewey's sit-ins, the Tithe War, the St Pancras rent strike, the Mombasa general strike. Licences checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  wpcCrawfurd: { f: "Helen Crawfurd (cropped).jpg", cap: "Helen Crawfurd, socialist, suffragette and rent striker, who organised the first Women's Peace Crusade demonstration in Glasgow in 1916.", by: "Unknown photographer", lic: "Public domain" },
+  r16Garden: { f: "Cockpit Garden, Richmond Castle.jpg", cap: "The Cockpit Garden at Richmond Castle, laid out by English Heritage in memory of the Richmond Sixteen.", by: "DisillusionedBitterAndKnackered", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  dwMarker: { f: "DeweySitIn.jpg", cap: "The state historical marker for the Dewey's sit-in, dedicated in 2018, at 17th and St James Streets, Philadelphia.", by: "SigurdsSister", lic: "CC0" },
+  twAffray: { f: "Desátková válka.jpg", cap: "'The Irish anti-tithe agitation: the affray at Carrickshock, 1831', by David Henry Friston.", by: "David Henry Friston", lic: "Public domain" },
+  twMonument: { f: "Carrickshock Monument.jpg", cap: "The bas-relief on the cross put up in 1925 near Hugginstown, County Kilkenny, to remember Carrickshock.", by: "IrishFireside", lic: "CC BY 2.0", lu: "https://creativecommons.org/licenses/by/2.0/" },
+  spKennistoun: { f: "Kennistoun House Leighton Road Kentish Town London NW5 2UT.jpg", cap: "Kennistoun House, Leighton Road, Kentish Town, where Don Cook barricaded his flat in 1960. Photographed in 2021.", by: "Spudgun67", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  spPlaque: { f: "In memory of Don Cook & the Rent Battles of 1959-1964.jpg", cap: "The plaque at Kennistoun House to Don Cook and the rent battles.", by: "Spudgun67", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  msPort: { f: "Port of Mombasa.jpg", cap: "Kilindini Harbour, Mombasa, in 2011. About 4,000 dockers joined the general strike of 1947.", by: "Andrew Thomas", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" }
+});

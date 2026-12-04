@@ -81,7 +81,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "trefechan" }, { id: "maoripetition" }, { id: "diwan" },
-    { name: "The Northern Ireland civil rights movement (1967–69)", text: "Campaigns for equal rights for Catholics in Northern Ireland.", url: "https://en.wikipedia.org/w/index.php?search=Northern+Ireland+civil+rights+movement" }
+    { name: "The Northern Ireland civil rights movement (1967–69)", text: "Campaigns for equal rights for Catholics in Northern Ireland.", url: "https://en.wikipedia.org/wiki/Northern_Ireland_civil_rights_movement" }
   ],
   more: [
     ["online", "RTÉ Raidió na Gaeltachta", "https://www.rte.ie/rnag/"],
@@ -167,7 +167,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "ikastola" }, { id: "punanaleo" }, { id: "trefechan" },
-    { name: "The Welsh-medium school movement", text: "Parents in Wales campaigned for schools teaching through Welsh from the 1940s.", url: "https://en.wikipedia.org/w/index.php?search=Welsh-medium+education" }
+    { name: "The Welsh-medium school movement", text: "Parents in Wales campaigned for schools teaching through Welsh from the 1940s.", url: "https://en.wikipedia.org/wiki/Welsh-medium_education" }
   ],
   more: [
     ["online", "Diwan (official website, in Breton and French)", "https://www.diwan.bzh/"],
@@ -254,7 +254,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "maoripetition" }, { id: "kahoolawe" }, { id: "diwan" },
-    { name: "Te Kōhanga Reo (1982– )", text: "The Māori 'language nests' that inspired the Pūnana Leo.", url: "https://en.wikipedia.org/w/index.php?search=K%C5%8Dhanga+reo" }
+    { name: "Te Kōhanga Reo (1982– )", text: "The Māori 'language nests' that inspired the Pūnana Leo.", url: "https://en.wikipedia.org/wiki/M%C4%81ori_language_revival" }
   ],
   more: [
     ["online", "ʻAha Pūnana Leo (official website)", "https://www.ahapunanaleo.org/"],
@@ -343,7 +343,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "bengali" }, { id: "galleface" }, { id: "soweto" },
-    { name: "The Samyukta Maharashtra movement (1956–60)", text: "A campaign for a Marathi-speaking state, in which more than a hundred protesters were killed.", url: "https://en.wikipedia.org/w/index.php?search=Samyukta+Maharashtra+Movement" }
+    { name: "The Samyukta Maharashtra movement (1956–60)", text: "A campaign for a Marathi-speaking state, in which more than a hundred protesters were killed.", url: "https://en.wikipedia.org/wiki/Samyukta_Maharashtra_Samiti" }
   ],
   more: [
     ["read", "Sumathi Ramaswamy — <em>Passions of the Tongue</em> (1997)", ""],
@@ -430,7 +430,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "antihindi" }, { id: "bengali" }, { id: "soweto" },
-    { name: "The Aragalaya protests (2022)", text: "Mass protests in Sri Lanka against economic crisis and government corruption.", url: "https://en.wikipedia.org/w/index.php?search=2022+Sri+Lankan+protests" }
+    { name: "The Aragalaya protests (2022)", text: "Mass protests in Sri Lanka against economic crisis and government corruption.", url: "https://en.wikipedia.org/wiki/Aragalaya" }
   ],
   more: [
     ["read", "Neil DeVotta — <em>Blowback</em> (2004)", ""],
@@ -517,7 +517,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "diwan" }, { id: "gaeltacht" }, { id: "trefechan" },
-    { name: "Catalan under Franco", text: "The Catalan language was also suppressed under Franco, and survived through culture, church and family.", url: "https://en.wikipedia.org/w/index.php?search=Catalan+language+under+Francoism" }
+    { name: "Catalan under Franco", text: "The Catalan language was also suppressed under Franco, and survived through culture, church and family.", url: "https://en.wikipedia.org/wiki/Catalan_language" }
   ],
   more: [
     ["read", "Jacqueline Urla — <em>Reclaiming Basque</em> (2012)", ""],

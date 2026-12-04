@@ -7,9 +7,8 @@ const ROOT = path.join(__dirname, ".."), DATA = path.join(ROOT, "data");
 
 function load() {
   global.window = { EVENTS: [], MEDIA: {}, EXTRAS: {}, MOMENTS: [], THREADS: [], PATHWAYS: [], SITE: {} };
-  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  // load data files in the order index.html loads them
-  const files = [...html.matchAll(/<script src="(data\/[^"]+)"/g)].map(m => m[1]);
+  // load data files in the order the site loads them (tools/scripts.txt)
+  const files = require("./load").dataFiles();
   files.forEach(f => { (0, eval)(fs.readFileSync(path.join(ROOT, f), "utf8")); });
   const onDisk = fs.readdirSync(DATA).filter(f => f.endsWith(".js")).map(f => "data/" + f);
   const notLoaded = onDisk.filter(f => !files.includes(f));
@@ -23,7 +22,7 @@ E.forEach(e => { const x = (W.EXTRAS || {})[e.id]; if (x) Object.keys(x).forEach
 const errors = [], warnings = [];
 const err = (id, msg) => errors.push(`${id}: ${msg}`), warn = (id, msg) => warnings.push(`${id}: ${msg}`);
 
-if (notLoaded.length) notLoaded.forEach(f => err("index.html", `${f} is in data/ but not loaded by index.html`));
+if (notLoaded.length) notLoaded.forEach(f => err("tools/scripts.txt", `${f} is in data/ but not listed in tools/scripts.txt, so the site will not load it`));
 
 // ids and duplicates
 const ids = new Map();
@@ -53,6 +52,7 @@ E.forEach(e => {
   if (fns.length && Math.max(...fns) > nSrc) err(e.id, `footnote [${Math.max(...fns)}] but only ${nSrc} sources`);
   if (e.questions && e.questions.length !== 4) warn(e.id, `has ${e.questions.length} questions (usually 4)`);
   (e.sources || []).forEach(([t, u], i) => { if (u && !/^https?:\/\//.test(u)) err(e.id, `source ${i + 1} has a bad URL`); });
+  if (/wiki[a-z]*\.org\/w\/index\.php\?search=/.test(JSON.stringify(e))) warn(e.id, "links to a Wikipedia search page — link straight to the article if one exists");
   if (e.checked && !/^\d{4}-\d{2}(-\d{2})?$/.test(e.checked)) warn(e.id, `checked date "${e.checked}" should look like 2026-11-15`);
   if (e.primary) {
     const p = e.primary;

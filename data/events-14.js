@@ -84,7 +84,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "setif" }, { id: "malagasy" }, { id: "maumau" },
-    { name: "The August Revolution in Vietnam (1945)", text: "The Viet Minh seized power and declared Vietnam's independence.", url: "https://en.wikipedia.org/w/index.php?search=August+Revolution" }
+    { name: "The August Revolution in Vietnam (1945)", text: "The Viet Minh seized power and declared Vietnam's independence.", url: "https://en.wikipedia.org/wiki/August_Revolution" }
   ],
   more: [
     ["read", "M. C. Ricklefs — <em>A History of Modern Indonesia since c. 1200</em> (2008)", ""],
@@ -178,8 +178,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "gwangju" }, { id: "tiananmen" }, { id: "thailand1973" },
-    { name: "The Saffron Revolution (2007)", text: "Protests led by Buddhist monks against Burma's military government.", url: "https://en.wikipedia.org/w/index.php?search=Saffron+Revolution" },
-    { name: "The Myanmar Spring Revolution (2021– )", text: "Mass resistance to the military coup of February 2021.", url: "https://en.wikipedia.org/w/index.php?search=Myanmar+protests+2021" }
+    { name: "The Saffron Revolution (2007)", text: "Protests led by Buddhist monks against Burma's military government.", url: "https://en.wikipedia.org/wiki/Saffron_Revolution" },
+    { name: "The Myanmar Spring Revolution (2021– )", text: "Mass resistance to the military coup of February 2021.", url: "https://en.wikipedia.org/wiki/Myanmar_protests_(2021%E2%80%93present)" }
   ],
   more: [
     ["read", "Aung San Suu Kyi — <em>Freedom from Fear and Other Writings</em> (1991)", ""],
@@ -271,8 +271,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "myanmar8888" }, { id: "gwangju" }, { id: "peoplepower" },
-    { name: "The 6 October 1976 massacre", text: "The massacre at Thammasat University that ended Thailand's democratic period.", url: "https://en.wikipedia.org/w/index.php?search=6+October+1976+massacre" },
-    { name: "Black May (1992)", text: "Mass protests in Bangkok against a military-backed prime minister.", url: "https://en.wikipedia.org/w/index.php?search=Black+May+(1992)" }
+    { name: "The 6 October 1976 massacre", text: "The massacre at Thammasat University that ended Thailand's democratic period.", url: "https://en.wikipedia.org/wiki/6_October_1976_massacre" },
+    { name: "Black May (1992)", text: "Mass protests in Bangkok against a military-backed prime minister.", url: "https://en.wikipedia.org/wiki/Black_May_(Thailand)" }
   ],
   more: [
     ["read", "Thongchai Winichakul — <em>Moments of Silence</em> (2020)", ""],
@@ -362,7 +362,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "urkun" }, { id: "balticway" }, { id: "tiananmen" },
-    { name: "The Tbilisi massacre (1989)", text: "Soviet troops killed peaceful demonstrators for Georgian independence.", url: "https://en.wikipedia.org/w/index.php?search=April+9+tragedy" }
+    { name: "The Tbilisi massacre (1989)", text: "Soviet troops killed peaceful demonstrators for Georgian independence.", url: "https://en.wikipedia.org/wiki/Massacre_of_Tbilisi" }
   ],
   more: [
     ["read", "Martha Brill Olcott — <em>The Kazakhs</em> (1995)", ""],
@@ -453,8 +453,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "solidarity" }, { id: "hungary1956" }, { id: "iquique" },
-    { name: "The East German uprising (1953)", text: "Workers' protests across East Germany crushed by Soviet tanks.", url: "https://en.wikipedia.org/w/index.php?search=East+German+uprising+of+1953" },
-    { name: "The Poznań protests (1956)", text: "A workers' revolt in Poland suppressed by the army.", url: "https://en.wikipedia.org/w/index.php?search=1956+Pozna%C5%84+protests" }
+    { name: "The East German uprising (1953)", text: "Workers' protests across East Germany crushed by Soviet tanks.", url: "https://en.wikipedia.org/wiki/East_German_uprising_of_1953" },
+    { name: "The Poznań protests (1956)", text: "A workers' revolt in Poland suppressed by the army.", url: "https://en.wikipedia.org/wiki/1956_Pozna%C5%84_protests" }
   ],
   more: [
     ["read", "Samuel H. Baron — <em>Bloody Saturday in the Soviet Union</em> (2001)", ""],
@@ -544,7 +544,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "balticway" }, { id: "solidarity" }, { id: "tiananmen" },
-    { name: "The Velvet Revolution (1989)", text: "Peaceful protests ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/w/index.php?search=Velvet+Revolution" }
+    { name: "The Velvet Revolution (1989)", text: "Peaceful protests ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/wiki/Velvet_Revolution" }
   ],
   more: [
     ["read", "Morris Rossabi — <em>Modern Mongolia: From Khans to Commissars to Capitalists</em> (2005)", ""],

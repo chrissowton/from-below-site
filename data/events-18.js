@@ -88,8 +88,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peterloo" }, { id: "tolpuddle" }, { id: "putney" },
-    { name: "The Rebecca Riots (1839–43)", text: "Welsh farmers dressed as women destroyed toll gates.", url: "https://en.wikipedia.org/w/index.php?search=Rebecca+Riots" },
-    { name: "The Merthyr Rising (1831)", text: "Workers in Merthyr Tydfil rose against wage cuts and debt.", url: "https://en.wikipedia.org/w/index.php?search=Merthyr+Rising" }
+    { name: "The Rebecca Riots (1839–43)", text: "Welsh farmers dressed as women destroyed toll gates.", url: "https://en.wikipedia.org/wiki/Rebecca_Riots" },
+    { name: "The Merthyr Rising (1831)", text: "Workers in Merthyr Tydfil rose against wage cuts and debt.", url: "https://en.wikipedia.org/wiki/Merthyr_Rising" }
   ],
   more: [
     ["read", "Dorothy Thompson — <em>The Chartists</em> (1984)", ""],
@@ -183,7 +183,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "tupacamaru" }, { id: "palmares" },
-    { name: "The Hidalgo Revolt in Mexico (1810)", text: "A priest led a mass rising of Indigenous and mestizo peasants against Spanish rule.", url: "https://en.wikipedia.org/w/index.php?search=Grito+de+Dolores" }
+    { name: "The Hidalgo Revolt in Mexico (1810)", text: "A priest led a mass rising of Indigenous and mestizo peasants against Spanish rule.", url: "https://en.wikipedia.org/wiki/Grito_de_Dolores" }
   ],
   more: [
     ["read", "John Lynch — <em>Simón Bolívar: A Life</em> (2006)", ""],
@@ -269,7 +269,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "matchwomen" }, { id: "peasants" }, { id: "glasgow" },
-    { name: "The storming of the Bastille (1789)", text: "The Paris crowd captured the royal fortress on 14 July 1789.", url: "https://en.wikipedia.org/w/index.php?search=Storming+of+the+Bastille" }
+    { name: "The storming of the Bastille (1789)", text: "The Paris crowd captured the royal fortress on 14 July 1789.", url: "https://en.wikipedia.org/wiki/Storming_of_the_Bastille" }
   ],
   more: [
     ["read", "Dominique Godineau — <em>The Women of Paris and Their French Revolution</em> (1998)", ""],
@@ -362,7 +362,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "landwar" }, { id: "haiti" }, { id: "putney" },
-    { name: "The Easter Rising (1916)", text: "An armed rising in Dublin that led to the war of independence.", url: "https://en.wikipedia.org/w/index.php?search=Easter+Rising" }
+    { name: "The Easter Rising (1916)", text: "An armed rising in Dublin that led to the war of independence.", url: "https://en.wikipedia.org/wiki/Easter_Rising" }
   ],
   more: [
     ["read", "Thomas Bartlett, Kevin Dawson and Dáire Keogh — <em>The 1798 Rebellion: An Illustrated History</em> (1998)", ""],
@@ -453,7 +453,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peasants" }, { id: "tupacamaru" }, { id: "yellowturban" },
-    { name: "The Razin Rebellion (1670–71)", text: "An earlier Cossack and peasant revolt led by Stenka Razin.", url: "https://en.wikipedia.org/w/index.php?search=Stenka+Razin" }
+    { name: "The Razin Rebellion (1670–71)", text: "An earlier Cossack and peasant revolt led by Stenka Razin.", url: "https://en.wikipedia.org/wiki/Stenka_Razin" }
   ],
   more: [
     ["read", "Alexander Pushkin — <em>The Captain's Daughter</em> (1836)", ""],
@@ -464,6 +464,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ PARIS COMMUNE */
 {
   id: "commune",
+  deep: "paris",
   title: "The Paris Commune",
   place: "Paris, France",
   date: "18 March – 28 May 1871",
@@ -548,7 +549,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "versailles" }, { id: "ciompi" }, { id: "hungary1956" },
-    { name: "The June Days uprising (1848)", text: "Paris workers rose against the closure of the National Workshops and were crushed.", url: "https://en.wikipedia.org/w/index.php?search=June+Days+uprising" }
+    { name: "The June Days uprising (1848)", text: "Paris workers rose against the closure of the National Workshops and were crushed.", url: "https://en.wikipedia.org/wiki/June_Days_uprising" }
   ],
   more: [
     ["read", "John Merriman — <em>Massacre: The Life and Death of the Paris Commune</em> (2014)", ""],

@@ -1,0 +1,15 @@
+/* Media for the Paris Commune deep dive (2026-12-04). All files on Wikimedia Commons; licences checked there. */
+Object.assign(window.MEDIA, {
+  pcCannons: { f: "Commune de Paris Les canons 18 mars 1871.jpg", cap: "National Guards bring back the cannon they had kept from the army, 18 March 1871. Print by J. Gaildrau.", by: "J. Gaildrau", lic: "Public domain" },
+  pcBarricadeMenil: { f: "Commune de Paris barricade de la Chaussée Ménilmontant.jpg", cap: "A barricade on the Chaussée de Ménilmontant, photographed on 18 March 1871, the first day of the Commune.", by: "Unknown photographer", lic: "Public domain" },
+  pcElection: { f: "Commune de Paris résultats des élection 28 mars 1871.jpg", cap: "The results of the Commune election are proclaimed in front of the Hôtel de Ville, 28 March 1871. Drawing by Auguste Lamy.", by: "Auguste Lamy", lic: "Public domain" },
+  pcDmitrieff: { f: "Elisabeth Dmitrieff.jpg", cap: "Élisabeth Dmitrieff, co-founder of the Women's Union, photographed in 1871 by Alphonse Liébert.", by: "Alphonse Liébert", lic: "Public domain" },
+  pcIssy: { f: "Fort d'Issy 1871 02.jpg", cap: "The barracks of the Fort d'Issy, wrecked by the Versailles army's bombardment, 1871. Photograph by Alphonse Liébert.", by: "Alphonse Liébert", lic: "Public domain" },
+  pcDombrowski: { f: "General Jaroslav Dombrowski.jpg", cap: "Jarosław Dąbrowski, the Polish exile who commanded the Commune's forces, from L'Illustration, 1871.", by: "A. Gilbert and J. Robertson", lic: "Public domain" },
+  pcThiersHouse: { f: "Maison d'Adophe Thiers (en cours de démolition), Commune de Paris (1871). Place Saint-Georges, 9ème arrondissement, Pari, PH23414.jpg", cap: "Adolphe Thiers's house on the Place Saint-Georges being demolished, May 1871. Photograph by Ernest Appert.", by: "Ernest Charles Appert (Paris Musées)", lic: "CC0", lu: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  pcHotelDeVille: { f: "Ruines de la Commune 1871. Hôtel de Ville après l'incendie, 4ème arrondissement, Paris. PH1625.jpg", cap: "The burnt-out Hôtel de Ville after Bloody Week, 1871.", by: "Anonymous photographer (Paris Musées)", lic: "CC0", lu: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  pcDelescluze: { f: "Louis Charles Delescluze - photo Étienne Carjat.jpg", cap: "Charles Delescluze, the Commune's last delegate for war, photographed by Étienne Carjat.", by: "Étienne Carjat", lic: "Public domain" },
+  pcVarlin: { f: "Eugène Varlin 1.jpg", cap: "Eugène Varlin, bookbinder, trade unionist and member of the Commune, around 1870.", by: "Unknown photographer", lic: "Public domain" },
+  pcMichelSatory: { f: "Louise Michel a Satory.jpg", cap: "Louise Michel held at the Satory camp near Versailles, 1871. Painting by Jules Girardet.", by: "Jules Girardet", lic: "Public domain" },
+  pcSacreCoeur: { f: "Sacré-Coeur de Montmartre.jpg", cap: "The basilica of Sacré-Cœur, built after 1875 on the hill of Montmartre where the Commune began.", by: "Trinchen", lic: "CC BY-SA 3.0", lu: "https://creativecommons.org/licenses/by-sa/3.0/" }
+});

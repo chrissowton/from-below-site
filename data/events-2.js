@@ -63,8 +63,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "matchwomen" }, { id: "tolpuddle" }, { id: "wavehill" },
-    { name: "The Paterson silk strike (1913)", text: "An IWW-led strike in New Jersey whose defeat prompted Flynn's reflections on strike organising.", url: "https://en.wikipedia.org/w/index.php?search=1913+Paterson+silk+strike" },
-    { name: "The Triangle Shirtwaist Factory fire (1911)", text: "A New York factory fire that killed 146 garment workers, mostly young immigrant women, and transformed labour law.", url: "https://en.wikipedia.org/w/index.php?search=Triangle+Shirtwaist+Factory+fire" }
+    { name: "The Paterson silk strike (1913)", text: "An IWW-led strike in New Jersey whose defeat prompted Flynn's reflections on strike organising.", url: "https://en.wikipedia.org/wiki/1913_Paterson_silk_strike" },
+    { name: "The Triangle Shirtwaist Factory fire (1911)", text: "A New York factory fire that killed 146 garment workers, mostly young immigrant women, and transformed labour law.", url: "https://en.wikipedia.org/wiki/Triangle_Shirtwaist_Factory_fire" }
   ],
   more: [
     ["read", "Bruce Watson — <em>Bread and Roses</em> (2005)", ""],
@@ -109,7 +109,7 @@ window.EVENTS.push(
 <p>The colonial government sent police and troops. On several occasions in December, troops opened fire on crowds of women, and more than fifty women are generally reported to have been killed.[3] The last soldiers left Owerri on 27 December 1929, and more than thirty "collective punishment" inquiries were held in the following weeks.[1]</p>`,
   gallery: ["abaGrave"],
   sources: [
-    ["Wikipedia, 'Women's War', on the Oloko incident, the gathering at Okugo's office, the spread of the protests, the damage to native courts and stores, and the colonial inquiries.", "https://en.wikipedia.org/w/index.php?search=Women%27s+War+1929+Nigeria"],
+    ["Wikipedia, 'Women's War', on the Oloko incident, the gathering at Okugo's office, the spread of the protests, the damage to native courts and stores, and the colonial inquiries.", "https://en.wikipedia.org/wiki/Women's_War"],
     ["Judith Van Allen, '\"Sitting on a Man\": Colonialism and the Lost Political Institutions of Igbo Women', <em>Canadian Journal of African Studies</em> 6:2 (1972).", ""],
     ["Toyin Falola and Adam Paddock, <em>The Women's War of 1929: Gender and Violence in Colonial Nigeria</em> (Carolina Academic Press, 2011).", ""],
     ["Nina Emma Mba, <em>Nigerian Women Mobilized: Women's Political Activity in Southern Nigeria, 1900–1965</em> (University of California, 1982).", ""]
@@ -131,13 +131,13 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "haiti" }, { id: "saltmarch" }, { id: "chipko" },
-    { name: "The Abeokuta Women's Revolt (1940s)", text: "A campaign led by Funmilayo Ransome-Kuti against unfair taxation of women, which forced the abdication of the Alake of Abeokuta.", url: "https://en.wikipedia.org/w/index.php?search=Abeokuta+Women%27s+Revolt" }
+    { name: "The Abeokuta Women's Revolt (1940s)", text: "A campaign led by Funmilayo Ransome-Kuti against unfair taxation of women, which forced the abdication of the Alake of Abeokuta.", url: "https://en.wikipedia.org/wiki/Abeokuta_Women's_Revolt" }
   ],
   more: [
     ["read", "Toyin Falola and Adam Paddock — <em>The Women's War of 1929</em> (2011)", ""],
     ["read", "Judith Van Allen — '\"Sitting on a Man\"' (1972)", ""],
     ["read", "Misty L. Bastian — '\"Vultures of the Marketplace\": Southeastern Nigerian Women and Discourses of the Ogu Umunwaanyi (Women's War) of 1929', in Jean Allman et al. (eds), <em>Women in African Colonial Histories</em> (2002)", ""],
-    ["online", "Wikipedia: Women's War", "https://en.wikipedia.org/w/index.php?search=Women%27s+War+1929+Nigeria"]
+    ["online", "Wikipedia: Women's War", "https://en.wikipedia.org/wiki/Women's_War"]
   ]
 },
 /* ------------------------------------------------------------------ SALT MARCH */
@@ -180,7 +180,7 @@ window.EVENTS.push(
   sources: [
     ["Wikipedia, 'Salt March', citing Gandhi's collected works, Nehru's autobiography and contemporary government reports; all quotations in this section except Miller's.", "https://en.wikipedia.org/wiki/Salt_March"],
     ["Encyclopaedia Britannica, 'Salt March': Dharasana raid of 21 May 1930 led by Sarojini Naidu with some 2,500 marchers; some 60,000 jailed by the end of the year.", "https://www.britannica.com/event/Salt-March"],
-    ["Webb Miller, <em>I Found No Peace</em> (1936), reproducing his United Press dispatch; quoted in Wikipedia, 'Dharasana Satyagraha'.", "https://en.wikipedia.org/w/index.php?search=Dharasana+Satyagraha"],
+    ["Webb Miller, <em>I Found No Peace</em> (1936), reproducing his United Press dispatch; quoted in Wikipedia, 'Dharasana Satyagraha'.", "https://en.wikipedia.org/wiki/Dharasana_Satyagraha"],
     ["Thomas Weber, <em>On the Salt March: The Historiography of Gandhi's March to Dandi</em> (HarperCollins India, 1997).", ""]
   ],
   next: `
@@ -199,8 +199,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "selma" }, { id: "aba" }, { id: "chipko" },
-    { name: "The Boston Tea Party (1773)", text: "American colonists' defiance of a British tax, to which <em>Time</em> compared the Salt March.", url: "https://en.wikipedia.org/w/index.php?search=Boston+Tea+Party" },
-    { name: "The Quit India Movement (1942)", text: "Gandhi's later mass campaign demanding an immediate end to British rule.", url: "https://en.wikipedia.org/w/index.php?search=Quit+India+Movement" }
+    { name: "The Boston Tea Party (1773)", text: "American colonists' defiance of a British tax, to which <em>Time</em> compared the Salt March.", url: "https://en.wikipedia.org/wiki/Boston_Tea_Party" },
+    { name: "The Quit India Movement (1942)", text: "Gandhi's later mass campaign demanding an immediate end to British rule.", url: "https://en.wikipedia.org/wiki/Quit_India_Movement" }
   ],
   more: [
     ["visit", "National Salt Satyagraha Memorial, Dandi, Gujarat", ""],
@@ -269,7 +269,7 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "stonewall" }, { id: "plazademayo" },
-    { name: "The Battle of Lewisham (1977)", text: "Counter-demonstrators in south London confronted a National Front march.", url: "https://en.wikipedia.org/w/index.php?search=Battle+of+Lewisham" }
+    { name: "The Battle of Lewisham (1977)", text: "Counter-demonstrators in south London confronted a National Front march.", url: "https://en.wikipedia.org/wiki/Battle_of_Lewisham" }
   ],
   more: [
     ["visit", "The Cable Street mural, St George's Town Hall, 236 Cable Street, London E1", ""],
@@ -342,8 +342,8 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "peterloo" }, { id: "saltmarch" }, { id: "soweto" },
-    { name: "The Montgomery bus boycott (1955–56)", text: "A year-long boycott of segregated buses that brought Martin Luther King Jr. and Rosa Parks to national prominence.", url: "https://en.wikipedia.org/w/index.php?search=Montgomery+bus+boycott" },
-    { name: "Bloody Sunday, Derry (1972)", text: "British soldiers shot 28 unarmed civil rights marchers in Northern Ireland, killing 14.", url: "https://en.wikipedia.org/w/index.php?search=Bloody+Sunday+1972" }
+    { name: "The Montgomery bus boycott (1955–56)", text: "A year-long boycott of segregated buses that brought Martin Luther King Jr. and Rosa Parks to national prominence.", url: "https://en.wikipedia.org/wiki/Montgomery_bus_boycott" },
+    { name: "Bloody Sunday, Derry (1972)", text: "British soldiers shot 28 unarmed civil rights marchers in Northern Ireland, killing 14.", url: "https://en.wikipedia.org/wiki/Bloody_Sunday_(1972)" }
   ],
   more: [
     ["visit", "Selma to Montgomery National Historic Trail (US National Park Service)", "https://www.nps.gov/semo/"],

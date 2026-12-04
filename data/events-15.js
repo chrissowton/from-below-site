@@ -85,8 +85,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "chipko" }, { id: "standingrock" }, { id: "oka" },
-    { name: "The Fosen protests (2023)", text: "Sámi activists occupied government offices over wind turbines on reindeer pastures.", url: "https://en.wikipedia.org/w/index.php?search=Fosen+Vind" },
-    { name: "The Narmada Bachao Andolan (1985– )", text: "A movement against large dams on the Narmada river in India.", url: "https://en.wikipedia.org/w/index.php?search=Narmada+Bachao+Andolan" }
+    { name: "The Fosen protests (2023)", text: "Sámi activists occupied government offices over wind turbines on reindeer pastures.", url: "https://en.wikipedia.org/wiki/Fosen_Vind_Wind_Farm" },
+    { name: "The Narmada Bachao Andolan (1985– )", text: "A movement against large dams on the Narmada river in India.", url: "https://en.wikipedia.org/wiki/Narmada_Bachao_Andolan" }
   ],
   more: [
     ["online", "Wikipedia: Alta controversy", "https://en.wikipedia.org/wiki/Alta_controversy"],
@@ -181,8 +181,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "standingrock" }, { id: "alcatraz" }, { id: "wavehill" },
-    { name: "Idle No More (2012– )", text: "A movement for Indigenous sovereignty and environmental protection in Canada.", url: "https://en.wikipedia.org/w/index.php?search=Idle+No+More" },
-    { name: "The Ipperwash Crisis (1995)", text: "A land occupation in Ontario in which the protester Dudley George was killed by police.", url: "https://en.wikipedia.org/w/index.php?search=Ipperwash+Crisis" }
+    { name: "Idle No More (2012– )", text: "A movement for Indigenous sovereignty and environmental protection in Canada.", url: "https://en.wikipedia.org/wiki/Idle_No_More" },
+    { name: "The Ipperwash Crisis (1995)", text: "A land occupation in Ontario in which the protester Dudley George was killed by police.", url: "https://en.wikipedia.org/wiki/Ipperwash_Crisis" }
   ],
   more: [
     ["watch", "<em>Kanehsatake: 270 Years of Resistance</em> (1993), directed by Alanis Obomsawin (National Film Board of Canada)", "https://www.nfb.ca/film/kanehsatake_270_years_of_resistance/"],
@@ -278,8 +278,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "glasgow" }, { id: "matchwomen" }, { id: "iquique" },
-    { name: "The Seattle General Strike (1919)", text: "A five-day general strike in Seattle earlier in 1919.", url: "https://en.wikipedia.org/w/index.php?search=Seattle+General+Strike" },
-    { name: "The 1926 General Strike in Britain", text: "Nine days of strike in support of the coal miners.", url: "https://en.wikipedia.org/w/index.php?search=1926+United+Kingdom+general+strike" }
+    { name: "The Seattle General Strike (1919)", text: "A five-day general strike in Seattle earlier in 1919.", url: "https://en.wikipedia.org/wiki/Seattle_General_Strike" },
+    { name: "The 1926 General Strike in Britain", text: "Nine days of strike in support of the coal miners.", url: "https://en.wikipedia.org/wiki/1926_United_Kingdom_general_strike" }
   ],
   more: [
     ["read", "David Jay Bercuson — <em>Confrontation at Winnipeg</em> (1974; revised 1990)", ""],
@@ -371,8 +371,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "setif" }, { id: "maumau" }, { id: "surabaya" },
-    { name: "The Thiaroye massacre (1944)", text: "French troops killed West African soldiers demanding their pay in Senegal.", url: "https://en.wikipedia.org/w/index.php?search=Thiaroye+massacre" },
-    { name: "The Bamileke war in Cameroon (1955–1971)", text: "France's war against the UPC independence movement.", url: "https://en.wikipedia.org/w/index.php?search=Bamileke+War" }
+    { name: "The Thiaroye massacre (1944)", text: "French troops killed West African soldiers demanding their pay in Senegal.", url: "https://en.wikipedia.org/wiki/Thiaroye_massacre" },
+    { name: "The Bamileke war in Cameroon (1955–1971)", text: "France's war against the UPC independence movement.", url: "https://en.wikipedia.org/wiki/Cameroon_War" }
   ],
   more: [
     ["read", "Jennifer Cole — <em>Forget Colonialism? Sacrifice and the Art of Memory in Madagascar</em> (2001)", ""],
@@ -464,8 +464,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "tunisia" }, { id: "egypt1919" }, { id: "thailand1973" },
-    { name: "The Sudanese revolution (2018–19)", text: "Mass protests led by professionals' associations that toppled Omar al-Bashir.", url: "https://en.wikipedia.org/w/index.php?search=Sudanese+revolution" },
-    { name: "The 1985 Sudanese uprising", text: "A general strike that overthrew President Nimeiri.", url: "https://en.wikipedia.org/w/index.php?search=1985+Sudanese+coup" }
+    { name: "The Sudanese revolution (2018–19)", text: "Mass protests led by professionals' associations that toppled Omar al-Bashir.", url: "https://en.wikipedia.org/wiki/Sudanese_revolution" },
+    { name: "The 1985 Sudanese uprising", text: "A general strike that overthrew President Nimeiri.", url: "https://en.wikipedia.org/wiki/1985_Sudanese_coup_d'%C3%A9tat" }
   ],
   more: [
     ["read", "Willow J. Berridge — <em>Civil Uprisings in Modern Sudan</em> (2015)", ""],
@@ -557,7 +557,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peoplepower" }, { id: "tunisia" }, { id: "mongolia1990" },
-    { name: "The 1990 People's Movement in Nepal", text: "The first Jana Andolan, which ended absolute monarchy and introduced multi-party democracy.", url: "https://en.wikipedia.org/w/index.php?search=1990+People%27s+Movement+Nepal" }
+    { name: "The 1990 People's Movement in Nepal", text: "The first Jana Andolan, which ended absolute monarchy and introduced multi-party democracy.", url: "https://en.wikipedia.org/wiki/1990_Nepalese_revolution" }
   ],
   more: [
     ["read", "Prashant Jha — <em>Battles of the New Republic</em> (2014)", ""],

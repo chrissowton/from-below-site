@@ -65,10 +65,11 @@ window.DEEP.chile = {
       text: "The Rettig Report of 1991 found that over 2,000 people had been killed for political reasons. The Valech Report of 2004 recognised 27,255 people as direct victims of political imprisonment, 94% of whom said they had been tortured; a second report in 2011 reviewed about 32,000 new cases.",
       src: [["Wikipedia, 'Rettig Report'", "https://en.wikipedia.org/wiki/Rettig_Report"], ["Wikipedia, 'Valech Report'", "https://en.wikipedia.org/wiki/Valech_Report"]] }
   ],
-  memoryNote: `<p>Places of torture and detention, such as Villa Grimaldi and the National Stadium, have become memorials. Trials of those responsible have continued for decades; the last of the officers convicted of Víctor Jara's murder who was still at large was captured in 2026. In Chile, the coup and the dictatorship still divide opinion.</p>`,
+  memoryNote: `<p>Places of torture and detention, such as Villa Grimaldi and the National Stadium, have become memorials. Trials of those responsible have continued for decades; the last of the officers convicted of Víctor Jara's murder who was still at large, the retired colonel Nelson Haase Mazzei, was captured in July 2026. In Chile, the coup and the dictatorship still divide opinion.</p>`,
   sources: [
     ["Wikipedia, '1973 Chilean coup d'état'", "https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat"],
     ["Wikipedia, 'Rettig Report'", "https://en.wikipedia.org/wiki/Rettig_Report"],
+    ["Associated Press, 'A fugitive colonel is finally jailed in Chilean Víctor Jara's murder case' (27 July 2026)", "https://abcnews.com/International/wireStory/fugitive-colonel-finally-jailed-chilean-vctor-jaras-murder-135137700"],
     ["Map data: Natural Earth (public domain), via world-atlas by Mike Bostock", "https://github.com/topojson/world-atlas"]
   ]
 };

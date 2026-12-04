@@ -79,7 +79,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "majimaji" }, { id: "kongowara" }, { id: "malagasy" },
-    { name: "The Wiriyamu massacre (1972)", text: "A massacre of villagers by Portuguese troops in Mozambique.", url: "https://en.wikipedia.org/w/index.php?search=Wiriyamu+massacre" }
+    { name: "The Wiriyamu massacre (1972)", text: "A massacre of villagers by Portuguese troops in Mozambique.", url: "https://en.wikipedia.org/wiki/Wiriyamu_Massacre" }
   ],
   more: [
     ["read", "John Marcum — <em>The Angolan Revolution</em>, vol. 1 (1969)", ""],
@@ -167,7 +167,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "egypt1919" }, { id: "iran1906" }, { id: "sudan1964" },
-    { name: "The 2019 Iraqi protests (Tishreen)", text: "Mass youth-led protests against corruption and sectarian politics.", url: "https://en.wikipedia.org/w/index.php?search=2019%E2%80%932021+Iraqi+protests" }
+    { name: "The 2019 Iraqi protests (Tishreen)", text: "Mass youth-led protests against corruption and sectarian politics.", url: "https://en.wikipedia.org/wiki/2019%E2%80%932021_Iraqi_protests" }
   ],
   more: [
     ["read", "Hanna Batatu — <em>The Old Social Classes and the Revolutionary Movements of Iraq</em> (1978)", ""],
@@ -262,7 +262,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "egypt1919" }, { id: "wathbah" }, { id: "maumau" },
-    { name: "The Syrian general strike (1936)", text: "A fifty-day strike that won a promise of self-government from France.", url: "https://en.wikipedia.org/w/index.php?search=Syrian+general+strike+1936" }
+    { name: "The Syrian general strike (1936)", text: "A fifty-day strike that won a promise of self-government from France.", url: "https://en.wikipedia.org/wiki/Arab_general_strike" }
   ],
   more: [
     ["read", "Matthew Hughes — <em>Britain's Pacification of Palestine</em> (2019)", ""],
@@ -352,7 +352,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "iran1906" }, { id: "tunisia" }, { id: "plazademayo" },
-    { name: "The Iranian Green Movement (2009)", text: "Mass protests against the disputed presidential election.", url: "https://en.wikipedia.org/w/index.php?search=2009+Iranian+presidential+election+protests" }
+    { name: "The Iranian Green Movement (2009)", text: "Mass protests against the disputed presidential election.", url: "https://en.wikipedia.org/wiki/2009_Iranian_presidential_election_protests" }
   ],
   more: [
     ["online", "Wikipedia: Mahsa Amini protests", "https://en.wikipedia.org/wiki/Mahsa_Amini_protests"],
@@ -440,7 +440,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "alta" }, { id: "standingrock" }, { id: "alcatraz" },
-    { name: "Bastion Point (1977–78)", text: "Ngāti Whātua protesters occupied land in Auckland for 506 days.", url: "https://en.wikipedia.org/w/index.php?search=Bastion+Point" }
+    { name: "Bastion Point (1977–78)", text: "Ngāti Whātua protesters occupied land in Auckland for 506 days.", url: "https://en.wikipedia.org/wiki/Bastion_Point" }
   ],
   more: [
     ["online", "Protect Kahoʻolawe ʻOhana", "https://www.protectkahoolaweohana.org/"],
@@ -532,7 +532,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "mau" }, { id: "maoripetition" }, { id: "oka" },
-    { name: "The Bougainville conflict (1988–1998)", text: "A war over a copper mine and independence in Papua New Guinea.", url: "https://en.wikipedia.org/w/index.php?search=Bougainville+Civil+War" }
+    { name: "The Bougainville conflict (1988–1998)", text: "A war over a copper mine and independence in Papua New Guinea.", url: "https://en.wikipedia.org/wiki/Bougainville_conflict" }
   ],
   more: [
     ["read", "David Chappell — <em>The Kanak Awakening</em> (2013)", ""],

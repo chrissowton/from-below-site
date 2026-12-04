@@ -84,8 +84,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "male" }, { id: "tupacamaru" },
-    { name: "The Maroons of Jamaica", text: "Communities of escaped enslaved people who forced the British to sign treaties in 1739.", url: "https://en.wikipedia.org/w/index.php?search=Jamaican+Maroons" },
-    { name: "San Basilio de Palenque, Colombia", text: "A free town founded by escaped Africans in the seventeenth century, still home to their descendants.", url: "https://en.wikipedia.org/w/index.php?search=San+Basilio+de+Palenque" }
+    { name: "The Maroons of Jamaica", text: "Communities of escaped enslaved people who forced the British to sign treaties in 1739.", url: "https://en.wikipedia.org/wiki/Jamaican_Maroons" },
+    { name: "San Basilio de Palenque, Colombia", text: "A free town founded by escaped Africans in the seventeenth century, still home to their descendants.", url: "https://en.wikipedia.org/wiki/San_Basilio_de_Palenque" }
   ],
   more: [
     ["read", "Stuart B. Schwartz — <em>Slaves, Peasants, and Rebels</em> (1992)", ""],
@@ -178,8 +178,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "palmares" },
-    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising of enslaved people led by Samuel Sharpe that hastened British abolition.", url: "https://en.wikipedia.org/w/index.php?search=Baptist+War" },
-    { name: "Nat Turner's Rebellion (1831)", text: "A revolt of enslaved people in Virginia, USA.", url: "https://en.wikipedia.org/w/index.php?search=Nat+Turner%27s+slave+rebellion" }
+    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising of enslaved people led by Samuel Sharpe that hastened British abolition.", url: "https://en.wikipedia.org/wiki/Baptist_War" },
+    { name: "Nat Turner's Rebellion (1831)", text: "A revolt of enslaved people in Virginia, USA.", url: "https://en.wikipedia.org/wiki/Nat_Turner's_Rebellion" }
   ],
   more: [
     ["read", "João José Reis — <em>Slave Rebellion in Brazil: The Muslim Uprising of 1835 in Bahia</em> (1993)", ""],
@@ -273,8 +273,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "aba" }, { id: "maumau" }, { id: "ghana" },
-    { name: "The Maji Maji Rebellion (1905–07)", text: "A rising against German colonial rule in Tanganyika.", url: "https://en.wikipedia.org/w/index.php?search=Maji+Maji+Rebellion" },
-    { name: "Nehanda and the First Chimurenga (1896–97)", text: "Shona and Ndebele resistance to British colonialism in present-day Zimbabwe.", url: "https://en.wikipedia.org/w/index.php?search=Second+Matabele+War" }
+    { name: "The Maji Maji Rebellion (1905–07)", text: "A rising against German colonial rule in Tanganyika.", url: "https://en.wikipedia.org/wiki/Maji_Maji_Rebellion" },
+    { name: "Nehanda and the First Chimurenga (1896–97)", text: "Shona and Ndebele resistance to British colonialism in present-day Zimbabwe.", url: "https://en.wikipedia.org/wiki/First_Chimurenga" }
   ],
   more: [
     ["read", "A. Adu Boahen — <em>Yaa Asantewaa and the Asante-British War of 1900–1</em> (2003)", ""],
@@ -370,8 +370,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peterloo" }, { id: "matchwomen" }, { id: "dakarniger" },
-    { name: "The Ludlow Massacre (1914)", text: "The killing of striking miners' families in Colorado, USA.", url: "https://en.wikipedia.org/w/index.php?search=Ludlow+Massacre" },
-    { name: "The Banana Massacre (1928)", text: "Colombian troops fired on striking United Fruit Company workers.", url: "https://en.wikipedia.org/w/index.php?search=Banana+massacre" }
+    { name: "The Ludlow Massacre (1914)", text: "The killing of striking miners' families in Colorado, USA.", url: "https://en.wikipedia.org/wiki/Ludlow_Massacre" },
+    { name: "The Banana Massacre (1928)", text: "Colombian troops fired on striking United Fruit Company workers.", url: "https://en.wikipedia.org/wiki/Banana_Massacre" }
   ],
   more: [
     ["listen", "<em>Cantata Santa María de Iquique</em> (1970), by Luis Advis, performed by Quilapayún", ""],
@@ -465,8 +465,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "zapatistas" }, { id: "diggers" }, { id: "landwar" },
-    { name: "The Landless Workers' Movement (MST), Brazil (1984– )", text: "A movement that occupies unused land to win land reform.", url: "https://en.wikipedia.org/w/index.php?search=Landless+Workers%27+Movement" },
-    { name: "Bolivian land reform (1953)", text: "A major land reform following the Bolivian Revolution of 1952.", url: "https://en.wikipedia.org/w/index.php?search=Bolivian+National+Revolution" }
+    { name: "The Landless Workers' Movement (MST), Brazil (1984– )", text: "A movement that occupies unused land to win land reform.", url: "https://en.wikipedia.org/wiki/Landless_Workers'_Movement" },
+    { name: "Bolivian land reform (1953)", text: "A major land reform following the Bolivian Revolution of 1952.", url: "https://en.wikipedia.org/wiki/Bolivian_National_Revolution" }
   ],
   more: [
     ["read", "John Womack Jr. — <em>Zapata and the Mexican Revolution</em> (1968)", ""],
@@ -562,8 +562,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "saltmarch" }, { id: "tunisia" }, { id: "setif" },
-    { name: "The March First Movement, Korea (1919)", text: "Mass protests for independence from Japanese rule.", url: "https://en.wikipedia.org/w/index.php?search=March+1st+Movement" },
-    { name: "The May Fourth Movement, China (1919)", text: "Student protests against the Paris Peace Conference's treatment of China.", url: "https://en.wikipedia.org/w/index.php?search=May+Fourth+Movement" }
+    { name: "The March First Movement, Korea (1919)", text: "Mass protests for independence from Japanese rule.", url: "https://en.wikipedia.org/wiki/March_First_Movement" },
+    { name: "The May Fourth Movement, China (1919)", text: "Student protests against the Paris Peace Conference's treatment of China.", url: "https://en.wikipedia.org/wiki/May_Fourth_Movement" }
   ],
   more: [
     ["read", "Naguib Mahfouz — <em>Palace Walk</em> (novel, 1956)", ""],

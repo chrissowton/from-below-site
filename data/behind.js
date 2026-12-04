@@ -19,6 +19,7 @@ window.BEHIND = {
     figures: [
       { id: "soweto", event: "Soweto, 1976", official: "23 dead on the first day (government's first figure)", other: "176 usually given; many sources suggest more" },
       { id: "setif", event: "Sétif and Guelma, 1945", official: "1,020 Algerians killed (French authorities' first estimate)", other: "3,000–30,000 (historians); 45,000 (Algerian government)" },
+      { deep: "paris", event: "Bloody Week, Paris, 1871", official: "Army report gave only its own losses (877 killed, April–May); Communard deaths 'very incomplete'", other: "6,000–7,000 (Robert Tombs, 2012) to 10,000–15,000 or more (other historians)" },
       { deep: "algeria", event: "Paris, 17 October 1961", official: "Denied for 37 years; 40 deaths acknowledged in 1998", other: "200–300 (some historians)" },
       { deep: "southafrica", event: "Sharpeville, 1960", official: "69 dead, 180 injured (police record)", other: "At least 91 dead and 238 wounded (more recent research)" },
       { id: "guadeloupe1967", event: "Pointe-à-Pitre, 1967", official: "7 dead (official toll at the time)", other: "At least 87 (admitted by France decades later)" },

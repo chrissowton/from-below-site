@@ -86,8 +86,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "selma" }, { id: "cablestreet" },
-    { name: "The Montgomery bus boycott (1955–56)", text: "The American boycott that directly inspired Bristol's campaigners.", url: "https://en.wikipedia.org/w/index.php?search=Montgomery+bus+boycott" },
-    { name: "The Mangrove Nine (1970–71)", text: "A landmark trial in London after a protest against police raids on a Notting Hill restaurant.", url: "https://en.wikipedia.org/w/index.php?search=Mangrove+Nine" }
+    { name: "The Montgomery bus boycott (1955–56)", text: "The American boycott that directly inspired Bristol's campaigners.", url: "https://en.wikipedia.org/wiki/Montgomery_bus_boycott" },
+    { name: "The Mangrove Nine (1970–71)", text: "A landmark trial in London after a protest against police raids on a Notting Hill restaurant.", url: "https://en.wikipedia.org/wiki/Mangrove_Nine" }
   ],
   more: [
     ["read", "Madge Dresser — <em>Black and White on the Buses</em> (1986)", ""],
@@ -181,8 +181,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "nzvote" }, { id: "matchwomen" }, { id: "aba" },
-    { name: "Black Monday, Poland (2016)", text: "A women's strike against proposed abortion restrictions, modelled on Iceland's day off.", url: "https://en.wikipedia.org/w/index.php?search=Black+Protest+Poland+2016" },
-    { name: "The Ford sewing machinists' strike (1968)", text: "Women workers at Dagenham whose strike helped lead to Britain's Equal Pay Act.", url: "https://en.wikipedia.org/w/index.php?search=Ford+sewing+machinists+strike+1968" }
+    { name: "Black Monday, Poland (2016)", text: "A women's strike against proposed abortion restrictions, modelled on Iceland's day off.", url: "https://en.wikipedia.org/wiki/All-Poland_Women's_Strike" },
+    { name: "The Ford sewing machinists' strike (1968)", text: "Women workers at Dagenham whose strike helped lead to Britain's Equal Pay Act.", url: "https://en.wikipedia.org/wiki/Ford_sewing_machinists_strike_of_1968" }
   ],
   more: [
     ["read", "BBC News: 'The day Iceland's women went on strike' (24 October 2015)", ""],
@@ -231,7 +231,7 @@ window.EVENTS.push(
 <p>On 28 April 1977, Joseph Califano signed the regulations without the proposed changes. The occupiers left the building on 30 April.[1]</p>`,
   gallery: ["edRoberts"],
   sources: [
-    ["Wikipedia, 'Section 504 sit-ins', on the events in San Francisco, the coalition of supporters, the quotations, the hearing, the Washington delegation and the signing on 28 April 1977.", "https://en.wikipedia.org/w/index.php?search=Section+504+sit-in"],
+    ["Wikipedia, 'Section 504 sit-ins', on the events in San Francisco, the coalition of supporters, the quotations, the hearing, the Washington delegation and the signing on 28 April 1977.", "https://en.wikipedia.org/wiki/Section_504_sit-ins"],
     ["Rehabilitation Act of 1973, Section 504 (29 U.S.C. § 794).", "https://www.law.cornell.edu/uscode/text/29/794"],
     ["Judith Heumann with Kristen Joiner, <em>Being Heumann: An Unrepentant Memoir of a Disability Rights Activist</em> (Beacon Press, 2020).", ""],
     ["Kitty Cone, 'Short History of the 504 Sit-in', Disability Rights Education and Defense Fund (DREDF).", "https://dredf.org/504-sit-in-20th-anniversary/short-history-of-the-504-sit-in/"]
@@ -279,14 +279,14 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "selma" }, { id: "stonewall" }, { id: "bristolbus" },
-    { name: "The Capitol Crawl (1990)", text: "Disabled activists abandoned their wheelchairs and crawled up the steps of the US Capitol to demand passage of the Americans with Disabilities Act.", url: "https://en.wikipedia.org/w/index.php?search=Capitol+Crawl" },
-    { name: "The Deaf President Now protest (1988)", text: "Students at Gallaudet University forced the appointment of the university's first Deaf president.", url: "https://en.wikipedia.org/w/index.php?search=Deaf+President+Now" }
+    { name: "The Capitol Crawl (1990)", text: "Disabled activists abandoned their wheelchairs and crawled up the steps of the US Capitol to demand passage of the Americans with Disabilities Act.", url: "https://en.wikipedia.org/wiki/Capitol_Crawl" },
+    { name: "The Deaf President Now protest (1988)", text: "Students at Gallaudet University forced the appointment of the university's first Deaf president.", url: "https://en.wikipedia.org/wiki/Deaf_President_Now" }
   ],
   more: [
     ["watch", "<em>Crip Camp: A Disability Revolution</em> (2020), directed by Nicole Newnham and James LeBrecht", ""],
     ["read", "Judith Heumann — <em>Being Heumann</em> (2020)", ""],
     ["online", "Kitty Cone, 'Short History of the 504 Sit-in' (DREDF)", "https://dredf.org/504-sit-in-20th-anniversary/short-history-of-the-504-sit-in/"],
-    ["online", "Wikipedia: Section 504 sit-ins", "https://en.wikipedia.org/w/index.php?search=Section+504+sit-in"]
+    ["online", "Wikipedia: Section 504 sit-ins", "https://en.wikipedia.org/wiki/Section_504_sit-ins"]
   ]
 },
 /* ------------------------------------------------------------------ GWANGJU */
@@ -378,8 +378,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "solidarity" }, { id: "soweto" }, { id: "peterloo" },
-    { name: "The Tiananmen Square protests (1989)", text: "Student-led pro-democracy protests in Beijing ended by a military crackdown.", url: "https://en.wikipedia.org/w/index.php?search=1989+Tiananmen+Square+protests" },
-    { name: "The June Democratic Struggle (1987)", text: "Nationwide protests that forced South Korea's transition to democracy.", url: "https://en.wikipedia.org/w/index.php?search=June+Democratic+Struggle" }
+    { name: "The Tiananmen Square protests (1989)", text: "Student-led pro-democracy protests in Beijing ended by a military crackdown.", url: "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre" },
+    { name: "The June Democratic Struggle (1987)", text: "Nationwide protests that forced South Korea's transition to democracy.", url: "https://en.wikipedia.org/wiki/June_Democratic_Struggle" }
   ],
   more: [
     ["read", "Han Kang — <em>Human Acts</em> (2014; English translation by Deborah Smith, 2016)", ""],
@@ -481,8 +481,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "gwangju" }, { id: "lawrence" }, { id: "tolpuddle" },
-    { name: "The Velvet Revolution, Czechoslovakia (1989)", text: "Non-violent mass protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/w/index.php?search=Velvet+Revolution" },
-    { name: "The UK miners' strike (1984–85)", text: "A year-long strike against pit closures, one of the most bitter industrial disputes in British history.", url: "https://en.wikipedia.org/w/index.php?search=UK+miners%27+strike+1984%E2%80%931985" }
+    { name: "The Velvet Revolution, Czechoslovakia (1989)", text: "Non-violent mass protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/wiki/Velvet_Revolution" },
+    { name: "The UK miners' strike (1984–85)", text: "A year-long strike against pit closures, one of the most bitter industrial disputes in British history.", url: "https://en.wikipedia.org/wiki/1984%E2%80%931985_United_Kingdom_miners'_strike" }
   ],
   more: [
     ["visit", "European Solidarity Centre, Gdańsk", "https://ecs.gda.pl/"],

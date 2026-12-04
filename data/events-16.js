@@ -80,7 +80,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "winnipeg" }, { id: "bussa" }, { id: "dakarniger" },
-    { name: "The 1938 labour rebellion in Jamaica", text: "Strikes and riots that gave birth to Jamaica's unions and parties.", url: "https://en.wikipedia.org/w/index.php?search=1938+labour+rebellion+Jamaica" }
+    { name: "The 1938 labour rebellion in Jamaica", text: "Strikes and riots that gave birth to Jamaica's unions and parties.", url: "https://en.wikipedia.org/wiki/British_West_Indian_labour_unrest_of_1934%E2%80%931939" }
   ],
   more: [
     ["read", "O. Nigel Bolland — <em>On the March: Labour Rebellions in the British Caribbean, 1934–39</em> (1995)", ""],
@@ -169,7 +169,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peterloo" }, { id: "iquique" }, { id: "morantbay" },
-    { name: "The Jayuya Uprising (1950)", text: "A Nationalist revolt in Puerto Rico suppressed by the National Guard.", url: "https://en.wikipedia.org/w/index.php?search=Jayuya+Uprising" }
+    { name: "The Jayuya Uprising (1950)", text: "A Nationalist revolt in Puerto Rico suppressed by the National Guard.", url: "https://en.wikipedia.org/wiki/Jayuya_Uprising" }
   ],
   more: [
     ["read", "Nelson A. Denis — <em>War Against All Puerto Ricans</em> (2015)", ""],
@@ -258,7 +258,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "trinidad1937" }, { id: "bristolbus" }, { id: "morantbay" },
-    { name: "The Black Power Revolution in Trinidad (1970)", text: "Protests and a mutiny inspired by Black Power ideas.", url: "https://en.wikipedia.org/w/index.php?search=Black+Power+Revolution" }
+    { name: "The Black Power Revolution in Trinidad (1970)", text: "Protests and a mutiny inspired by Black Power ideas.", url: "https://en.wikipedia.org/wiki/Black_Power_Revolution" }
   ],
   more: [
     ["read", "Gert Oostindie (ed.) — <em>Curaçao, 30 mei 1969</em> (1999, in Dutch)", ""],
@@ -346,7 +346,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "ghana" }, { id: "kongowara" }, { id: "soweto" },
-    { name: "The assassination of Patrice Lumumba (1961)", text: "The murder of the Congo's first prime minister.", url: "https://en.wikipedia.org/w/index.php?search=Assassination+of+Patrice+Lumumba" }
+    { name: "The assassination of Patrice Lumumba (1961)", text: "The murder of the Congo's first prime minister.", url: "https://en.wikipedia.org/wiki/Assassination_of_Patrice_Lumumba" }
   ],
   more: [
     ["read", "David Van Reybrouck — <em>Congo: The Epic History of a People</em> (2014)", ""],
@@ -431,7 +431,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "majimaji" }, { id: "chilembwe" }, { id: "leopoldville" },
-    { name: "The Congo Free State atrocities", text: "Forced labour and mass killing in King Leopold II's Congo.", url: "https://en.wikipedia.org/w/index.php?search=Atrocities+in+the+Congo+Free+State" }
+    { name: "The Congo Free State atrocities", text: "Forced labour and mass killing in King Leopold II's Congo.", url: "https://en.wikipedia.org/wiki/Atrocities_in_the_Congo_Free_State" }
   ],
   more: [
     ["read", "André Gide — <em>Travels in the Congo</em> (1927)", ""],
@@ -522,7 +522,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "maumau" }, { id: "malagasy" }, { id: "setif" },
-    { name: "The Algerian War of Independence (1954–1962)", text: "France's largest colonial war.", url: "https://en.wikipedia.org/w/index.php?search=Algerian+War" }
+    { name: "The Algerian War of Independence (1954–1962)", text: "France's largest colonial war.", url: "https://en.wikipedia.org/wiki/Algerian_War" }
   ],
   more: [
     ["read", "Thomas Deltombe, Manuel Domergue and Jacob Tatsitsa — <em>Kamerun!</em> (2011; English edition 2022)", ""],

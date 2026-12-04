@@ -85,7 +85,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "matchwomen" }, { id: "dakarniger" }, { id: "iquique" },
-    { name: "The Secession of the Plebs (494 BCE)", text: "Rome's plebeians withdrew from the city to win political rights.", url: "https://en.wikipedia.org/w/index.php?search=Secession+of+the+plebs" }
+    { name: "The Secession of the Plebs (494 BCE)", text: "Rome's plebeians withdrew from the city to win political rights.", url: "https://en.wikipedia.org/wiki/Secessio_plebis" }
   ],
   more: [
     ["read", "Leonard H. Lesko (ed.) — <em>Pharaoh's Workers: The Villagers of Deir el Medina</em> (Cornell University Press, 1994)", ""],
@@ -177,7 +177,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "palmares" }, { id: "zanj" },
-    { name: "The First Servile War (135–132 BCE)", text: "A great revolt of enslaved people in Sicily, led by Eunus.", url: "https://en.wikipedia.org/w/index.php?search=First+Servile+War" }
+    { name: "The First Servile War (135–132 BCE)", text: "A great revolt of enslaved people in Sicily, led by Eunus.", url: "https://en.wikipedia.org/wiki/First_Servile_War" }
   ],
   more: [
     ["read", "Barry Strauss — <em>The Spartacus War</em> (2009)", ""],
@@ -272,8 +272,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "goldenstool" }, { id: "aba" },
-    { name: "Boudica's revolt (60 CE–61)", text: "The Iceni queen led a revolt against Roman rule in Britain.", url: "https://en.wikipedia.org/w/index.php?search=Boudica" },
-    { name: "Lady Triệu (248 CE)", text: "A Vietnamese woman who led a later revolt against Chinese rule.", url: "https://en.wikipedia.org/w/index.php?search=Lady+Trieu" }
+    { name: "Boudica's revolt (60 CE–61)", text: "The Iceni queen led a revolt against Roman rule in Britain.", url: "https://en.wikipedia.org/wiki/Boudica" },
+    { name: "Lady Triệu (248 CE)", text: "A Vietnamese woman who led a later revolt against Chinese rule.", url: "https://en.wikipedia.org/wiki/Lady_Tri%E1%BB%87u" }
   ],
   more: [
     ["read", "Keith Weller Taylor — <em>The Birth of Vietnam</em> (1983)", ""],
@@ -363,8 +363,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peasants" }, { id: "spartacus" }, { id: "donghak" },
-    { name: "The Taiping Rebellion (1850–1864)", text: "A vast religious rebellion against the Qing dynasty.", url: "https://en.wikipedia.org/w/index.php?search=Taiping+Rebellion" },
-    { name: "The Red Turban Rebellions (1351–1368)", text: "Uprisings that overthrew the Mongol Yuan dynasty.", url: "https://en.wikipedia.org/w/index.php?search=Red+Turban+Rebellions" }
+    { name: "The Taiping Rebellion (1850–1864)", text: "A vast religious rebellion against the Qing dynasty.", url: "https://en.wikipedia.org/wiki/Taiping_Rebellion" },
+    { name: "The Red Turban Rebellions (1351–1368)", text: "Uprisings that overthrew the Mongol Yuan dynasty.", url: "https://en.wikipedia.org/wiki/Red_Turban_Rebellions" }
   ],
   more: [
     ["read", "Rafe de Crespigny — <em>Fire over Luoyang</em> (2016)", ""],
@@ -456,7 +456,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "spartacus" }, { id: "haiti" }, { id: "male" },
-    { name: "Slavery in the Indian Ocean world", text: "The long history of the slave trade from East Africa to Arabia, Persia and India.", url: "https://en.wikipedia.org/w/index.php?search=Indian+Ocean+slave+trade" }
+    { name: "Slavery in the Indian Ocean world", text: "The long history of the slave trade from East Africa to Arabia, Persia and India.", url: "https://en.wikipedia.org/wiki/Indian_Ocean_slave_trade" }
   ],
   more: [
     ["read", "Alexandre Popovic — <em>The Revolt of African Slaves in Iraq in the 3rd/9th Century</em> (1999)", ""],
@@ -546,8 +546,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peasants" }, { id: "matchwomen" }, { id: "deirmedina" },
-    { name: "The Jacquerie (1358)", text: "A peasant revolt in northern France during the Hundred Years' War.", url: "https://en.wikipedia.org/w/index.php?search=Jacquerie" },
-    { name: "The revolt of the weavers of Flanders (1302)", text: "Flemish craftsmen and workers defeated French knights at the Battle of the Golden Spurs.", url: "https://en.wikipedia.org/w/index.php?search=Battle+of+the+Golden+Spurs" }
+    { name: "The Jacquerie (1358)", text: "A peasant revolt in northern France during the Hundred Years' War.", url: "https://en.wikipedia.org/wiki/Jacquerie" },
+    { name: "The revolt of the weavers of Flanders (1302)", text: "Flemish craftsmen and workers defeated French knights at the Battle of the Golden Spurs.", url: "https://en.wikipedia.org/wiki/Battle_of_the_Golden_Spurs" }
   ],
   more: [
     ["read", "John M. Najemy — <em>A History of Florence, 1200–1575</em> (2006)", ""],

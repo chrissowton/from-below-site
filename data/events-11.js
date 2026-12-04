@@ -83,8 +83,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "peasants" }, { id: "ciompi" }, { id: "donghak" },
-    { name: "The Yamashiro Province ikki (1485–1493)", text: "Local warriors and villagers in Yamashiro expelled rival armies and governed themselves for eight years.", url: "https://en.wikipedia.org/w/index.php?search=Yamashiro+ikki" },
-    { name: "The German Peasants' War (1524–25)", text: "A great revolt of peasants inspired partly by radical religious ideas.", url: "https://en.wikipedia.org/w/index.php?search=German+Peasants%27+War" }
+    { name: "The Yamashiro Province ikki (1485–1493)", text: "Local warriors and villagers in Yamashiro expelled rival armies and governed themselves for eight years.", url: "https://en.wikipedia.org/wiki/Yamashiro_ikki" },
+    { name: "The German Peasants' War (1524–25)", text: "A great revolt of peasants inspired partly by radical religious ideas.", url: "https://en.wikipedia.org/wiki/German_Peasants'_War" }
   ],
   more: [
     ["read", "Carol Richmond Tsang — <em>War and Faith: Ikkō Ikki in Late Muromachi Japan</em> (2007)", ""],
@@ -182,8 +182,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "gwangju" }, { id: "yellowturban" }, { id: "ayala" },
-    { name: "The March First Movement (1919)", text: "Mass, non-violent protests for Korean independence from Japan.", url: "https://en.wikipedia.org/w/index.php?search=March+1st+Movement" },
-    { name: "The Boxer Rebellion (1899–1901)", text: "An anti-foreign uprising in northern China.", url: "https://en.wikipedia.org/w/index.php?search=Boxer+Rebellion" }
+    { name: "The March First Movement (1919)", text: "Mass, non-violent protests for Korean independence from Japan.", url: "https://en.wikipedia.org/wiki/March_First_Movement" },
+    { name: "The Boxer Rebellion (1899–1901)", text: "An anti-foreign uprising in northern China.", url: "https://en.wikipedia.org/wiki/Boxer_Rebellion" }
   ],
   more: [
     ["read", "George L. Kallander — <em>Salvation through Dissent</em> (2013)", ""],
@@ -273,8 +273,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "setif" }, { id: "maumau" }, { id: "goldenstool" },
-    { name: "The Easter Rising (1916)", text: "An armed rising for Irish independence during the First World War.", url: "https://en.wikipedia.org/w/index.php?search=Easter+Rising" },
-    { name: "The Chilembwe uprising (1915)", text: "A rising in Nyasaland (Malawi) against colonial rule and wartime recruitment.", url: "https://en.wikipedia.org/w/index.php?search=Chilembwe+uprising" }
+    { name: "The Easter Rising (1916)", text: "An armed rising for Irish independence during the First World War.", url: "https://en.wikipedia.org/wiki/Easter_Rising" },
+    { name: "The Chilembwe uprising (1915)", text: "A rising in Nyasaland (Malawi) against colonial rule and wartime recruitment.", url: "https://en.wikipedia.org/wiki/Chilembwe_uprising" }
   ],
   more: [
     ["read", "Aminat Chokobaeva, Cloé Drieu and Alexander Morrison (eds) — <em>The Central Asian Revolt of 1916</em> (2019)", ""],
@@ -366,8 +366,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "saltmarch" }, { id: "bristolbus" }, { id: "selma" },
-    { name: "The Vaikom Satyagraha (1924–25)", text: "A campaign for the right of lower castes to use the roads around a temple in Travancore.", url: "https://en.wikipedia.org/w/index.php?search=Vaikom+Satyagraha" },
-    { name: "The Greensboro sit-ins (1960)", text: "Black students sat at a 'whites-only' lunch counter in North Carolina.", url: "https://en.wikipedia.org/w/index.php?search=Greensboro+sit-ins" }
+    { name: "The Vaikom Satyagraha (1924–25)", text: "A campaign for the right of lower castes to use the roads around a temple in Travancore.", url: "https://en.wikipedia.org/wiki/Vaikom_Satyagraha" },
+    { name: "The Greensboro sit-ins (1960)", text: "Black students sat at a 'whites-only' lunch counter in North Carolina.", url: "https://en.wikipedia.org/wiki/Greensboro_sit-ins" }
   ],
   more: [
     ["read", "B. R. Ambedkar — <em>Annihilation of Caste</em> (1936)", ""],
@@ -464,8 +464,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "chipko" }, { id: "cochabamba" }, { id: "standingrock" },
-    { name: "The Bhopal disaster (1984)", text: "A gas leak at a pesticide plant in India that killed thousands.", url: "https://en.wikipedia.org/w/index.php?search=Bhopal+disaster" },
-    { name: "Love Canal (1978)", text: "Residents of a New York neighbourhood built on toxic waste fought for relocation.", url: "https://en.wikipedia.org/w/index.php?search=Love+Canal" }
+    { name: "The Bhopal disaster (1984)", text: "A gas leak at a pesticide plant in India that killed thousands.", url: "https://en.wikipedia.org/wiki/Bhopal_disaster" },
+    { name: "Love Canal (1978)", text: "Residents of a New York neighbourhood built on toxic waste fought for relocation.", url: "https://en.wikipedia.org/wiki/Love_Canal" }
   ],
   more: [
     ["read", "Timothy S. George — <em>Minamata: Pollution and the Struggle for Democracy in Postwar Japan</em> (2001)", ""],
@@ -563,8 +563,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "gwangju" }, { id: "solidarity" }, { id: "peoplepower" },
-    { name: "The Hong Kong protests of 2019–20", text: "Mass protests over an extradition law and democratic rights.", url: "https://en.wikipedia.org/w/index.php?search=2019%E2%80%932020+Hong+Kong+protests" },
-    { name: "The Prague Spring (1968)", text: "A period of reform in Czechoslovakia crushed by Soviet tanks.", url: "https://en.wikipedia.org/w/index.php?search=Prague+Spring" }
+    { name: "The Hong Kong protests of 2019–20", text: "Mass protests over an extradition law and democratic rights.", url: "https://en.wikipedia.org/wiki/2019%E2%80%932020_Hong_Kong_protests" },
+    { name: "The Prague Spring (1968)", text: "A period of reform in Czechoslovakia crushed by Soviet tanks.", url: "https://en.wikipedia.org/wiki/Prague_Spring" }
   ],
   more: [
     ["read", "Louisa Lim — <em>The People's Republic of Amnesia</em> (2014)", ""],

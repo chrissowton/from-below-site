@@ -9,9 +9,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 
 // ---- load the data the same way index.html does
-global.window = { EVENTS: [], MEDIA: {}, EXTRAS: {}, MOMENTS: [], THREADS: [], PATHWAYS: [], SITE: {} };
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-[...html.matchAll(/<script src="(data\/[^"]+)"/g)].forEach(m => (0, eval)(fs.readFileSync(path.join(ROOT, m[1]), "utf8")));
+require("./load").loadData();
 const W = global.window, MEDIA = W.MEDIA, SITE = W.SITE || {};
 W.EVENTS.forEach(e => { const x = W.EXTRAS[e.id]; if (x) Object.keys(x).forEach(k => { if (!e[k]) e[k] = x[k]; }); });
 const TR = W.STORY_TRIAL || {};
@@ -178,3 +176,64 @@ if (BASE) {
 } else {
   console.log("SITE.url is not set in data/site.js, so no sitemap was written. Set it and run this again.");
 }
+
+// ---- bundle the site's scripts for fast loading
+// The page first loads a small "core" file — everything the map and home page need, with each story's title, place, date,
+// summary and picture — and then, in the background, a "full" file with the stories' full text, the deep dives and their maps.
+// Story edits (data/edits-*.js) and check records (data/reviews.js, extras) are applied here, exactly as the browser used to.
+// Program files (assets/js/*) stay separate. The tags between <!-- scripts:start --> and <!-- scripts:end --> in index.html
+// are rewritten each time. Bundle names include a hash of their content, so browsers never use a stale copy.
+(function bundle() {
+  const crypto = require("crypto");
+  const { scriptList, loadData } = require("./load");
+  const list = scriptList(), outDir = path.join(ROOT, "assets", "bundle");
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.readdirSync(outDir).filter(f => /^(data|core|full)-.*\.js$/.test(f)).forEach(f => fs.unlinkSync(path.join(outDir, f)));
+  const W = loadData();
+  // apply extras and story edits exactly as assets/js/app.js does
+  const X = W.EXTRAS || {}, T = W.STORY_TRIAL || {};
+  W.EVENTS.forEach(e => { if (X[e.id]) Object.keys(X[e.id]).forEach(k => { if (!e[k]) e[k] = X[e.id][k]; }); });
+  const addW = (why, add) => { const li = add.map(b => `<li>${b}</li>`).join("\n  "); const w = String(why || ""); const i = w.lastIndexOf("</ul>"); return i >= 0 ? w.slice(0, i) + "  " + li + "\n" + w.slice(i) : w + `\n<ul>\n  ${li}\n</ul>`; };
+  W.EVENTS.forEach(e => { const t = T[e.id]; if (!t) return; e.trial = true; if (t.why) e.why = t.why; if (t.whyAdd) e.why = addW(e.why, t.whyAdd); if (t.questions) e.questions = t.questions; if (t.read && e.primary) e.primary = { ...e.primary, read: t.read }; });
+  const stats = { nSrc: W.EVENTS.reduce((a, e) => a + (e.sources || []).length, 0), nChecked: W.EVENTS.filter(e => e.checked).length,
+    nPrim: W.EVENTS.filter(e => e.primary).length, nVoice: W.EVENTS.filter(e => (e.voices || []).length).length };
+  const CORE = ["id", "title", "place", "date", "year", "lat", "lon", "theme", "teaser", "hero", "ongoing", "deep", "checked", "countryOverride", "trial"];
+  const core = [], bodies = {};
+  W.EVENTS.forEach(e => {
+    const c = {}, b = {};
+    Object.keys(e).forEach(k => { if (CORE.includes(k)) c[k] = e[k]; else b[k] = e[k]; });
+    if (e.people) c.people = e.people.map(p => ({ n: p.n }));
+    core.push(c); bodies[e.id] = b;
+  });
+  const js = v => JSON.stringify(v).replace(/[\u2028]/g, "\\u2028").replace(/[\u2029]/g, "\\u2029");
+  const deepLight = {};
+  Object.values(W.DEEP || {}).forEach(D => { deepLight[D.id] = { id: D.id, title: D.title, years: D.years, teaser: D.teaser, hero: D.hero, story: D.story, n: (D.incidents || []).length, incidents: [] }; });
+  const rawAssets = f => `/* ${f} */\n` + fs.readFileSync(path.join(ROOT, f), "utf8") + "\n;";
+  const assetFiles = list.filter(f => f.startsWith("assets/data/"));
+  let corePart = assetFiles.filter(f => /world-110m/.test(f)).map(rawAssets).join("\n");
+  // Library texts and guides: the home page needs only their card details, so long fields load in the background
+  const LIGHT = ["TEXTS", "GUIDES"], later = {};
+  const lighten = k => { const arr = W[k] || []; later[k] = {}; return arr.map(o => { const c = {}, b = {}; Object.keys(o).forEach(f => { (JSON.stringify(o[f]).length <= 400 || f === "stories" ? c : b)[f] = o[f]; }); later[k][o.id] = b; return c; }); };
+  const coreData = {}; Object.keys(W).filter(k => !["EVENTS", "DEEP", "EXTRAS", "STORY_TRIAL", "MEDIA"].includes(k)).forEach(k => { coreData[k] = LIGHT.includes(k) ? lighten(k) : W[k]; });
+  const coreText = js(coreData) + js(core) + js(deepLight), mediaCore = {}, mediaLater = {};
+  Object.keys(W.MEDIA).forEach(m => { (coreText.includes(`"${m}"`) ? mediaCore : mediaLater)[m] = W.MEDIA[m]; });
+  corePart += `\nwindow.MEDIA = ${js(mediaCore)};\n` + Object.keys(coreData).map(k => `window.${k} = ${js(coreData[k])};`).join("\n");
+  corePart += `\nwindow.EVENTS = ${js(core)};\nwindow.DEEP = ${js(deepLight)};\nwindow.EXTRAS = {};\nwindow.STORY_TRIAL = {};\nwindow.FB_STATS = ${js(stats)};
+window.FB_FULL_READY = false;
+window.FB_FULL = new Promise(function (r) { window.__fbFullDone = r; });
+window.__fbMerge = function (B) { var by = {}; window.EVENTS.forEach(function (e) { by[e.id] = e; }); Object.keys(B).forEach(function (id) { var e = by[id]; if (e) { Object.assign(e, B[id]); e._body = null; } }); window.FB_FULL_READY = true; window.__fbFullDone(); };\n`;
+  let fullPart = assetFiles.filter(f => !/world-110m/.test(f)).map(rawAssets).join("\n");
+  fullPart += `\nObject.assign(window.MEDIA, ${js(mediaLater)});\nObject.assign(window.DEEP, ${js(W.DEEP || {})});\n` + LIGHT.map(k => `(function (L) { (window.${k} || []).forEach(function (o) { Object.assign(o, L[o.id] || {}); }); })(${js(later[k])});`).join("\n") + `\nwindow.__fbMerge(${js(bodies)});\n`;
+  const write = (pre, body) => { const name = `${pre}-${crypto.createHash("sha1").update(body).digest("hex").slice(0, 10)}.js`; fs.writeFileSync(path.join(outDir, name), body); return "assets/bundle/" + name; };
+  const coreUrl = write("core", corePart), fullUrl = write("full", fullPart);
+  const tags = [`<link rel="preload" as="script" href="${fullUrl}">`, `<script src="${coreUrl}"></script>`];
+  list.filter(f => f.startsWith("assets/js/")).forEach(f => tags.push(`<script src="${f}"></script>`));
+  tags.push(`<script>(function(){var s=document.createElement("script");s.src="${fullUrl}";document.body.appendChild(s);})();</script>`);
+  const ip = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(ip, "utf8");
+  const a = html.indexOf("<!-- scripts:start -->"), b = html.indexOf("<!-- scripts:end -->");
+  if (a < 0 || b < 0) { console.log("index.html has no <!-- scripts:start --> marker; scripts not bundled."); return; }
+  fs.writeFileSync(ip, html.slice(0, a) + "<!-- scripts:start -->\n" + tags.join("\n") + "\n" + html.slice(b));
+  const kb = f => Math.round(fs.statSync(path.join(ROOT, f)).size / 1024);
+  console.log(`Bundled the data: core ${kb(coreUrl)} KB (loaded first), full ${kb(fullUrl)} KB (loaded in the background).`);
+})();

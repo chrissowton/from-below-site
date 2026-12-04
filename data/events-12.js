@@ -83,8 +83,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "haiti" }, { id: "morantbay" }, { id: "male" },
-    { name: "The Demerara rebellion (1823)", text: "A rising of around 10,000 enslaved people in British Guiana.", url: "https://en.wikipedia.org/w/index.php?search=Demerara+rebellion+of+1823" },
-    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising led by Samuel Sharpe that hastened abolition.", url: "https://en.wikipedia.org/w/index.php?search=Baptist+War" }
+    { name: "The Demerara rebellion (1823)", text: "A rising of around 10,000 enslaved people in British Guiana.", url: "https://en.wikipedia.org/wiki/Demerara_rebellion_of_1823" },
+    { name: "The Baptist War, Jamaica (1831–32)", text: "A rising led by Samuel Sharpe that hastened abolition.", url: "https://en.wikipedia.org/wiki/Baptist_War" }
   ],
   more: [
     ["read", "Hilary McD. Beckles — <em>A History of Barbados</em> (2006)", ""],
@@ -179,8 +179,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "bussa" }, { id: "peterloo" }, { id: "landwar" },
-    { name: "The 1938 labour rebellion in Jamaica", text: "Strikes and riots that gave birth to Jamaica's trade unions and political parties.", url: "https://en.wikipedia.org/w/index.php?search=1938+labour+rebellion+Jamaica" },
-    { name: "The Indian Rebellion of 1857", text: "A great rising against the East India Company, also followed by savage repression.", url: "https://en.wikipedia.org/w/index.php?search=Indian+Rebellion+of+1857" }
+    { name: "The 1938 labour rebellion in Jamaica", text: "Strikes and riots that gave birth to Jamaica's trade unions and political parties.", url: "https://en.wikipedia.org/wiki/British_West_Indian_labour_unrest_of_1934%E2%80%931939" },
+    { name: "The Indian Rebellion of 1857", text: "A great rising against the East India Company, also followed by savage repression.", url: "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857" }
   ],
   more: [
     ["read", "Gad Heuman — <em>'The Killing Time': The Morant Bay Rebellion in Jamaica</em> (1994)", ""],
@@ -273,8 +273,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "egypt1919" }, { id: "putney" }, { id: "tunisia" },
-    { name: "The Young Turk Revolution (1908)", text: "A revolution that restored the constitution of the Ottoman Empire.", url: "https://en.wikipedia.org/w/index.php?search=Young+Turk+Revolution" },
-    { name: "The Russian Revolution of 1905", text: "A wave of strikes and risings that forced the Tsar to create a parliament.", url: "https://en.wikipedia.org/w/index.php?search=Russian+Revolution+of+1905" }
+    { name: "The Young Turk Revolution (1908)", text: "A revolution that restored the constitution of the Ottoman Empire.", url: "https://en.wikipedia.org/wiki/Young_Turk_Revolution" },
+    { name: "The Russian Revolution of 1905", text: "A wave of strikes and risings that forced the Tsar to create a parliament.", url: "https://en.wikipedia.org/wiki/Russian_Revolution_of_1905" }
   ],
   more: [
     ["read", "Janet Afary — <em>The Iranian Constitutional Revolution, 1906–1911</em> (1996)", ""],
@@ -365,8 +365,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "goldenstool" }, { id: "chilembwe" }, { id: "urkun" },
-    { name: "The Herero and Nama genocide (1904–08)", text: "German forces killed tens of thousands of Herero and Nama people in South West Africa (Namibia).", url: "https://en.wikipedia.org/w/index.php?search=Herero+and+Nama+genocide" },
-    { name: "The Bambatha rebellion (1906)", text: "A Zulu rising against a poll tax in Natal.", url: "https://en.wikipedia.org/w/index.php?search=Bambatha+Rebellion" }
+    { name: "The Herero and Nama genocide (1904–08)", text: "German forces killed tens of thousands of Herero and Nama people in South West Africa (Namibia).", url: "https://en.wikipedia.org/wiki/Herero_and_Nama_genocide" },
+    { name: "The Bambatha rebellion (1906)", text: "A Zulu rising against a poll tax in Natal.", url: "https://en.wikipedia.org/wiki/Bambatha_Rebellion" }
   ],
   more: [
     ["read", "James Giblin and Jamie Monson (eds) — <em>Maji Maji: Lifting the Fog of War</em> (2010)", ""],
@@ -456,8 +456,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "majimaji" }, { id: "urkun" }, { id: "maumau" },
-    { name: "The Volta-Bani War (1915–16)", text: "A major rising against French conscription in West Africa during the First World War.", url: "https://en.wikipedia.org/w/index.php?search=Volta-Bani+War" },
-    { name: "The Easter Rising (1916)", text: "An armed rising in Dublin against British rule during the First World War.", url: "https://en.wikipedia.org/w/index.php?search=Easter+Rising" }
+    { name: "The Volta-Bani War (1915–16)", text: "A major rising against French conscription in West Africa during the First World War.", url: "https://en.wikipedia.org/wiki/Volta-Bani_War" },
+    { name: "The Easter Rising (1916)", text: "An armed rising in Dublin against British rule during the First World War.", url: "https://en.wikipedia.org/wiki/Easter_Rising" }
   ],
   more: [
     ["read", "George Shepperson and Thomas Price — <em>Independent African</em> (1958)", ""],
@@ -548,8 +548,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "saltmarch" }, { id: "aba" }, { id: "maoripetition" },
-    { name: "Parihaka (1879–1881)", text: "A Māori community in New Zealand that resisted land confiscation through non-violent action.", url: "https://en.wikipedia.org/w/index.php?search=Parihaka" },
-    { name: "The Kanak independence movement, New Caledonia", text: "The long struggle for independence from France in the Pacific.", url: "https://en.wikipedia.org/w/index.php?search=Kanak+and+Socialist+National+Liberation+Front" }
+    { name: "Parihaka (1879–1881)", text: "A Māori community in New Zealand that resisted land confiscation through non-violent action.", url: "https://en.wikipedia.org/wiki/Parihaka" },
+    { name: "The Kanak independence movement, New Caledonia", text: "The long struggle for independence from France in the Pacific.", url: "https://en.wikipedia.org/wiki/Kanak_and_Socialist_National_Liberation_Front" }
   ],
   more: [
     ["read", "Michael J. Field — <em>Mau: Samoa's Struggle against New Zealand Oppression</em> (1984)", ""],

@@ -85,7 +85,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "bengali" }, { id: "trefechan" }, { id: "nzvote" },
-    { name: "The Hawaiian language revival", text: "Hawaiian 'language nests' (Pūnana Leo), modelled on the Māori Kōhanga Reo, from 1984.", url: "https://en.wikipedia.org/w/index.php?search=Hawaiian+language+revival" }
+    { name: "The Hawaiian language revival", text: "Hawaiian 'language nests' (Pūnana Leo), modelled on the Māori Kōhanga Reo, from 1984.", url: "https://en.wikipedia.org/wiki/Hawaiian_language" }
   ],
   more: [
     ["online", "NZHistory: History of the Māori language", "https://nzhistory.govt.nz/"],
@@ -182,8 +182,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "matchwomen" }, { id: "bristolbus" }, { id: "solidarity" },
-    { name: "The Imperial Typewriters strike (1974)", text: "A strike by Asian workers in Leicester against discrimination, opposed by their own union officials.", url: "https://en.wikipedia.org/w/index.php?search=Imperial+Typewriters+strike" },
-    { name: "The Gate Gourmet dispute (2005)", text: "A strike by mainly South Asian women catering workers at Heathrow airport.", url: "https://en.wikipedia.org/w/index.php?search=Gate+Gourmet+dispute" }
+    { name: "The Imperial Typewriters strike (1974)", text: "A strike by Asian workers in Leicester against discrimination, opposed by their own union officials.", url: "https://en.wikipedia.org/wiki/Imperial_Typewriter_Company" },
+    { name: "The Gate Gourmet dispute (2005)", text: "A strike by mainly South Asian women catering workers at Heathrow airport.", url: "https://en.wikipedia.org/wiki/Gategourmet" }
   ],
   more: [
     ["read", "Jack Dromey and Graham Taylor — <em>Grunwick: The Workers' Story</em> (1978)", ""],
@@ -276,8 +276,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "chipko" }, { id: "standingrock" }, { id: "plazademayo" },
-    { name: "The Aldermaston marches (1958–1963)", text: "CND's annual marches against nuclear weapons.", url: "https://en.wikipedia.org/w/index.php?search=Aldermaston+marches" },
-    { name: "Faslane Peace Camp (1982– )", text: "A long-running camp outside the Trident submarine base in Scotland.", url: "https://en.wikipedia.org/w/index.php?search=Faslane+Peace+Camp" }
+    { name: "The Aldermaston marches (1958–1963)", text: "CND's annual marches against nuclear weapons.", url: "https://en.wikipedia.org/wiki/Aldermaston_Marches" },
+    { name: "Faslane Peace Camp (1982– )", text: "A long-running camp outside the Trident submarine base in Scotland.", url: "https://en.wikipedia.org/wiki/Faslane_Peace_Camp" }
   ],
   more: [
     ["online", "Greenham Women Everywhere (archive and oral history project)", "https://www.greenhamwomeneverywhere.co.uk/"],
@@ -374,8 +374,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "gwangju" }, { id: "solidarity" }, { id: "plazademayo" },
-    { name: "The Velvet Revolution (1989)", text: "Non-violent protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/w/index.php?search=Velvet+Revolution" },
-    { name: "The June Democratic Struggle, South Korea (1987)", text: "Mass protests that forced democratic elections.", url: "https://en.wikipedia.org/w/index.php?search=June+Democratic+Struggle" }
+    { name: "The Velvet Revolution (1989)", text: "Non-violent protests that ended communist rule in Czechoslovakia.", url: "https://en.wikipedia.org/wiki/Velvet_Revolution" },
+    { name: "The June Democratic Struggle, South Korea (1987)", text: "Mass protests that forced democratic elections.", url: "https://en.wikipedia.org/wiki/June_Democratic_Struggle" }
   ],
   more: [
     ["read", "Mark R. Thompson — <em>The Anti-Marcos Struggle</em> (1995)", ""],
@@ -470,8 +470,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "stonewall" }, { id: "sec504" },
-    { name: "The Treatment Action Campaign, South Africa (1998– )", text: "A movement that forced the South African government to provide antiretroviral drugs.", url: "https://en.wikipedia.org/w/index.php?search=Treatment+Action+Campaign" },
-    { name: "The NAMES Project AIDS Memorial Quilt (1987– )", text: "A huge memorial quilt with panels for those who died of AIDS.", url: "https://en.wikipedia.org/w/index.php?search=NAMES+Project+AIDS+Memorial+Quilt" }
+    { name: "The Treatment Action Campaign, South Africa (1998– )", text: "A movement that forced the South African government to provide antiretroviral drugs.", url: "https://en.wikipedia.org/wiki/Treatment_Action_Campaign" },
+    { name: "The NAMES Project AIDS Memorial Quilt (1987– )", text: "A huge memorial quilt with panels for those who died of AIDS.", url: "https://en.wikipedia.org/wiki/NAMES_Project_AIDS_Memorial_Quilt" }
   ],
   more: [
     ["online", "ACT UP Oral History Project", "https://actuporalhistory.org/"],
@@ -567,8 +567,8 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "wavehill" }, { id: "chipko" }, { id: "greenham" },
-    { name: "Idle No More (2012– )", text: "An Indigenous rights movement in Canada.", url: "https://en.wikipedia.org/w/index.php?search=Idle+No+More" },
-    { name: "Keystone XL pipeline protests", text: "A long campaign against a pipeline from Canada, which was cancelled in 2021.", url: "https://en.wikipedia.org/w/index.php?search=Keystone+XL+pipeline" }
+    { name: "Idle No More (2012– )", text: "An Indigenous rights movement in Canada.", url: "https://en.wikipedia.org/wiki/Idle_No_More" },
+    { name: "Keystone XL pipeline protests", text: "A long campaign against a pipeline from Canada, which was cancelled in 2021.", url: "https://en.wikipedia.org/wiki/Keystone_Pipeline" }
   ],
   more: [
     ["read", "Nick Estes — <em>Our History Is the Future</em> (2019)", ""],

@@ -3,7 +3,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ PALERMO 1848 */
 {
   id: "palermo1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "Palermo Rises: The First Revolution of 1848",
   place: "Palermo, Sicily, Italy",
   date: "12 January 1848 – 15 May 1849",
@@ -76,7 +76,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ PARIS 1848 */
 {
   id: "paris1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "Paris 1848: The February Revolution and the June Days",
   place: "Hôtel de Ville, Paris, France",
   date: "22 February – 26 June 1848",
@@ -154,7 +154,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ BERLIN 1848 */
 {
   id: "berlin1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "The Berlin Barricades of March 1848",
   place: "Alexanderplatz, Berlin, Germany",
   date: "18 – 19 March 1848",
@@ -226,7 +226,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ PEST 1848 */
 {
   id: "pest1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "15 March 1848: Hungary's Revolution",
   place: "Pilvax café and Landerer press, Pest, Hungary",
   date: "15 March 1848 – October 1849",
@@ -301,7 +301,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ KENNINGTON 1848 */
 {
   id: "kennington1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "The Chartists on Kennington Common",
   place: "Kennington Common, London, United Kingdom",
   date: "10 April 1848",
@@ -376,7 +376,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ MARTINIQUE 1848 */
 {
   id: "martinique1848",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "22 May 1848: The Enslaved of Martinique Free Themselves",
   place: "Saint-Pierre, Martinique",
   date: "20 – 23 May 1848",
@@ -447,7 +447,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ SENECA FALLS */
 {
   id: "senecafalls",
-  checked: "2026-11-15",
+  checked: "2026-12-04",
   title: "The Seneca Falls Convention",
   place: "Wesleyan Chapel, Seneca Falls, New York, United States",
   date: "19 – 20 July 1848",
