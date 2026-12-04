@@ -21,7 +21,7 @@
 <script>try{if(JSON.parse(localStorage.getItem("fb-night")))document.documentElement.classList.add("night")}catch(e){}</script>
 <header class="topbar"><div class="wrap">
   <a class="logo" href="#"><img src="assets/img/logo-white.svg" alt="" width="36" height="36">From Below<span class="logo-tip" aria-hidden="true"><b>Δ Delta</b> — the sign for change, rising from below.</span></a>
-  <nav><a href="#explore">Explore</a><a href="#stories">Stories</a><a href="#countries">Countries</a><a href="#reference">People, Library &amp; Glossary</a><a href="#behind">Behind the history</a><a href="#passport">Passport</a><a href="#about">About</a><a class="nav-support" id="nav-support" href="#" target="_blank" rel="noopener" hidden>♥ Support</a></nav>
+  <nav><a href="#" data-nav-map>Map</a><a href="#stories">Stories</a><a href="#connections">Connections</a><a href="#learn">Learn</a><a href="#about">About</a><a class="nav-support" id="nav-support" href="#" target="_blank" rel="noopener" hidden>♥ Support</a></nav>
   <button type="button" class="night-tog" aria-pressed="false" title="Night mode" aria-label="Night mode"><span aria-hidden="true">☾</span></button>
   <label class="lang notranslate" title="Translate this site with Google Translate">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
@@ -69,7 +69,8 @@
 </div></section>
 
 <section class="explore" id="explore"><div class="wrap">
-  <nav class="ex-nav" id="ex-nav" aria-label="Jump to a section"></nav>
+  <nav class="ex-nav" id="ex-nav" aria-label="Jump to a section" hidden></nav>
+  <div class="ex-doors" id="ex-doors"></div>
   <div class="ex-block" id="exb-soon" data-ico="soon" data-nav="Coming up" hidden>
     <div class="ex-head"><h2>Coming up soon</h2><p id="soon-date"></p></div>
     <div class="soon" id="soon"></div>
@@ -79,38 +80,38 @@
     <div class="tk" id="og-list"></div>
   </div>
   <div class="ex-block wall-block" id="exb-wall" data-ico="wall" data-nav="Voices">
-    <div class="ex-head"><h2>Voices from below</h2><p>Words from people who were there, pasted up like posters. Click one to read its story. <button type="button" class="wall-more" id="wall-more">↻ Paste up some more</button></p></div>
+    <div class="ex-head"><h2>Voices from below</h2><p>Words from people who were there, pasted up like posters. Hover or tap to see who said it, then click to read the story. <button type="button" class="wall-more" id="wall-more">↻ New quotes</button></p></div>
     <div class="wall" id="ex-wall" aria-live="polite"></div>
   </div>
-  <div class="ex-block" id="exb-moments" data-ico="moments" data-nav="Moments">
+  <div class="ex-block ex-src" id="exb-moments" hidden data-ico="moments" data-nav="Moments">
     <div class="ex-head"><h2>Moments</h2><p>Years when change spread from place to place. Press play to watch each one unfold on the map.</p></div>
     <div class="ex-row" id="ex-moments"></div>
   </div>
-  <div class="ex-block" id="exb-threads" data-ico="threads" data-nav="Threads">
+  <div class="ex-block ex-src" id="exb-threads" hidden data-ico="threads" data-nav="Threads">
     <div class="ex-head"><h2>Threads</h2><p>How one struggle inspired another — followed across the world.</p></div>
     <div class="ex-row" id="ex-threads"></div>
   </div>
-  <div class="ex-block" id="exb-guides" data-ico="guides" data-nav="Issue guides">
+  <div class="ex-block ex-src" id="exb-guides" hidden data-ico="guides" data-nav="Issue guides">
     <div class="ex-head"><h2>Issue guides</h2><p>Longer reads that follow one injustice across centuries and continents — what happened, how people resisted, and why it still matters.</p></div>
     <div class="ex-row" id="ex-guides"></div>
   </div>
-  <div class="ex-block" id="exb-library" data-ico="library" data-nav="Library">
+  <div class="ex-block ex-src" id="exb-library" hidden data-ico="library" data-nav="Library">
     <div class="ex-head"><h2>The Library</h2><p>Radical texts in their authors' own words — declarations, pamphlets and poems, introduced and linked to the stories. <a href="#library">See all →</a></p></div>
     <div class="ex-row" id="ex-library"></div>
   </div>
-  <div class="ex-block" id="exb-deep" data-ico="deep" data-nav="Deep dives">
+  <div class="ex-block ex-src" id="exb-deep" hidden data-ico="deep" data-nav="Deep dives">
     <div class="ex-head"><h2>Deep dives</h2><p>Detailed maps of a single country or conflict, with many short, sourced incidents and a timeline.</p></div>
     <div class="ex-row" id="ex-deep"></div>
   </div>
-  <div class="ex-block" id="exb-paths" data-ico="paths" data-nav="Pathways">
+  <div class="ex-block ex-src" id="exb-paths" hidden data-ico="paths" data-nav="Pathways">
     <div class="ex-head"><h2>Pathways</h2><p>Guided routes through six or seven stories — a good way in if you don't know where to start.</p></div>
     <div class="ex-row" id="ex-paths"></div>
   </div>
-  <div class="ex-block" id="exb-behind" data-ico="behind" data-nav="Behind the history">
+  <div class="ex-block ex-src" id="exb-behind" hidden data-ico="behind" data-nav="Behind the history">
     <div class="ex-head"><h2>Behind the history</h2><p>How history is made: the sources, the struggles over memory, the official story — and how this site is made. <a href="#behind">See all →</a></p></div>
     <div class="ex-row" id="ex-making"></div>
   </div>
-  <div class="ex-more" id="ex-more"></div>
+  <div class="ex-more" id="ex-more" hidden></div>
 </div></section>
 
 <section class="list-sec" id="stories"><div class="wrap">
@@ -195,12 +196,14 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <!-- scripts:start -->
 <link rel="preload" as="script" href="assets/bundle/full-774de531e9.js">
-<script src="assets/bundle/core-f9132b546a.js"></script>
+<script src="assets/bundle/core-87c016f4a1.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/features.js"></script>
 <script src="assets/js/deep.js"></script>
 <script src="assets/js/fun.js"></script>
 <script src="assets/js/nations.js"></script>
+<script src="assets/js/echoes.js"></script>
+<script src="assets/js/sections.js"></script>
 <script>(function(){var s=document.createElement("script");s.src="assets/bundle/full-774de531e9.js";document.body.appendChild(s);})();</script>
 <!-- scripts:end -->
 <script>function gtInit(){try{new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"gt");}catch(e){}}</script>

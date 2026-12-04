@@ -192,6 +192,7 @@ data/texts-11.js
 data/objects.js
 data/nations.js
 data/nations-2.js
+data/echoes.js
 data/pathways.js
 data/glossary.js
 data/site.js
@@ -291,3 +292,5 @@ data/deep-britain.js
 assets/js/deep.js
 assets/js/fun.js
 assets/js/nations.js
+assets/js/echoes.js
+assets/js/sections.js

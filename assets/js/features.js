@@ -105,11 +105,11 @@
       const where = e => esc(e.country || String(e.place || "").split(",").pop().trim());
       const short = d => { const m = String(d || "").match(/^(\d{1,2}) (\w{3})\w* (\d{4})$/); return m ? `${m[1]} ${m[2]} ${m[3]}` : esc(d); };
       const top = (e, dup) => `<button type="button" class="tk-item" data-go="${e.id}"${dup ? ' tabindex="-1"' : ""}><b>${where(e)}</b><span class="tk-t">${esc(e.title)}</span></button>`;
-      const bot = (e, dup) => (e.ongoing.watch || []).length ? `<button type="button" class="tk-item tk-item2" data-go="${e.id}" tabindex="-1"><b>${where(e)}</b><span class="tk-w">${esc(e.ongoing.watch[0])}</span></button>` : "";
-      const run = (f, dup) => og.map(e => f(e, dup)).filter(Boolean).join('<span class="tk-sep" aria-hidden="true">◆</span>') + '<span class="tk-sep" aria-hidden="true">◆</span>';
-      const strip = (cls, f) => `<div class="tk-view ${cls}"><div class="tk-track"><div class="tk-run">${run(f, false)}</div><div class="tk-run" aria-hidden="true">${run(f, true)}</div></div></div>`;
+      const half = Math.ceil(og.length / 2), og2 = og.slice(half).concat(og.slice(0, half)); /* the lower strip: same items and format, starting half-way round */
+      const run = (f, dup, list = og) => list.map(e => f(e, dup)).filter(Boolean).join('<span class="tk-sep" aria-hidden="true">◆</span>') + '<span class="tk-sep" aria-hidden="true">◆</span>';
+      const strip = (cls, f, list, quiet) => `<div class="tk-view ${cls}"${quiet ? ' aria-hidden="true"' : ""}><div class="tk-track"><div class="tk-run">${run(f, !!quiet, list)}</div><div class="tk-run" aria-hidden="true">${run(f, true, list)}</div></div></div>`;
       ogList.innerHTML = `<div class="tk-label"><span class="tk-dot" aria-hidden="true"></span><span><span class="tk-still">Still </span>unfolding</span></div>
-        <div class="tk-strips">${strip("tk-top", top)}${strip("tk-bot", bot)}</div>
+        <div class="tk-strips">${strip("tk-top", top, og)}${strip("tk-bot", top, og2, true)}</div>
         <div class="tk-ctl"><button type="button" class="tk-all" aria-expanded="false" aria-controls="tk-panel">All ${og.length} <span aria-hidden="true">▾</span></button>
         <button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker"><span aria-hidden="true">❚❚</span></button></div>`;
       ogList.insertAdjacentHTML("afterend", `<div class="tk-panel" id="tk-panel" hidden><p>Stories where events have not yet run their course. Each one says what to watch for next.</p><div class="tk-chips">${og.map(e => `<button type="button" class="tk-chip" data-go="${e.id}"><b>${where(e)} · ${short(e.date) || yr(e.year)}</b><span>${esc(e.title)}</span>${(e.ongoing.watch || []).length ? `<small>Watch: ${esc(e.ongoing.watch[0])}</small>` : ""}</button>`).join("")}</div></div>`);
@@ -151,7 +151,6 @@
   if (exMore) {
     const sugg = contactUrl("suggestion", "Story suggestion: ", "Event:\nPlace and date:\nWhy it matters:\nGood sources (with links):\n");
     exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twelve countries</span></button>
-      <button type="button" class="ex-link" data-go="passport"><b>🛂 Your protest passport</b><span>A stamp for every story you read — see where you have been</span></button>
       <button type="button" class="ex-link" data-go="reference"><b>People, Library &amp; Glossary</b><span>Everyone named, the radical texts, and key words explained</span></button>
       ${sugg ? `<a class="ex-link" href="${sugg}" target="_blank" rel="noopener"><b>Suggest a story ↗</b><span>Tell us what is missing</span></a>` : ""}`;
   }
@@ -227,7 +226,9 @@
     paths: '<path d="M5 20c0-4 4-4 4-8s-4-4-4-8"/><path d="M15 20c0-4 4-4 4-8s-4-4-4-8" opacity=".55"/><circle cx="5" cy="20" r="1.3"/><circle cx="19" cy="4" r="1.3"/>',
     library: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.7-1 3.3 15.5-3.7.9z"/>',
     behind: '<path d="M3 7h18v4H3z"/><path d="M5 11v9h14v-9M10 15h4"/>',
-    wall: '<path d="M4 4h9v11H4z"/><path d="M11 9h9v11h-9z"/><path d="M7 4V2.5M15 9V7.5"/>'
+    wall: '<path d="M4 4h9v11H4z"/><path d="M11 9h9v11h-9z"/><path d="M7 4V2.5M15 9V7.5"/>',
+    countries: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9z"/>',
+    echoes: '<path d="M3 9c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 3.3-1.6 4.8-1"/><path d="M3 15c2.2-2.4 4.4-2.4 6.6 0s4.4 2.4 6.6 0 3.3-1.6 4.8-1"/>'
   };
   const ico = k => `<svg class="ex-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[k] || ""}</svg>`;
   FB.exIcon = ico;

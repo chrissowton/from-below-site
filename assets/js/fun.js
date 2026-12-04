@@ -1,5 +1,5 @@
 /* From Below — print-shop touches: the fly-posted quote wall, ink stamps, placards,
-   the poster maker and the protest passport. Plain JavaScript, no build step. */
+   and the poster maker. Plain JavaScript, no build step. */
 (function () {
   "use strict";
   const FB = window.FB; if (!FB) return;
@@ -15,49 +15,42 @@
   const shortDate = s => { const d = /^\d{4}-\d{2}-\d{2}/.test(String(s || "")) ? new Date(s) : NaN; return isNaN(d) ? String(s || "") : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).toUpperCase(); };
   const ready = window.FB_FULL || Promise.resolve();
 
-  /* ---------- regions, for the passport ---------- */
-  const REGION_OF = {};
-  const R = {
-    "Africa": "Algeria Angola Benin Botswana Burkina_Faso Burundi Cameroon Central_African_Republic Chad Congo DR_Congo Côte_d'Ivoire Djibouti Egypt Equatorial_Guinea Eritrea Eswatini Ethiopia Gabon Gambia Ghana Guinea Guinea-Bissau Kenya Lesotho Liberia Libya Madagascar Malawi Mali Mauritania Mauritius Morocco Mozambique Namibia Niger Nigeria Rwanda Senegal Sierra_Leone Somalia Somaliland South_Africa South_Sudan Sudan Tanzania Togo Tunisia Uganda Western_Sahara Zambia Zimbabwe",
-    "The Americas": "Argentina Bahamas Barbados Belize Bolivia Brazil Canada Chile Colombia Costa_Rica Cuba Curaçao Dominican_Republic Ecuador El_Salvador Greenland Guadeloupe Guatemala Guyana Haiti Honduras Jamaica Martinique Mexico Nicaragua Panama Paraguay Peru Puerto_Rico Suriname Trinidad_and_Tobago United_States Uruguay Venezuela",
-    "Europe": "Albania Austria Belarus Belgium Bosnia_and_Herzegovina Bulgaria Croatia Cyprus Czechia Denmark Estonia Finland France Germany Greece Hungary Iceland Ireland Italy Kosovo Latvia Lithuania Luxembourg Malta Moldova Montenegro Netherlands North_Macedonia Norway Poland Portugal Romania Russia Serbia Slovakia Slovenia Spain Sweden Switzerland Ukraine United_Kingdom",
-    "The Middle East": "Bahrain Iran Iraq Israel Jordan Kuwait Lebanon Oman Palestine Qatar Saudi_Arabia Syria Turkey United_Arab_Emirates Yemen",
-    "Asia": "Afghanistan Armenia Azerbaijan Bangladesh Bhutan Brunei Cambodia China Georgia India Indonesia Japan Kazakhstan Kyrgyzstan Laos Malaysia Maldives Mongolia Myanmar Nepal North_Korea Pakistan Philippines Singapore South_Korea Sri_Lanka Taiwan Tajikistan Thailand Timor-Leste Turkmenistan Uzbekistan Vietnam",
-    "Oceania": "Australia Fiji French_Polynesia Marshall_Islands New_Caledonia New_Zealand Papua_New_Guinea Samoa Solomon_Islands Tonga Vanuatu"
-  };
-  Object.entries(R).forEach(([r, list]) => list.split(" ").forEach(c => { REGION_OF[c.replace(/_/g, " ")] = r; }));
-  const regionOf = e => REGION_OF[e.country] || (e.lon < -25 ? "The Americas" : e.lon > 110 && e.lat < 0 ? "Oceania" : "Europe");
-  FB.regionOf = regionOf;
 
   /* ---------- 1. the fly-posted quote wall ---------- */
   const wall = document.getElementById("ex-wall");
   // the wall is for voices from below, so leave out rulers, officials and the forces sent against them
   const OFFICIAL = /\b(king|queen|emperor|empress|tsar|sultan|shah|president|prime minister|minister|governor|general|colonel|captain|officer|commander|magistrate|judge|police|army|official|government|ruling|objecting|party leader|secretary of state|viceroy|chancellor|tagline|regime|mayor|ambassador|senator|commissioner|owner|employer|company|chairman|television|ministry|spokesman|spokeswoman|spokesperson|representative|authorities|council|congressman|state media|newspaper editorial|editorial)\b/i;
+  let onWall = new Set();
   function buildWall() {
     if (!wall) return;
     const all = [];
-    EVENTS.forEach(e => (e.voices || []).forEach(v => { const q = String(v.q || "").trim(); if (q.length >= 30 && q.length <= 170 && !OFFICIAL.test(v.who || "")) all.push({ e, v, q }); }));
+    EVENTS.forEach(e => (e.voices || []).forEach(v => { const q = String(v.q || "").trim(); if (q.length >= 30 && q.length <= 140 && !OFFICIAL.test(v.who || "")) all.push({ e, v, q }); }));
     if (!all.length) { document.getElementById("exb-wall").hidden = true; return; }
-    // no more than one quotation from any story, and a spread of themes
+    // five posters, one row: no more than one quotation from any story, and none of the five just shown
     const seen = new Set(), chosen = [];
-    for (const x of shuffle(all)) { if (seen.has(x.e.id)) continue; seen.add(x.e.id); chosen.push(x); if (chosen.length === 9) break; }
-    const STY = ["p-red", "p-ink", "p-paper", "p-paper", "p-red", "p-yel", "p-paper", "p-ink", "p-paper"];
+    for (const x of shuffle(all)) { if (seen.has(x.e.id) || onWall.has(x.e.id)) continue; seen.add(x.e.id); chosen.push(x); if (chosen.length === 5) break; }
+    onWall = seen;
+    const STY = ["p-red", "p-paper", "p-ink", "p-yel", "p-paper"];
     wall.innerHTML = chosen.map((x, i) => {
       const r = (seed(x.e.id) - 0.5) * 5;
-      const big = x.q.length < 70 ? " p-big" : x.q.length > 130 ? " p-small" : "";
-      return `<button type="button" class="poster ${STY[i % STY.length]}${big}" data-go="${x.e.id}" style="--r:${r.toFixed(2)}deg;--d:${i * 70}ms">
+      const big = x.q.length < 60 ? " p-big" : x.q.length > 105 ? " p-small" : "";
+      return `<button type="button" class="poster ${STY[i % STY.length]}${big}" data-go="${x.e.id}" style="--r:${r.toFixed(2)}deg;--d:${i * 70}ms" aria-label="${esc(x.q)} — ${esc(x.v.who || "")}. Read the story: ${esc(x.e.title)}">
         <span class="p-tape" aria-hidden="true"></span>
         <q>${esc(x.q)}</q>
-        <span class="p-who">${esc(x.v.who || "")}</span>
-        <span class="p-st">${esc(x.e.title)} · ${yr(x.e.year)} →</span>
+        <span class="p-info" aria-hidden="true"><span class="p-who">${esc(x.v.who || "")}</span><span class="p-st">${esc(x.e.title)} · ${yr(x.e.year)} →</span></span>
       </button>`;
     }).join("");
-    wall.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+    // with a mouse, the speaker shows on hover; on a touch screen the first tap shows who said it, the second opens the story
+    const touch = () => window.matchMedia && window.matchMedia("(hover: none)").matches;
+    wall.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+      if (touch() && !b.classList.contains("show")) { wall.querySelectorAll(".poster.show").forEach(o => o.classList.remove("show")); b.classList.add("show"); return; }
+      go(b.dataset.go);
+    });
     wall.classList.add("pasted");
   }
   if (wall) {
     const more = document.getElementById("wall-more");
-    if (more) more.onclick = () => { wall.classList.remove("pasted"); setTimeout(buildWall, 180); };
+    if (more) more.onclick = () => { wall.classList.remove("pasted"); wall.classList.add("peel"); setTimeout(() => { wall.classList.remove("peel"); buildWall(); }, 220); };
     ready.then(buildWall);
   }
 
@@ -86,69 +79,21 @@
     setTimeout(() => { o.className = ""; }, reduce ? 500 : 1700);
   };
 
-  /* ---------- 3. ink stamps on story pages, the passport and the poster ---------- */
+  /* ---------- 3. story tools: poster and zine ---------- */
   const prevAfter = FB.hooks.afterStory;
   FB.hooks.afterStory = (e, vc) => {
     if (prevAfter) prevAfter(e, vc);
-    const hero = vc.querySelector(".s-hero .wrap");
-    if (hero) {
-      const host = hero.querySelector("figure .ph") || hero.firstElementChild;
-      const stamps = [];
-      if (e.ongoing) stamps.push(`<span class="ink-stamp st-live" aria-hidden="true" style="--r:${(-8 + seed(e.id) * 6).toFixed(1)}deg"><b>Still unfolding</b><small>Last reviewed ${esc(shortDate(e.ongoing.asOf || e.checked))}</small></span>`);
-      else if (e.checked) stamps.push(`<span class="ink-stamp" aria-hidden="true" style="--r:${(-12 + seed(e.id) * 9).toFixed(1)}deg"><small>Facts</small><b>Checked</b><small>${esc(shortDate(e.checked))}</small></span>`);
-      if (host && stamps.length) { host.classList.add("has-stamp"); host.insertAdjacentHTML("beforeend", stamps.join("")); }
-    }
-    // tools: make a poster; the passport
+    // tools: make a poster and a zine
     const left = vc.querySelector(".s-tools .st-left");
     if (left && !left.querySelector(".st-poster")) {
       left.insertAdjacentHTML("beforeend", `<button type="button" class="st-btn st-poster">🪧 Make a poster</button><button type="button" class="st-btn st-zine">📄 Fold a zine</button>`);
       left.querySelector(".st-poster").onclick = () => posterDialog(e);
       const z = left.querySelector(".st-zine"); if (FB.zine) z.onclick = () => FB.zine(e); else z.remove();
     }
-    stampPassport(e);
   };
 
-  /* ---------- 4. the protest passport ---------- */
-  function visited() { return store.get("passport") || {}; }
-  function stampPassport(e) {
-    const v = visited(); if (v[e.id]) return;
-    const before = new Set(Object.keys(v).map(id => byId[id] && byId[id].country).filter(Boolean));
-    v[e.id] = new Date().toISOString().slice(0, 10); store.set("passport", v);
-    const n = Object.keys(v).length;
-    if (!before.has(e.country)) setTimeout(() => { FB.toast(`<span class="toast-stamp">🛂</span> New passport stamp: <b>${esc(e.country)}</b> — ${n} ${n === 1 ? "story" : "stories"} visited. <a href="#passport">See your passport</a>`); clearTimeout(stampPassport.t); stampPassport.t = setTimeout(() => { const t = document.getElementById("toast"); if (t) t.classList.remove("show"); }, 6000); }, 900);
-  }
-  const ICON = t => `<svg class="ic" aria-hidden="true"><use href="#ic-${t}"/></svg>`;
-  FB.routes.passport = () => {
-    const v = visited(), ids = Object.keys(v).filter(id => byId[id]);
-    const got = ids.map(id => byId[id]);
-    const countries = new Set(got.map(e => e.country));
-    const regions = Object.keys(R);
-    const regionStories = r => EVENTS.filter(e => regionOf(e) === r);
-    const stamp = e => { const r = (seed(e.id + "s") - 0.5) * 22, sh = ["round", "rect", "oval"][Math.floor(seed(e.id + "k") * 3)];
-      return `<button type="button" class="pp-stamp sh-${sh} t-${e.theme}" data-go="${e.id}" style="--r:${r.toFixed(1)}deg" title="${esc(e.title)}"><small>${esc(e.country)}</small>${ICON(e.theme)}<b>${yr(e.year)}</b><span>${esc(v[e.id])}</span></button>`; };
-    const themeRow = Object.keys(THEMES).map(t => { const all = EVENTS.filter(e => e.theme === t).length, n = got.filter(e => e.theme === t).length;
-      return `<div class="pp-th t-${t}"><span class="pp-thi">${ICON(t)}</span><span class="pp-tht"><b>${esc(THEMES[t])}</b><i style="--p:${all ? n / all * 100 : 0}%"></i></span><small>${n}/${all}</small></div>`; }).join("");
-    const pages = regions.map(r => {
-      const all = regionStories(r), mine = got.filter(e => regionOf(e) === r).sort((a, b) => (a.year || 0) - (b.year || 0));
-      const left = all.filter(e => !v[e.id]);
-      return `<section class="pp-page"><header><h2>${esc(r)}</h2><span>${mine.length} of ${all.length} stories · ${new Set(mine.map(e => e.country)).size} of ${new Set(all.map(e => e.country)).size} countries</span></header>
-        <div class="pp-stamps">${mine.map(stamp).join("") || `<p class="pp-blank">No stamps yet.</p>`}
-        ${left.length ? `<button type="button" class="pp-next" data-region="${esc(r)}">＋ Visit somewhere new in ${esc(r)}</button>` : `<p class="pp-blank">Every story here visited!</p>`}</div></section>`;
-    }).join("");
-    FB.showPage(`<header class="pg-hero pp-hero"><div class="wrap">
-        <div class="eyebrow">Your protest passport</div>
-        <h1 id="s-title" class="placard-h">${ids.length ? `${ids.length} ${ids.length === 1 ? "story" : "stories"}, ${countries.size} ${countries.size === 1 ? "country" : "countries"}` : "An empty passport"}</h1>
-        <p class="teaser">Every story you open earns a stamp. Fill the pages, region by region, and see which parts of the world's radical history you have still to visit. ${EVENTS.length} stories in ${new Set(EVENTS.map(e => e.country)).size} countries to collect.</p>
-      </div></header>
-      <div class="pg-body"><div class="wrap">
-        <div class="pp-themes"><h2>By theme</h2><div class="pp-thgrid">${themeRow}</div></div>
-        <div class="pp-pages">${pages}</div>
-        <p class="pp-note">Your passport is kept only in this browser, on this device. Nothing is sent anywhere. ${ids.length ? `<button type="button" class="pp-clear">Start a new passport</button>` : ""}</p>
-      </div></div>`, "Your protest passport");
-    FB.vc.querySelectorAll(".pp-next").forEach(b => b.onclick = () => { const left = EVENTS.filter(e => regionOf(e) === b.dataset.region && !v[e.id]); if (left.length) (FB.placardGo || go)(pick(left).id); });
-    const c = FB.vc.querySelector(".pp-clear"); if (c) c.onclick = () => { if (confirm("Clear every stamp and start a new passport?")) { store.set("passport", {}); FB.routes.passport(); } };
-    return true;
-  };
+  /* ---------- 4. (the protest passport was removed in v143; tidy away any stamps a browser still holds) ---------- */
+  try { localStorage.removeItem("fb-passport"); } catch (err) {}
 
   /* ---------- 5. the poster maker ---------- */
   function loadImg(src) {
