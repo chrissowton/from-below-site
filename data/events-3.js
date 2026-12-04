@@ -64,7 +64,7 @@ window.EVENTS.push(
   similar: [
     { id: "chipko" }, { id: "tolpuddle" }, { id: "lawrence" },
     { name: "The 1946 Pilbara strike", text: "A three-year strike by Aboriginal pastoral workers in Western Australia.", url: "https://en.wikipedia.org/wiki/Pilbara_strike" },
-    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp outside Parliament House in Canberra demanding land rights.", url: "https://en.wikipedia.org/wiki/Aboriginal_Tent_Embassy" }
+    { id: "tentembassy1972" }
   ],
   more: [
     ["read", "Charlie Ward — <em>A Handful of Sand</em> (2016)", ""],

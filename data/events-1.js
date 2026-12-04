@@ -83,6 +83,7 @@ window.EVENTS.push(
 /* ------------------------------------------------------------------ PETERLOO */
 {
   id: "peterloo",
+  deep: "britain",
   title: "The Peterloo Massacre",
   place: "St Peter's Field, Manchester, England",
   date: "16 August 1819",

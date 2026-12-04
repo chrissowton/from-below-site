@@ -80,7 +80,7 @@ window.EVENTS.push(
   ],
   similar: [
     { id: "wavehill" }, { id: "maoripetition" }, { id: "alcatraz" },
-    { name: "The Aboriginal Tent Embassy (1972– )", text: "A protest camp on the lawns of Parliament House in Canberra, still in place.", url: "https://en.wikipedia.org/wiki/Aboriginal_Tent_Embassy" },
+    { id: "tentembassy1972" },
     { name: "The Freedom Ride (1965)", text: "Students led by Charles Perkins toured New South Wales to expose racial segregation.", url: "https://en.wikipedia.org/wiki/Freedom_Ride_(Australia)" }
   ],
   more: [

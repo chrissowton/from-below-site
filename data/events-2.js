@@ -269,7 +269,7 @@ window.EVENTS.push(
 </ul>`,
   similar: [
     { id: "stonewall" }, { id: "plazademayo" },
-    { name: "The Battle of Lewisham (1977)", text: "Counter-demonstrators in south London confronted a National Front march.", url: "https://en.wikipedia.org/wiki/Battle_of_Lewisham" }
+    { id: "lewisham1977" }
   ],
   more: [
     ["visit", "The Cable Street mural, St George's Town Hall, 236 Cable Street, London E1", ""],

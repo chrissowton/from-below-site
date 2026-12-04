@@ -1,0 +1,10 @@
+/* Media for six new stories (2026-12-04, batch 7): Charter 77, Southall 1979, London's first Pride, the Berber Spring, the Center for Independent Living, the Blanketeers. Licences checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  c77Patocka: { f: "Patocka 1971.jpg", cap: "The philosopher Jan Patočka, one of the first three spokesmen of Charter 77, in 1971. He died in March 1977 after repeated police interrogations.", by: "Jindřich Přibík", lic: "CC BY 3.0", lu: "https://creativecommons.org/licenses/by/3.0/" },
+  c77Signature: { f: "Jan Patočka – signature 1977.jpg", cap: "Jan Patočka's signature on Charter 77, January 1977.", by: "Jan Patočka", lic: "Public domain" },
+  shSchool: { f: "Blair Peach Primary School and Nursery, Southall - geograph.org.uk - 368210.jpg", cap: "Blair Peach Primary School in Southall, named after the teacher killed on 23 April 1979.", by: "Danny Robinson", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  shMap: { f: "Southall riots, 23 April 1979.png", cap: "A map of Southall on 23 April 1979, showing the town hall, the police cordons and where Blair Peach was struck.", by: "SchroCat", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  prGayDay: { f: "Gay Day in Hyde Park - Gay Pride March, 1974.jpg", cap: "A 'Gay Day' in Hyde Park after the London Gay Pride march of 1974, following the pattern set in 1972. LSE Library.", by: "LSE Library", lic: "No known copyright restrictions" },
+  bsMammeri: { f: "Mammeri cropped.png", cap: "The writer and scholar Mouloud Mammeri, whose banned lecture on old Kabyle poetry set off the Berber Spring.", by: "harry0611 (cropped from a 1962 photograph)", lic: "CC BY-SA 3.0", lu: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  cilCampus: { f: "Ed Roberts Campus.jpg", cap: "The Ed Roberts Campus in Berkeley, a centre for disability organisations named after the independent living pioneer, in 2022.", by: "Trojan2100", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" }
+});

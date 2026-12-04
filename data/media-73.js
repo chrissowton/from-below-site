@@ -1,0 +1,14 @@
+/* Media for the Britain 1815–1848 deep dive (2026-12-04). Licences checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  gbSpaFields: { f: "Henry Marriott Paget - The mob of Spenceans summoning the Tower of London, AD 1816.jpg", cap: "'The mob of Spenceans summoning the Tower of London, AD 1816', imagined by Henry Marriott Paget about 1909.", by: "Henry Marriott Paget", lic: "Public domain" },
+  gbCato: { f: "Catostconspirators.jpg", cap: "The arrest of the Cato Street conspirators, 23 February 1820, in a print of the time.", by: "Unknown artist", lic: "Public domain" },
+  gbNottingham: { f: "Nottingham castle fire henry dawson.jpg", cap: "Nottingham Castle on fire, 10 October 1831, painted by Henry Dawson.", by: "Henry Dawson", lic: "Public domain" },
+  gbAttwood: { f: "Reclining statue of Thomas Attwood, the first MP for Birmingham - geograph.org.uk - 3700277.jpg", cap: "The statue of Thomas Attwood, leader of the Birmingham Political Union and one of the town's first two MPs, in Birmingham.", by: "Roger Cornfoot", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  gbOastler: { f: "RichardOastler.jpg", cap: "Richard Oastler, the 'Tory radical' who led the campaign against the New Poor Law in the North.", by: "Unknown artist", lic: "Public domain" },
+  gbLlanidloes: { f: "Blue Plaque, Trewythen Arms, Llanidloes, Powys (3501317491).jpg", cap: "The blue plaque at the Trewythen Arms, Llanidloes, where Chartist protesters freed three prisoners in 1839.", by: "Simon Harriyott", lic: "CC BY 2.0", lu: "https://creativecommons.org/licenses/by/2.0/" },
+  gbHolberry: { f: "Holberry Cascades, Sheffield - geograph.org.uk - 2933080.jpg", cap: "The Holberry Cascades in Sheffield's Peace Gardens, named after the Chartist Samuel Holberry.", by: "Derek Harper", lic: "CC BY-SA 2.0", lu: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  gbPreston: { f: "Preston Martyrs Memorial (1 of 2) 20180830.jpg", cap: "The Preston Martyrs memorial outside the Corn Exchange, on the spot where soldiers fired on strikers on 13 August 1842.", by: "Bruce Lamberton", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  gbOConnor: { f: "Feargus Edward O'Connor-crop.jpg", cap: "Feargus O'Connor, the most popular Chartist leader and founder of the Northern Star and the Land Company.", by: "Unknown artist", lic: "Public domain" },
+  gbOConnorville: { f: "O'Connorville.JPG", cap: "The plaque to Feargus O'Connor at Heronsgate (O'Connorville), Hertfordshire, the first Chartist land settlement.", by: "Bazj", lic: "CC BY-SA 3.0", lu: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  gbCuffay: { f: "William Cuffay.jpg", cap: "William Cuffay, the Black Chartist leader transported to Tasmania, in a lithograph by William Paul Dowling, about 1848.", by: "William Paul Dowling", lic: "Public domain" }
+});

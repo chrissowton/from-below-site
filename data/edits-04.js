@@ -232,8 +232,7 @@ Object.assign(window.STORY_TRIAL, {
   },
   lph: {
     whyAdd: [
-      "Its protests led to 1,500 jobs for physically disabled workers in New York City in 1936.[1]",
-      "It is now seen as a forerunner of the Section 504 sit-ins and the Capitol Crawl."
+      "Its protests led to about 1,500 jobs for disabled workers in New York City.[1]"
     ],
     questions: [
       "Why did the 'PH' stamp matter so much?",
