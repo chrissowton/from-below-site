@@ -280,7 +280,8 @@
     /* ---- timeline track ---- */
     const track = document.getElementById("dp-track");
     const V = tall && window.innerWidth > 900;
-    const nRowsFor = () => { const ends = [], row = new Map(); incs.slice().sort((a, b) => P(a) - P(b)).forEach(i => { const x = P(i); let r = ends.findIndex(e => x - e >= (V ? 0.03 : 0.026)); if (r < 0) { r = ends.length; ends.push(-1); } ends[r] = x; row.set(i.id, r); }); return { row, n: Math.max(1, ends.length) }; };
+    track.classList.toggle("v", V);                 // on narrow screens a tall country still gets the across-the-page timeline
+    const nRowsFor = () => { const ends = [], row = new Map(); incs.slice().sort((a, b) => P(a) - P(b)).forEach(i => { const x = P(i); let r = ends.findIndex(e => x - e >= (V ? 0.03 : Math.max(0.026, 25 / (track.clientWidth || 900)))); if (r < 0) { r = ends.length; ends.push(-1); } ends[r] = x; row.set(i.id, r); }); return { row, n: Math.max(1, ends.length) }; };
     let tdots = [];
     function buildTrack() {
       const { row, n } = nRowsFor(); track.style.setProperty("--rows", n);

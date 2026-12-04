@@ -74,6 +74,8 @@ data/media-70.js
 data/media-71.js
 data/media-72.js
 data/media-73.js
+data/media-74.js
+data/media-75.js
 data/events-1.js
 data/events-2.js
 data/events-3.js
@@ -169,6 +171,8 @@ data/events-93.js
 data/events-94.js
 data/events-95.js
 data/events-96.js
+data/events-97.js
+data/events-98.js
 data/moments.js
 data/threads.js
 data/making.js
@@ -185,6 +189,9 @@ data/texts-8.js
 data/texts-9.js
 data/texts-10.js
 data/texts-11.js
+data/objects.js
+data/nations.js
+data/nations-2.js
 data/pathways.js
 data/glossary.js
 data/site.js
@@ -282,3 +289,5 @@ data/deep-chile.js
 data/deep-paris.js
 data/deep-britain.js
 assets/js/deep.js
+assets/js/fun.js
+assets/js/nations.js

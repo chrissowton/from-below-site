@@ -58,7 +58,7 @@
     return `<figure class="media"><div class="ph"><img loading="lazy" src="${fileUrl(m.f, w)}" alt="${esc(m.cap)}" onerror="this.closest('figure').classList.add('noimg')"></div>
       <figcaption>${esc(m.cap)} <span class="credit">${credit(m)}</span></figcaption></figure>`;
   };
-  const bg = (key, w = 700) => MEDIA[key] ? `background-image:url('${fileUrl(MEDIA[key].f, w)}')` : "";
+  const bg = (key, w = 700) => MEDIA[key] ? `background-image:url('${fileUrl(MEDIA[key].f, w).replace(/'/g, "%27")}')` : "";
 
   /* ---------- theme icons (SVG sprite) ---------- */
   const ICONS = {
@@ -166,6 +166,7 @@
   EVENTS.forEach(e => { const p = proj([e.lon, e.lat]); e.x = p[0]; e.y = p[1]; });
   const leaders = g.append("g");
   const arcsG = g.append("g").attr("class", "f-arcs");
+  const infG = g.append("g").attr("class", "inf-arcs");
   const pins = g.append("g").selectAll("g").data(EVENTS).join("g")
     .attr("class", d => "pin t-" + d.theme).attr("tabindex", 0).attr("role", "link")
     .attr("aria-label", d => `${d.title}, ${d.place}, ${d.date}`);
@@ -267,12 +268,26 @@
     const h = t.offsetHeight;
     t.style.left = Math.max(10, x) + "px"; t.style.top = Math.max(10, Math.min(r.top - b.top - h / 2, b.height - h - 10)) + "px";
   }
-  function showTip(d, el) { tip.innerHTML = tipHtml(d); placeTip(tip, box, el); pins.classed("on", p => p === d); }
+  function showTip(d, el) { tip.innerHTML = tipHtml(d); placeTip(tip, box, el); pins.classed("on", p => p === d); drawInfluence(d); }
+  // ripples of influence: faint arcs from a story to the similar struggles it is linked with
+  function drawInfluence(d) {
+    if (state.focus || histTimer) { infG.selectAll("*").remove(); return; }
+    const sims = (d.similar || []).map(s => s.id && byId[s.id]).filter(o => o && o !== d && visible(o));
+    const pos = o => o.inCluster ? [o.x, o.y] : [o.dx, o.dy];
+    const a = pos(d);
+    infG.selectAll("path").data(sims, o => d.id + ">" + o.id).join(
+      enter => enter.append("path").attr("class", "inf-arc").attr("pathLength", 1))
+      .attr("d", o => { const b = pos(o), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, off = Math.min(L * 0.3, 90 / k);
+        return `M${a[0]},${a[1]} Q${mx - dy / L * off},${my + dx / L * off} ${b[0]},${b[1]}`; })
+      .style("stroke-width", 1.6 / k);
+    infG.selectAll("circle").data(sims, o => o.id).join("circle").attr("class", "inf-end")
+      .attr("cx", o => pos(o)[0]).attr("cy", o => pos(o)[1]).attr("r", 15 / k).style("stroke-width", 2 / k);
+  }
   function showClusterTip(d, el) {
     tip.innerHTML = `<div class="tip-body"><div class="t-meta">${d.items.length} stories here</div><h3>Click to zoom in</h3><p class="list">${d.items.slice().sort((a, b) => a.year - b.year).map(o => `${badge(o.theme)}${yr(o.year)} · ${esc(o.title)}`).join("<br>")}</p></div>`;
     placeTip(tip, box, el);
   }
-  function hideTip() { tip.classList.remove("show"); pins.classed("on", false); }
+  function hideTip() { tip.classList.remove("show"); pins.classed("on", false); infG.selectAll("*").remove(); }
   pins.on("mouseenter focus", function (ev, d) { showTip(d, this); })
     .on("mouseleave blur", hideTip)
     .on("click", (ev, d) => { ev.stopPropagation(); go(d.id); })
@@ -315,6 +330,7 @@
     state.country = c || null;
     cp.querySelector(".cp-lbl").textContent = c || "All countries";
     cp.classList.toggle("set", !!c);
+    document.dispatchEvent(new CustomEvent("fb:country", { detail: c || null }));
     cpOpen(false); refresh();
     if (c) {
       const f = byName[c.toLowerCase()];
@@ -589,6 +605,42 @@
     };
     step(); playTimer = setInterval(step, 1600);
   }
+  /* ---------- play history: the whole atlas, from the earliest story to now ---------- */
+  let histTimer = null, histSaved = null;
+  const histBtn = document.getElementById("histplay"), histYr = document.getElementById("hist-yr");
+  function playHistory() {
+    if (histTimer) return stopHistory(true);
+    if (state.focus) setFocus(null);
+    hideTip();
+    const pool = EVENTS.filter(e => active.has(e.theme) && (!state.country || e.country === state.country) && (!state.hits || state.hits.has(e.id)));
+    const years = [...new Set(pool.map(e => e.year))].sort((a, b) => a - b);
+    if (!years.length) return;
+    histSaved = histSaved || [state.y0, state.y1];
+    state.y0 = -Infinity;
+    const gap = Math.max(70, Math.min(420, 42000 / years.length));
+    let i = 0;
+    histBtn.classList.add("on"); histBtn.innerHTML = "❚❚ Pause"; histBtn.setAttribute("aria-pressed", "true");
+    histYr.hidden = false; box.classList.add("hist-on");
+    const step = () => {
+      const y = years[i]; state.y1 = y; refresh(false);
+      const n = EVENTS.filter(visible).length;
+      histYr.innerHTML = `<b>${yr(y)}</b><span>${n} ${n === 1 ? "story" : "stories"}</span>`;
+      const fresh = pins.filter(p => p.year === y && visible(p) && !p.inCluster).classed("pop", false);
+      fresh.node() && fresh.node().getBoundingClientRect(); fresh.classed("pop", true);
+      i++;
+      if (i >= years.length) { clearInterval(histTimer); histTimer = null; setTimeout(() => stopHistory(false), 2200); }
+    };
+    step(); histTimer = setInterval(step, gap);
+  }
+  function stopHistory(paused) {
+    if (histTimer) { clearInterval(histTimer); histTimer = null; }
+    if (histSaved) { [state.y0, state.y1] = histSaved; histSaved = null; }
+    pins.classed("pop", false);
+    histBtn.classList.remove("on"); histBtn.innerHTML = "▶ Play history"; histBtn.setAttribute("aria-pressed", "false");
+    histYr.hidden = true; box.classList.remove("hist-on");
+    refresh(true);
+  }
+  if (histBtn) histBtn.onclick = playHistory;
   function stopPlay(keepPartial) {
     if (playTimer) { clearInterval(playTimer); playTimer = null; }
     const btn = fbar && fbar.querySelector(".fb-play"); if (btn) btn.textContent = "▶ Play";
@@ -721,6 +773,18 @@
     current = e; view.scrollTop = 0; spy();
     if (H.afterStory) H.afterStory(e, vc);
   }
+  // a crowd of dots gathers into the delta while the stories load
+  function crowdLoader() {
+    const dots = [];
+    for (let i = 0; i < 70; i++) {
+      // a target inside the triangle (32,13)-(56,64)-(8,64), clipped to the circle
+      let tx, ty;
+      do { const u = Math.random(), v = Math.random(), a = u + v > 1 ? [1 - u, 1 - v] : [u, v]; tx = 32 + a[0] * 24 + a[1] * -24; ty = 13 + a[0] * 51 + a[1] * 51; } while (Math.hypot(tx - 32, ty - 32) > 28);
+      const ang = Math.random() * Math.PI * 2, r = 60 + Math.random() * 90;
+      dots.push(`<circle r="1.7" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" style="--fx:${(Math.cos(ang) * r).toFixed(0)}px;--fy:${(Math.sin(ang) * r).toFixed(0)}px;--dl:${(Math.random() * 500).toFixed(0)}ms"/>`);
+    }
+    return `<div class="crowd-load" role="status"><svg viewBox="-80 -80 224 224" aria-hidden="true"><circle class="cl-ring" cx="32" cy="32" r="30"/>${dots.join("")}</svg><p>Gathering the stories…</p></div>`;
+  }
   function scrollToEl(el, off = 70) { view.scrollTo({ top: el.getBoundingClientRect().top + view.scrollTop - off, behavior: "smooth" }); }
   function spy() {
     if (!current) return;
@@ -760,7 +824,7 @@
   function route() {
     const id = location.hash.slice(1);
     if (!window.FB_FULL_READY && window.FB_FULL && id && !["about", "stories", "explore"].includes(id)) {   // full text still loading
-      vc.innerHTML = `<div class="wrap" style="padding:90px 20px;text-align:center"><p class="eyebrow">Loading…</p></div>`; open();
+      vc.innerHTML = crowdLoader(); open();
       window.FB_FULL.then(() => { if (location.hash.slice(1) === id) route(); });
       return;
     }

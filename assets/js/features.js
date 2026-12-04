@@ -104,17 +104,39 @@
       document.getElementById("exb-og").hidden = false;
       const where = e => esc(e.country || String(e.place || "").split(",").pop().trim());
       const short = d => { const m = String(d || "").match(/^(\d{1,2}) (\w{3})\w* (\d{4})$/); return m ? `${m[1]} ${m[2]} ${m[3]}` : esc(d); };
-      const item = (e, dup) => `<button type="button" class="tk-item" data-go="${e.id}"${dup ? ' tabindex="-1"' : ""}><b>${where(e)}</b><span class="tk-t">${esc(e.title)}</span>${(e.ongoing.watch || []).length ? `<span class="tk-w">Unresolved: ${esc(e.ongoing.watch[0])}</span>` : ""}</button>`;
-      const run = dup => og.map(e => item(e, dup)).join('<span class="tk-sep" aria-hidden="true">◆</span>');
+      const top = (e, dup) => `<button type="button" class="tk-item" data-go="${e.id}"${dup ? ' tabindex="-1"' : ""}><b>${where(e)}</b><span class="tk-t">${esc(e.title)}</span></button>`;
+      const bot = (e, dup) => (e.ongoing.watch || []).length ? `<button type="button" class="tk-item tk-item2" data-go="${e.id}" tabindex="-1"><b>${where(e)}</b><span class="tk-w">${esc(e.ongoing.watch[0])}</span></button>` : "";
+      const run = (f, dup) => og.map(e => f(e, dup)).filter(Boolean).join('<span class="tk-sep" aria-hidden="true">◆</span>') + '<span class="tk-sep" aria-hidden="true">◆</span>';
+      const strip = (cls, f) => `<div class="tk-view ${cls}"><div class="tk-track"><div class="tk-run">${run(f, false)}</div><div class="tk-run" aria-hidden="true">${run(f, true)}</div></div></div>`;
       ogList.innerHTML = `<div class="tk-label"><span class="tk-dot" aria-hidden="true"></span><span><span class="tk-still">Still </span>unfolding</span></div>
-        <div class="tk-view"><div class="tk-track"><div class="tk-run">${run(false)}<span class="tk-sep" aria-hidden="true">◆</span></div><div class="tk-run" aria-hidden="true">${run(true)}<span class="tk-sep">◆</span></div></div></div>
-        <button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker"><span aria-hidden="true">❚❚</span></button>`;
-      const track = ogList.querySelector(".tk-track"), btn = ogList.querySelector(".tk-pause");
-      const speed = () => { const w = ogList.querySelector(".tk-run").offsetWidth; if (w) track.style.animationDuration = Math.round(w / 55) + "s"; };
+        <div class="tk-strips">${strip("tk-top", top)}${strip("tk-bot", bot)}</div>
+        <div class="tk-ctl"><button type="button" class="tk-all" aria-expanded="false" aria-controls="tk-panel">All ${og.length} <span aria-hidden="true">▾</span></button>
+        <button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker"><span aria-hidden="true">❚❚</span></button></div>`;
+      ogList.insertAdjacentHTML("afterend", `<div class="tk-panel" id="tk-panel" hidden><p>Stories where events have not yet run their course. Each one says what to watch for next.</p><div class="tk-chips">${og.map(e => `<button type="button" class="tk-chip" data-go="${e.id}"><b>${where(e)} · ${short(e.date) || yr(e.year)}</b><span>${esc(e.title)}</span>${(e.ongoing.watch || []).length ? `<small>Watch: ${esc(e.ongoing.watch[0])}</small>` : ""}</button>`).join("")}</div></div>`);
+      const btn = ogList.querySelector(".tk-pause");
+      const panel = document.getElementById("tk-panel"), allB = ogList.querySelector(".tk-all");
+      allB.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; allB.setAttribute("aria-expanded", open); ogList.classList.toggle("paused", open); btn.setAttribute("aria-pressed", open); btn.firstElementChild.textContent = open ? "▶" : "❚❚"; });
+      panel.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+      ogList.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+      const speed = () => ogList.querySelectorAll(".tk-track").forEach(t => { const w = t.querySelector(".tk-run").offsetWidth; if (w) t.style.animationDuration = Math.round(w / 50) + "s"; });
       requestAnimationFrame(speed); window.addEventListener("resize", speed);
       btn.addEventListener("click", () => { const on = ogList.classList.toggle("paused"); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Play the ticker" : "Pause the ticker"); btn.firstElementChild.textContent = on ? "▶" : "❚❚"; });
     }
   }
+  /* ---------- I'm feeling radical: somewhere at random ---------- */
+  const radBtn = document.getElementById("radical");
+  if (radBtn) radBtn.onclick = () => {
+    const E = window.EVENTS || [], pick = a => a[Math.floor(Math.random() * a.length)];
+    const deeps = Object.keys(window.DEEP || {}), texts = window.TEXTS || [];
+    const pool = [[0.62, () => E.length && pick(E).id], [0.1, () => MOMENTS.length && "moment/" + pick(MOMENTS).id], [0.08, () => THREADS.length && "thread/" + pick(THREADS).id],
+      [0.12, () => texts.length && "text/" + pick(texts).id], [0.08, () => deeps.length && "deep/" + pick(deeps)]];
+    let r = Math.random(), dest = null;
+    for (const [w, f] of pool) { if ((r -= w) <= 0) { dest = f(); break; } }
+    if (!dest && E.length) dest = pick(E).id;
+    if (!dest) return;
+    radBtn.classList.remove("spin"); void radBtn.offsetWidth; radBtn.classList.add("spin");
+    setTimeout(() => (FB.placardGo || go)(dest), 200);
+  };
   const srcStats = document.getElementById("src-stats");
   if (srcStats) {
     const E = window.EVENTS || [], X = window.EXTRAS || {};
@@ -128,8 +150,9 @@
   }
   if (exMore) {
     const sugg = contactUrl("suggestion", "Story suggestion: ", "Event:\nPlace and date:\nWhy it matters:\nGood sources (with links):\n");
-    exMore.innerHTML = `<button type="button" class="ex-link" data-go="glossary"><b>Glossary</b><span>Key words explained in plain English</span></button>
-      <button type="button" class="ex-link" data-go="people"><b>People A–Z</b><span>Everyone named in the stories</span></button>
+    exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twelve countries</span></button>
+      <button type="button" class="ex-link" data-go="passport"><b>🛂 Your protest passport</b><span>A stamp for every story you read — see where you have been</span></button>
+      <button type="button" class="ex-link" data-go="reference"><b>People, Library &amp; Glossary</b><span>Everyone named, the radical texts, and key words explained</span></button>
       ${sugg ? `<a class="ex-link" href="${sugg}" target="_blank" rel="noopener"><b>Suggest a story ↗</b><span>Tell us what is missing</span></a>` : ""}`;
   }
   if (SITE.support && SITE.support.url) {
@@ -203,7 +226,8 @@
     deep: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
     paths: '<path d="M5 20c0-4 4-4 4-8s-4-4-4-8"/><path d="M15 20c0-4 4-4 4-8s-4-4-4-8" opacity=".55"/><circle cx="5" cy="20" r="1.3"/><circle cx="19" cy="4" r="1.3"/>',
     library: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5.2 3.7-1 3.3 15.5-3.7.9z"/>',
-    behind: '<path d="M3 7h18v4H3z"/><path d="M5 11v9h14v-9M10 15h4"/>'
+    behind: '<path d="M3 7h18v4H3z"/><path d="M5 11v9h14v-9M10 15h4"/>',
+    wall: '<path d="M4 4h9v11H4z"/><path d="M11 9h9v11h-9z"/><path d="M7 4V2.5M15 9V7.5"/>'
   };
   const ico = k => `<svg class="ex-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[k] || ""}</svg>`;
   FB.exIcon = ico;
@@ -235,7 +259,7 @@
 
   /* ---------- page helpers ---------- */
   const pageHero = (eyebrow, title, teaser, heroKey, btns = "") => `
-    <header class="pg-hero" ${heroKey ? `style="--hero:url('${fileUrl(MEDIA[heroKey].f, 1400)}')"` : ""}><div class="wrap">
+    <header class="pg-hero" ${heroKey ? `style="--hero:url('${fileUrl(MEDIA[heroKey].f, 1400).replace(/'/g, "%27")}')"` : ""}><div class="wrap">
       <div class="eyebrow">${eyebrow}</div><h1 id="s-title">${esc(title)}</h1>${teaser ? `<p class="teaser">${esc(teaser)}</p>` : ""}${btns ? `<div class="pg-btns">${btns}</div>` : ""}
     </div></header>`;
   const otherCards = (list, kind, curId) => `<div class="pg-others">${list.filter(x => x.id !== curId).map(x => `<button type="button" class="pg-other" data-go="${kind}/${x.id}"><small>${esc(x.years || x.level || "")}</small><b>${esc(x.title)}</b></button>`).join("")}</div>`;
@@ -376,6 +400,7 @@
         <div id="lib-list"></div>
         <p class="pg-note lib-note">More recent texts are still in copyright, so they are not reproduced here. Where they matter to a story, the story's "Find out more" section points to an authorised edition.</p>
       </div></div>`, "The Library");
+    FB.addRefTabs("library");
     const V = FB.vc, list = V.querySelector("#lib-list"), cnt = V.querySelector("#lib-count");
     const sel = new Set(); let type = "", sort = "old", q = "";
     const ERAS = [["The ancient world", -9999, 500], ["1400–1799", 500, 1800], ["The nineteenth century", 1800, 1900], ["1900 onwards", 1900, 9999]];
@@ -576,6 +601,41 @@
   FB.view.addEventListener("scroll", () => { if (!tip.hidden) hideTip(true); }, { passive: true });
   tip.addEventListener("click", ev => { if (ev.target.closest("a")) hideTip(true); });
 
+  /* ---------- Reference: People, Library and Glossary in one place ---------- */
+  const REF_TABS = [["reference", "Overview"], ["people", "People"], ["library", "Library"], ["glossary", "Glossary"]];
+  const refTabs = cur => `<nav class="ref-tabs" aria-label="Reference sections">${REF_TABS.map(([r, l]) => `<a href="#${r}"${r === cur ? ' aria-current="page" class="on"' : ""}>${esc(l)}</a>`).join("")}</nav>`;
+  FB.addRefTabs = cur => { const w = FB.vc.querySelector(".pg-body .wrap"); if (w) w.insertAdjacentHTML("afterbegin", refTabs(cur)); };
+  FB.routes.reference = () => {
+    const ppl = peopleIndex(), gl = GLOSS.slice();
+    const ind = ppl.filter(x => !x.group);
+    FB.showPage(`${pageHero("Reference", "People, texts and words", `Everyone named in the stories, the radical texts in the Library, and the key words explained in the Glossary — searchable together. ${ind.length} people, ${TEXTS.length} texts and ${gl.length} words.`, null)}
+      <div class="pg-body"><div class="wrap">
+        <div class="ref-search"><input type="search" id="ref-q" placeholder="Search people, texts and words…" aria-label="Search people, texts and words" autocomplete="off"></div>
+        <div id="ref-res" class="ref-res" hidden></div>
+        <div class="ref-cards" id="ref-cards">
+          <a class="ref-card" href="#people"><span class="ref-n">${ind.length}</span><b>People</b><span>From enslaved rebels and match girls to poets, pastors and presidents — and the groups and communities behind them.</span><em>Browse A–Z →</em></a>
+          <a class="ref-card" href="#library"><span class="ref-n">${TEXTS.length}</span><b>Library</b><span>Declarations, pamphlets, poems, petitions and laws, in their authors' own words, introduced and linked to the stories.</span><em>Open the Library →</em></a>
+          <a class="ref-card" href="#glossary"><span class="ref-n">${gl.length}</span><b>Glossary</b><span>Short, plain-English explanations of the words that come up again and again in the stories.</span><em>Look up a word →</em></a>
+        </div>
+      </div></div>`, "Reference");
+    FB.addRefTabs("reference");
+    const q = FB.vc.querySelector("#ref-q"), res = FB.vc.querySelector("#ref-res"), cards = FB.vc.querySelector("#ref-cards");
+    const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    q.oninput = () => {
+      const t = norm(q.value.trim());
+      if (t.length < 2) { res.hidden = true; cards.hidden = false; return; }
+      const P = ppl.filter(x => norm(x.name).includes(t)).slice(0, 12);
+      const T = TEXTS.filter(x => norm(x.title + " " + x.author + " " + x.teaser).includes(t)).slice(0, 8);
+      const G = gl.filter(x => norm(x.term + " " + (x.m || []).join(" ")).includes(t)).slice(0, 8);
+      const sec = (h, items) => items.length ? `<section><h2>${esc(h)}</h2><ul>${items.join("")}</ul></section>` : "";
+      res.innerHTML = (sec("People", P.map(x => `<li><b>${esc(x.name)}</b><span>${x.stories.slice(0, 3).map(e => `<button type="button" class="ref-st" data-go="${e.id}">${esc(e.title)}</button>`).join("")}</span></li>`))
+        + sec("Library", T.map(x => `<li><button type="button" class="ref-st ref-big" data-go="text/${x.id}">${esc(x.title)}</button><span class="ref-sub">${esc(x.author)} · ${tYr(x)}</span></li>`))
+        + sec("Glossary", G.map(x => `<li><a class="ref-st ref-big" href="#glossary/${x.id}">${esc(x.term)}</a><span class="ref-sub">${esc(x.d)}</span></li>`))) || `<p class="pp-empty">Nothing matches that search.</p>`;
+      res.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+      res.hidden = false; cards.hidden = true;
+    };
+    return true;
+  };
   FB.routes.glossary = arg => {
     const list = GLOSS.slice().sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
     const letters = [...new Set(list.map(g => g.term[0].toUpperCase()))];
@@ -586,6 +646,7 @@
         <p class="pp-empty" hidden>No word matches that search.</p>
         <p class="pg-note">These definitions are simplified for a general audience. Many of these words have long and contested histories; the stories show how they were used in different times and places.</p>
       </div></div>`, "Glossary");
+    FB.addRefTabs("glossary");
     const q = FB.vc.querySelector("#gl-q");
     q.oninput = () => { const t = q.value.trim().toLowerCase(); let k = 0; FB.vc.querySelectorAll(".gl-item").forEach(d => { const v = !t || d.dataset.k.includes(t); d.hidden = !v; if (v) k++; }); FB.vc.querySelector(".pp-empty").hidden = k > 0; };
     FB.vc.querySelectorAll(".pp-letters [data-l]").forEach(a => a.onclick = ev => { ev.preventDefault(); const d = [...FB.vc.querySelectorAll(".gl-item")].find(d => !d.hidden && d.dataset.l === a.dataset.l); if (d) FB.scrollToEl(d, 90); });
@@ -597,24 +658,49 @@
     const withV = EVENTS.filter(e => e.voices && e.voices.length).sort((a, b) => (a.year || 0) - (b.year || 0));
     const group = k => /photo|daguerreotype/i.test(k) ? "photo" : /poster|notice|leaflet|flyer|pamphlet|newspaper|newsletter|petition|declaration|proclamation|manuscript|poem|ballad|cover|letter|document|charter|banner|placard|broadside|card|ticket|stamp|map|record|report|book$/i.test(k) ? "doc" : /engrav|print|cartoon|lithograph|painting|drawing|illustration|sketch|woodcut|mural|watercolour|etching/i.test(k) ? "pic" : "obj";
     const GROUPS = [["all", "All"], ["doc", "Documents and printed words"], ["photo", "Photographs"], ["pic", "Pictures and cartoons"], ["obj", "Objects and other"]];
-    const pageUrlC = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(String(f).replace(/ /g, "_"));
+    const OBJ = window.OBJECTS || {};
+    const objRows = (e) => {
+      const p = e.primary, m = MEDIA[p.media] || {}, o = OBJ[p.media] || {};
+      const rows = [["Type", p.kind], ["Made", p.made], ["Made by / credit", m.by], ["Material", o.medium], ["Size", o.size], ["Original held by", o.held], ["Reference", o.ref], ["Licence", m.lic]].filter(r => r[1]);
+      return `<dl class="ps-obj">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+    };
     const card = e => {
       const p = e.primary, m = MEDIA[p.media] || { cap: p.text ? p.text.from : p.kind, by: p.text && p.text.src ? p.text.src[0] : "" };
-      return `<article class="ps-item${MEDIA[p.media] ? "" : " ps-item-text"}" data-g="${MEDIA[p.media] ? group(p.kind || "") : "doc"}" data-k="${esc(((m.cap || "") + " " + p.kind + " " + p.made + " " + e.title + " " + (e.country || "") + " " + (p.text ? p.text.t : "")).toLowerCase())}">
-        ${MEDIA[p.media] ? `<a class="ps-pic" href="${pageUrlC(m.f)}" target="_blank" rel="noopener" title="View full size on Wikimedia Commons" style="${bg(p.media, 600)}"><span class="ps-zoom">View full size ↗</span></a>` : `<div class="ps-quote" aria-hidden="true">“</div>`}
+      const hasImg = !!MEDIA[p.media];
+      return `<article class="ps-item${hasImg ? "" : " ps-item-text"}" data-id="${e.id}" data-g="${hasImg ? group(p.kind || "") : "doc"}" data-k="${esc(((m.cap || "") + " " + p.kind + " " + p.made + " " + e.title + " " + (e.country || "") + " " + (p.text ? p.text.t : "")).toLowerCase())}">
+        ${hasImg ? `<button type="button" class="ps-pic" data-lb="${e.id}" aria-label="Look closer: ${esc(m.cap || p.kind)}"><img loading="lazy" src="${fileUrl(m.f, 600)}" alt="${esc(m.cap || p.kind)}" onerror="this.closest('.ps-pic').classList.add('noimg')"><span class="ps-zoom">Look closer</span></button>` : `<div class="ps-quote" aria-hidden="true">“</div>`}
         <div class="ps-txt">
           <small class="ps-kind">${esc(p.kind)} · ${esc(p.made)}</small>
           <h3>${esc(m.cap || p.kind)}</h3>
-          ${p.text && !MEDIA[p.media] ? `<blockquote class="ps-doc ps-doc-sm"><p>${esc(p.text.t)}</p></blockquote>` : ""}
+          ${p.text && !hasImg ? `<blockquote class="ps-doc ps-doc-sm"><p>${esc(p.text.t)}</p></blockquote>` : ""}
           <p>${esc(p.about || "")}</p>
+          <details class="ps-q ps-objd"><summary>About the object</summary>${objRows(e)}</details>
           ${(p.questions || []).length ? `<details class="ps-q"><summary>Questions to ask</summary><ul>${p.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul></details>` : ""}
-          <p class="ps-credit">${esc(m.by || "")}${m.lic ? ` · ${esc(m.lic)}` : ""}</p>
           <button type="button" class="ps-story" data-go="${e.id}"><span>The story</span><b>${esc(e.title)}</b><em>${esc(e.country || "")}${e.year ? " · " + yr(e.year) : ""} →</em></button>
         </div></article>`;
     };
+    const lightbox = id => {
+      const e = byId[id]; if (!e || !e.primary || !MEDIA[e.primary.media]) return;
+      const p = e.primary, m = MEDIA[p.media];
+      const d = document.createElement("dialog"); d.className = "ps-lb";
+      d.innerHTML = `<div class="ps-lb-in"><figure class="ps-lb-img"><img src="${fileUrl(m.f, 1600)}" alt="${esc(m.cap || p.kind)}"></figure>
+        <aside class="ps-lb-side"><button type="button" class="ps-lb-x" aria-label="Close">✕</button>
+          <small class="ps-kind">${esc(p.kind)} · ${esc(p.made)}</small><h2>${esc(m.cap || p.kind)}</h2><p>${esc(p.about || "")}</p>
+          <h3>About the object</h3>${objRows(e)}
+          <p class="ps-lb-note">Physical details are given where the holding archive or museum records them. The picture is a digital copy; the full-size file and its record are on <a href="${FB.pageUrl(m.f)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>.</p>
+          <button type="button" class="ps-story" data-go="${e.id}"><span>The story</span><b>${esc(e.title)}</b><em>${esc(e.country || "")}${e.year ? " · " + yr(e.year) : ""} →</em></button>
+        </aside></div>`;
+      document.body.appendChild(d);
+      const close = () => { d.close(); d.remove(); };
+      d.querySelector(".ps-lb-x").onclick = close;
+      d.addEventListener("click", ev => { if (ev.target === d) close(); });
+      d.addEventListener("cancel", ev => { ev.preventDefault(); close(); });
+      d.querySelector(".ps-story").onclick = () => { close(); go(e.id); };
+      d.showModal();
+    };
     FB.showPage(`${pageHero(`<a href="#behind" class="bh-crumb">Behind the history</a> · Primary sources`, "Sources and voices", `Evidence made at the time — posters, petitions, photographs, pamphlets and prints — and the words of people who were there. ${withP.length} sources and ${withV.reduce((a, e) => a + e.voices.length, 0)} quotations so far.`, null)}
       <div class="pg-body"><div class="wrap">
-        <p class="pg-note">A primary source was made at the time, by people involved or watching. It is evidence — but every source was made by someone, for a reason. Ask who made it, why, and who is missing. Each source below links to the full story it comes from.</p>
+        <p class="pg-note">A primary source was made at the time, by people involved or watching. It is evidence — but every source was made by someone, for a reason. Ask who made it, why, and who is missing. Click a picture to look closer and see what is known about the object. Each source links to the full story it comes from.</p>
         <div class="ps-tools"><div class="ps-chips" role="group" aria-label="Type of source">${GROUPS.map(([g, l], i) => `<button type="button" class="chip${i ? "" : " on"}" data-g="${g}">${esc(l)}</button>`).join("")}</div>
           <input type="search" id="ps-q" placeholder="Search sources…" aria-label="Search sources"></div>
         <div class="ps-list" id="ps-list">${withP.map(card).join("")}</div>
@@ -631,6 +717,7 @@
     };
     q.oninput = apply;
     FB.vc.querySelectorAll(".ps-chips .chip").forEach(c => c.onclick = () => { g = c.dataset.g; FB.vc.querySelectorAll(".ps-chips .chip").forEach(x => x.classList.toggle("on", x === c)); apply(); });
+    FB.vc.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => lightbox(b.dataset.lb));
     return true;
   };
   FB.routes.people = () => {
@@ -648,6 +735,7 @@
         <ul class="pp-list" id="pp-grp">${grp.map(row).join("")}</ul>
         <p class="pp-empty" hidden>No one matches that search.</p>
       </div></div>`, "People A–Z");
+    FB.addRefTabs("people");
     const q = FB.vc.querySelector("#pp-q");
     q.oninput = () => {
       const t = q.value.trim().toLowerCase(); let n = 0;
