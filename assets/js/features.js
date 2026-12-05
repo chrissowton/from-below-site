@@ -83,6 +83,7 @@
     </article>`;
   }).join("");
   if (exT) exT.innerHTML = THREADS.map(t => `<article class="ex-card th-card">
+      ${FB.markArt("thread", t.id, t.steps.map(s => s.id))}
       <div class="ex-body"><div class="th-chain">${t.steps.filter(s => byId[s.id]).map(s => badge(byId[s.id].theme)).join('<i aria-hidden="true"></i>')}</div>
         <h3>${esc(t.title)}</h3><p>${esc(t.teaser)}</p>
         <div class="ex-btns"><button type="button" class="btn-play" data-show="thread:${t.id}" data-autoplay="1">▶ Follow on the map</button><button type="button" class="btn-ghost" data-go="thread/${t.id}">Read</button></div></div>
@@ -94,6 +95,7 @@
   if (exL) exL.innerHTML = (window.TEXTS || []).map(t => { const h = (t.hero || heroOf(t.heroStory)); return `<article class="ex-card lib-card"><div class="ex-img" style="${h ? bg(h, 600) : ""}"></div><div class="ex-body"><small class="pw-level">${esc(t.kind)} · ${t.when ? esc(t.when) : yr(t.year)}</small><h3>${esc(t.title)}</h3><p>${esc(t.teaser)}</p><div class="ex-btns"><button type="button" class="btn-play" data-go="text/${t.id}">Read it →</button></div></div></article>`; }).join("");
   if (exG) exG.innerHTML = (window.GUIDES || []).map(g => { const h = heroOf(g.heroStory); return `<article class="ex-card gd-card"><div class="ex-img" style="${h ? bg(h, 600) : ""}"></div><div class="ex-body"><small class="pw-level">Issue guide${g.sections ? ` · ${g.sections.length} chapters` : ""}</small><h3>${esc(g.title)}</h3><p>${esc(g.teaser)}</p><div class="ex-btns"><button type="button" class="btn-play" data-go="guide/${g.id}">Read the guide →</button></div></div></article>`; }).join("");
   if (exP) exP.innerHTML = PATHWAYS.map(p => `<article class="ex-card pw-card">
+      ${FB.markArt("path", p.id, p.steps.map(s => s.id))}
       <div class="ex-body"><small class="pw-level">Pathway · ${p.steps.length} stories</small><h3>${esc(p.title)}</h3><p>${esc(p.teaser)}</p>
         <div class="ex-btns"><button type="button" class="btn-play" data-go="path/${p.id}">Start the pathway →</button></div></div>
     </article>`).join("");
@@ -150,7 +152,7 @@
   }
   if (exMore) {
     const sugg = contactUrl("suggestion", "Story suggestion: ", "Event:\nPlace and date:\nWhy it matters:\nGood sources (with links):\n");
-    exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twelve countries</span></button>
+    exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twenty countries</span></button>
       <button type="button" class="ex-link" data-go="reference"><b>People, Library &amp; Glossary</b><span>Everyone named, the radical texts, and key words explained</span></button>
       ${sugg ? `<a class="ex-link" href="${sugg}" target="_blank" rel="noopener"><b>Suggest a story ↗</b><span>Tell us what is missing</span></a>` : ""}`;
   }
@@ -263,7 +265,7 @@
     <header class="pg-hero" ${heroKey ? `style="--hero:url('${fileUrl(MEDIA[heroKey].f, 1400).replace(/'/g, "%27")}')"` : ""}><div class="wrap">
       <div class="eyebrow">${eyebrow}</div><h1 id="s-title">${esc(title)}</h1>${teaser ? `<p class="teaser">${esc(teaser)}</p>` : ""}${btns ? `<div class="pg-btns">${btns}</div>` : ""}
     </div></header>`;
-  const otherCards = (list, kind, curId) => `<div class="pg-others">${list.filter(x => x.id !== curId).map(x => `<button type="button" class="pg-other" data-go="${kind}/${x.id}"><small>${esc(x.years || x.level || "")}</small><b>${esc(x.title)}</b></button>`).join("")}</div>`;
+  const otherCards = (list, kind, curId) => `<div class="pg-others">${list.filter(x => x.id !== curId).map(x => { const mk = FB.mark(kind, x.id, "po-ico"); return `<button type="button" class="pg-other${mk ? " has-ico" : ""}" data-go="${kind}/${x.id}">${mk}<small>${esc(x.years || x.level || "")}</small><b>${esc(x.title)}</b></button>`; }).join("")}</div>`;
 
   /* ---------- Moment pages ---------- */
   FB.routes.moment = id => {
@@ -286,7 +288,7 @@
   FB.routes.thread = id => {
     const t = threadById[id]; if (!t) return false;
     const steps = t.steps.filter(s => byId[s.id]), h = heroOf(steps[steps.length - 1].id);
-    FB.showPage(`${pageHero("Thread", t.title, t.teaser, h, `<button type="button" class="btn-play big" data-show="thread:${t.id}" data-autoplay="1">▶ Follow it on the map</button>`)}
+    FB.showPage(`${pageHero(`${FB.mark("thread", t.id, "eb-ico")}Thread`, t.title, t.teaser, h, `<button type="button" class="btn-play big" data-show="thread:${t.id}" data-autoplay="1">▶ Follow it on the map</button>`)}
       <div class="pg-body"><div class="wrap narrow">
         <ol class="th-list">${steps.map((s, i) => `${s.link ? `<li class="th-link"><span aria-hidden="true">↓</span><p>${fnLinks(s.link, "ts")}</p></li>` : ""}<li class="th-step">${storyLink(s.id)}</li>`).join("")}</ol>
         <p class="pg-note">A thread links stories where there is evidence of influence or a direct connection. The links are summaries — follow the sources to read more.</p>
@@ -512,7 +514,7 @@
   FB.routes.path = id => {
     const p = pathById[id]; if (!p) return false;
     const steps = p.steps.filter(s => byId[s.id]);
-    FB.showPage(`${pageHero("Pathway", p.title, p.teaser, heroOf(steps[0].id), `<button type="button" class="btn-play big" id="pw-start">Start the pathway →</button><button type="button" class="btn-ghost light" data-show="path:${p.id}">See it on the map</button>`)}
+    FB.showPage(`${pageHero(`${FB.mark("path", p.id, "eb-ico")}Pathway`, p.title, p.teaser, heroOf(steps[0].id), `<button type="button" class="btn-play big" id="pw-start">Start the pathway →</button><button type="button" class="btn-ghost light" data-show="path:${p.id}">See it on the map</button>`)}
       <div class="pg-body"><div class="wrap narrow">
         <p class="pg-lede">${esc(p.intro || "")}</p>
         <ol class="pw-list">${steps.map((s, i) => `<li><span class="mo-n">${i + 1}</span><div>${storyLink(s.id, ` data-pw="${i}"`)}<p class="pw-look"><b>Look for:</b> ${esc(s.look || "")}</p></div></li>`).join("")}</ol>

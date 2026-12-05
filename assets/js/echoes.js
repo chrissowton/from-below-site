@@ -12,7 +12,7 @@
       <span class="ec-shade"></span><span class="ec-lab"><small>${esc(yr(e.year))} · ${esc(e.place || e.country || "")}</small><b>${esc(e.title)}</b></span></a>`;
 
   const card = x => { const A = byId[x.a], B = byId[x.b]; return `<a class="ec-card" href="#echo/${x.id}">
-      <span class="ec-pair"><span style="${img(A) ? `background-image:url('${img(A, 500)}')` : ""}"></span><span style="${img(B) ? `background-image:url('${img(B, 500)}')` : ""}"></span><i>${esc(String(gap(x)))}<small>years</small></i></span>
+      <span class="ec-pair"><span style="${img(A) ? `background-image:url('${img(A, 500)}')` : ""}"></span><span style="${img(B) ? `background-image:url('${img(B, 500)}')` : ""}"></span><i>${esc(String(gap(x)))}<small>years</small></i><b class="ec-mk">${FB.mark("echo", x.id)}</b></span>
       <span class="ec-cbody"><small>${esc(yr(A.year))} ↔ ${esc(yr(B.year))}</small><b>${esc(x.title)}</b><span>${esc(A.title)} · ${esc(B.title)}</span></span></a>`; };
 
   /* ---------- the guessing game ---------- */
@@ -65,7 +65,7 @@
     const A = byId[x.a], B = byId[x.b], i = all.indexOf(x);
     const prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
     FB.showPage(`<header class="ec-split">${half(A, "a")}${half(B, "b")}
-        <div class="ec-mid"><div class="eyebrow"><a href="#echoes" class="bh-crumb">Echoes</a></div><h1 id="s-title">${esc(x.title)}</h1></div></header>
+        <div class="ec-mid"><span class="ec-mkbig">${FB.mark("echo", x.id)}</span><div class="eyebrow"><a href="#echoes" class="bh-crumb">Echoes</a></div><h1 id="s-title">${esc(x.title)}</h1></div></header>
       <div class="ec-years" role="img" aria-label="${esc(gapTxt(x))}"><span class="ec-yA">${esc(yr(A.year))}</span><span class="ec-line"><i></i><b>${esc(gapTxt(x))}</b><i></i></span><span class="ec-yB">${esc(yr(B.year))}</span></div>
       <div class="pg-body"><div class="wrap">
         <section class="pg-sec"><p class="ec-hook">${esc(x.hook)}</p></section>
@@ -93,7 +93,7 @@
   FB.hooks.afterStory = (e, vc) => {
     if (prevAfter) prevAfter(e, vc);
     const hits = ECH().filter(x => x.a === e.id || x.b === e.id); if (!hits.length) return;
-    const html = hits.map(x => { const o = byId[x.a === e.id ? x.b : x.a]; return `<a class="ec-band" href="#echo/${x.id}"><span class="ec-bico" aria-hidden="true">≈</span><span><small>Echo · ${esc(gapTxt(x))}</small><b>This story rhymes with ${esc(o.title)} (${esc(yr(o.year))}) →</b></span></a>`; }).join("");
+    const html = hits.map(x => { const o = byId[x.a === e.id ? x.b : x.a]; return `<a class="ec-band" href="#echo/${x.id}"><span class="ec-bico" aria-hidden="true">${FB.mark("echo", x.id) || "≈"}</span><span><small>Echo · ${esc(gapTxt(x))}</small><b>This story rhymes with ${esc(o.title)} (${esc(yr(o.year))}) →</b></span></a>`; }).join("");
     const anchor = vc.querySelector(".ct-bandwrap") || vc.querySelector(".s-tools");
     if (anchor) anchor.insertAdjacentHTML("afterend", `<div class="ec-bandwrap"><div class="wrap">${html}</div></div>`);
   };

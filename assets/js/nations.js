@@ -24,10 +24,10 @@
     FB.showPage(`<header class="pg-hero"><div class="wrap"><div class="eyebrow">Countries</div><h1 id="s-title">Every country, from below</h1>
         <p class="teaser">${rows.length} countries and territories have stories in the atlas. Each has its own page; some have a full national story — how the country came to be what it is, told through the people who pushed it, warts and all.</p></div></header>
       <div class="pg-body"><div class="wrap">
-        ${feat.length ? `<section class="pg-sec"><h2>National stories</h2><div class="ns-cards">${feat.map(n => { const h = heroKey(n, byCountry.get(n.country)); return `<a class="ns-card" href="#country/${slug(n.country)}"><span class="ns-img" style="${h ? `background-image:url('${img(h, 700)}')` : ""}"></span><span class="ns-body"><small>${esc(n.country)} · ${n.chapters.length} chapters · ${byCountry.get(n.country).length} stories</small><b>${esc(n.title)}</b><span>${esc(n.teaser)}</span></span></a>`; }).join("")}</div></section>` : ""}
+        ${feat.length ? `<section class="pg-sec"><h2>National stories</h2><div class="ns-cards">${feat.map(n => { const h = heroKey(n, byCountry.get(n.country)); return `<a class="ns-card" href="#country/${slug(n.country)}"><span class="ns-img" style="${h ? `background-image:url('${img(h, 700)}')` : ""}">${FB.flag(n.country, "ns-flag")}</span><span class="ns-body"><small>${esc(n.country)} · ${n.chapters.length} chapters · ${byCountry.get(n.country).length} stories</small><b>${esc(n.title)}</b><span>${esc(n.teaser)}</span></span></a>`; }).join("")}</div></section>` : ""}
         <section class="pg-sec"><h2>All countries</h2>
           <div class="ref-search"><input type="search" id="ct-q" placeholder="Find a country…" aria-label="Find a country" autocomplete="off"></div>
-          <ul class="ct-list" id="ct-list">${rows.map(([c, l]) => `<li data-c="${esc(c.toLowerCase())}"><a href="#country/${slug(c)}"><b>${esc(c)}</b>${nationOf(c) ? `<em>National story</em>` : ""}<span>${l.length}</span></a></li>`).join("")}</ul>
+          <ul class="ct-list" id="ct-list">${rows.map(([c, l]) => `<li data-c="${esc(c.toLowerCase())}"><a href="#country/${slug(c)}">${FB.flag(c, "ct-flag") || `<i class="ct-flag ct-noflag"></i>`}<b>${esc(c)}</b>${nationOf(c) ? `<em>National story</em>` : ""}<span>${l.length}</span></a></li>`).join("")}</ul>
         </section>
       </div></div>`, "Countries");
     const q = FB.vc.querySelector("#ct-q");
@@ -57,8 +57,17 @@
       ...threads.map(t => `<button type="button" class="ex-link ct-rel" data-go="thread/${t.id}"><small>Thread</small><b>${esc(t.title)}</b></button>`)
     ];
     const pre = "ns-" + slug(c);
+    const FH = FB.flagHist(c);
+    const fcred = f => f.lic === "Public domain" ? "" : `<small class="fh-cred">${esc(f.by)} · ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}</small>`;
+    const flagsSec = FH ? `<section class="pg-sec fh-sec"><h2>Flags through history</h2>
+        <p class="fh-intro">The flags flown over ${esc(c)} by those in power — and the flags raised by people pushing from below.</p>
+        <ol class="fh-row">${FH.map(f => f.gap ? `<li class="fh-item fh-gap"><span class="fh-img fh-none" aria-hidden="true">—</span><small>${esc(f.y)}</small><b>${esc(f.n)}</b><p>${esc(f.t)}</p></li>`
+          : `<li class="fh-item fh-${f.k}"><a class="fh-img" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="${esc(f.n)} — on Wikimedia Commons"><img src="${fileUrl(f.f, 240)}" alt="${esc(f.n)}" loading="lazy" decoding="async"></a>
+            <small>${esc(f.y)}${f.y ? " · " : ""}<em>${f.k === "below" ? "From below" : "State"}</em></small><b>${esc(f.n)}</b><p>${esc(f.t)}</p>${fcred(f)}</li>`).join("")}</ol>
+        <p class="fh-note">Flag images from Wikimedia Commons; public domain unless marked.</p></section>` : "";
     const story = n ? `
       <section class="pg-sec ns-intro"><div class="prose">${n.intro}</div></section>
+      ${flagsSec}
       <section class="pg-sec"><h2>The story it tells — and the record</h2>
         <div class="ns-told">${n.told.map(([claim, rec]) => `<div class="ns-tcard"><div class="ns-claim"><small>The story</small><b>“${esc(claim.replace(/\.$/, ""))}”</b></div><div class="ns-rec"><small>The record</small><p>${fn(rec, pre)}</p></div></div>`).join("")}</div>
       </section>
@@ -76,12 +85,12 @@
         <p class="ns-note">This national story was written on 4 December 2026 from the sources listed and the stories on this site. Figures are given as ranges where historians disagree. <a href="#method">How we write and check</a>.</p></section>` : "";
     FB.showPage(`<header class="pg-hero ns-hero" ${h ? `style="--hero:url('${img(h, 1400)}')"` : ""}><div class="wrap">
         <div class="eyebrow"><a href="#countries" class="bh-crumb">Countries</a> · ${esc(c)} · ${list.length} ${list.length === 1 ? "story" : "stories"}</div>
-        <h1 id="s-title">${esc(n ? n.title : c + " from below")}</h1>
+        <h1 id="s-title">${FB.flag(c, "hero-flag")}${esc(n ? n.title : c + " from below")}</h1>
         <p class="teaser">${esc(n ? n.teaser : `Every story in the atlas from ${c}, from ${yr(list[0].year)} to ${yr(list[list.length - 1].year)}.`)}</p>
         <div class="pg-btns"><button type="button" class="btn-play" id="ct-map">Show on the map →</button>${n ? `<button type="button" class="btn-ghost" id="ct-all">Every story from ${esc(c)} ↓</button>` : ""}</div>
       </div></header>
       <div class="pg-body"><div class="wrap">
-        ${story}
+        ${story || flagsSec}
         <section class="pg-sec" id="ct-every"><h2>${n ? `Every story from ${esc(c)}` : "The stories"}</h2>
           <div class="ct-themes" aria-label="Stories by theme">${themeCounts.map(([t, k]) => `<div class="ct-trow t-${t}">${badge(t)}<span class="ct-tl">${esc(THEMES[t])}</span><i style="--w:${(k / maxT * 100).toFixed(0)}%"></i><b>${k}</b></div>`).join("")}</div>
           ${eraRows.filter(([, l]) => l.length).map(([l, es]) => `<div class="ct-era"><h3>${esc(l)}</h3><div class="ns-chips">${es.map(chip).join("")}</div></div>`).join("")}
@@ -115,8 +124,8 @@
     const n = nationOf(e.country), ch = n && n.chapters.find(x => x.stories.includes(e.id));
     const k = byCountry.get(e.country).length;
     const html = n
-      ? `<a class="ct-band" href="#country/${slug(e.country)}"><small>${esc(e.country)} from below</small><b>${ch ? `Part of chapter ${n.chapters.indexOf(ch) + 1}: ${esc(ch.title)}` : `Read ${esc(e.country)}'s national story`} →</b></a>`
-      : k > 1 ? `<a class="ct-band" href="#country/${slug(e.country)}"><small>${esc(e.country)}</small><b>All ${k} stories from ${esc(e.country)} →</b></a>` : "";
+      ? `<a class="ct-band" href="#country/${slug(e.country)}">${FB.flag(e.country, "cb-flag")}<small>${esc(e.country)} from below</small><b>${ch ? `Part of chapter ${n.chapters.indexOf(ch) + 1}: ${esc(ch.title)}` : `Read ${esc(e.country)}'s national story`} →</b></a>`
+      : k > 1 ? `<a class="ct-band" href="#country/${slug(e.country)}">${FB.flag(e.country, "cb-flag")}<small>${esc(e.country)}</small><b>All ${k} stories from ${esc(e.country)} →</b></a>` : "";
     const tools = vc.querySelector(".s-tools");
     if (html && tools) tools.insertAdjacentHTML("afterend", `<div class="ct-bandwrap"><div class="wrap">${html}</div></div>`);
   };

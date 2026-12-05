@@ -141,5 +141,103 @@ window.ECHOES = [
       { k: "How power answered", a: "The lord of the manor's gangs beat them and burned a house; a court found them guilty without letting them speak.", b: "A cardinal persuaded the president not to evict them." }
     ],
     breaks: "The Diggers lasted about a year and then vanished as a movement — though their words did not. La Victoria is still there, a whole neighbourhood, and became a model for others. The difference was partly who stood beside them: the Diggers faced the lord of the manor alone; La Victoria had a cardinal on its side."
+  },
+  {
+    id: "insult",
+    a: "vespers", b: "iran2022",
+    title: "An insult to a woman",
+    hook: "In Palermo in 1282, the story goes, a French soldier insulted a Sicilian woman outside a church. In Tehran in 2022, the morality police arrested a young Kurdish woman for her headscarf. Both times, what was done to one woman set a whole country alight.",
+    rhymes: [
+      { k: "The spark", a: "At evening prayer on Easter Monday, according to tradition, a French soldier insulted a Sicilian woman outside a church, and her husband killed him.", b: "Mahsa Amini was arrested by the Guidance Patrol for 'improper' hijab. She collapsed in custody and died three days later." },
+      { k: "Underneath", a: "Charles of Anjou's French government was exploitative and shut native Sicilians out of power.", b: "Compulsory hijab, women's rights rolled back since 1979, and discrimination against Kurds and other minorities." },
+      { k: "How it spread", a: "The rising spread from Palermo across most of Sicily.", b: "From her funeral in Saqqez to Kurdish cities and across Iran — students, workers, shopkeepers and schoolgirls joined in." },
+      { k: "The violence", a: "Within six weeks about 13,000 French men and women had been killed or expelled.", b: "Human rights groups counted at least 551 people killed by the security forces, including 68 children, and around 20,000 arrested." },
+      { k: "What came of it", a: "French rule in Sicily was over — and the crown went to another foreign king, Peter III of Aragon.", b: "By 2023 the street protests were crushed and protesters executed — but many women kept defying the hijab law in public." }
+    ],
+    breaks: "In 1282 the crowd's violence fell on the French, civilians included. In 2022 the killing was done overwhelmingly by the state, against protesters. And the woman of Palermo is a figure of legend, with no name; Mahsa Amini's death is documented, and the protests made women's freedom itself the cause — under the slogan 'Woman, Life, Freedom'."
+  },
+  {
+    id: "cloth",
+    a: "ciompi", b: "ranaplaza2013",
+    title: "The people who make the cloth",
+    hook: "Florence's wealth was built on wool; Bangladesh's on garments for the world's brands. Six centuries apart, the workers at the bottom of the cloth trade — with no say over their wages or their safety — rose to demand a voice.",
+    rhymes: [
+      { k: "Who they were", a: "Of around 14,000 people in Florence's wool industry, only about 200 could join a guild. The rest had no right to hold office and answered to the wool guild's own court.", b: "Millions of garment workers, most of them women, on a minimum wage of 3,000 taka — about $38 — a month." },
+      { k: "Whose wealth", a: "Florence was one of the richest cities in Europe, and its wealth was built on woollen cloth.", b: "Bangladesh had become one of the world's biggest clothing makers, sewing for brands including Benetton, Mango, Primark and Walmart." },
+      { k: "What they asked", a: "Their own guild, the same rights as other guildsmen, protection from the wool guild's court — and more work.", b: "A minimum wage of 8,000 taka, and safe factories." },
+      { k: "What they won", a: "Three new guilds, and a wool-carder, Michele di Lando, at the head of the republic.", b: "A binding safety Accord with more than 200 brands, and a 77% rise in the minimum wage." },
+      { k: "What followed", a: "Within weeks the Ciompi were massacred and their guild dissolved; by 1382 every reform was repealed.", b: "The wage stayed far short of what workers had demanded, and the trials over the collapse dragged on for years." }
+    ],
+    breaks: "The Ciompi seized the government of their own city, and for a few weeks ran it. The garment workers of Bangladesh never faced the people who set the prices of their work: their gains came through agreements with brands thousands of miles away. And Rana Plaza began with a disaster that killed 1,134 people; the Ciompi rose over power, not over a catastrophe."
+  },
+  {
+    id: "assemblies",
+    a: "kagaikki", b: "bosnia2014",
+    title: "Government by assembly",
+    hook: "In fifteenth-century Japan, peasants, monks and local warriors overthrew a governor and ran a province through their own assemblies. In 2014, Bosnians whose factories had been stripped burned government buildings — then sat down in open assemblies to decide what they wanted.",
+    rhymes: [
+      { k: "A broken order", a: "The shoguns' authority was collapsing, and a century of civil war had begun.", b: "A peace settlement that divided power between ethnic parties, and privatised factories stripped of their assets." },
+      { k: "The grievance", a: "A governor who had promised to lift them out of poverty — and broke his word.", b: "Unpaid wages, pensions and health insurance; unemployment of up to 47%." },
+      { k: "Of one mind", a: "Peasant leagues called ikki — 'of one mind' — whose members swore oaths to act together.", b: "Protests in Tuzla spread to other cities in solidarity: 'Today we fought for Tuzla, tomorrow we fight for all of us.'" },
+      { k: "The assemblies", a: "After the governor's death, Kaga was governed through assemblies of temples, local warriors and village leagues.", b: "Plenums — open assemblies where anyone could speak and vote — drew up the demands." },
+      { k: "The end", a: "Oda Nobunaga's armies massacred the leagues and conquered Kaga in 1580.", b: "By April the plenums had faded, and few of their demands were met." }
+    ],
+    breaks: "Kaga's leagues held their province for almost a century, by force of arms. Bosnia's plenums lasted a few weeks and never held power. And the Kaga leagues were bound together by one faith; the plenums deliberately brought people together across the ethnic lines that divided the country."
+  },
+  {
+    id: "debts",
+    a: "shocho1428", b: "iceland2009",
+    title: "When the debts come due",
+    hook: "After famine and plague, Japan's peasants were drowning in debt. After the banks collapsed, Iceland's citizens were asked to pay for them. Five and a half centuries apart, people decided that debts piled up by others were not theirs to pay.",
+    rhymes: [
+      { k: "The crisis", a: "Famines in 1420 and 1428, an epidemic, rising rice prices — and people forced to borrow by pawning their belongings.", b: "In October 2008 Iceland's three main banks collapsed, and the economy crashed." },
+      { k: "Who was blamed", a: "Sake brewers, storehouse moneylenders and temples that lent money.", b: "The banks and the government." },
+      { k: "What people did", a: "They broke into the storehouses and destroyed the records of their debts.", b: "They rallied outside parliament every Saturday, and in January 2009 thousands banged pots and pans." },
+      { k: "How power answered", a: "The shogunate sent troops; then a great temple in Nara issued its own law cancelling old debts.", b: "The government resigned, and a former prime minister was tried before a special court." },
+      { k: "The debts", a: "With the proof destroyed, the debts were in effect cancelled.", b: "Voters were asked in referendums whether to repay the debts of the Icesave bank." }
+    ],
+    breaks: "The Shōchō peasants cancelled their debts themselves, by force, against the will of the rulers. Icelanders protested peacefully, every week, and used elections and referendums. And the debts were different: in 1428 peasants owed local lenders; in 2009 the debts in question were a private bank's, owed to savers abroad, which citizens were asked to take on."
+  },
+  {
+    id: "emptyland",
+    a: "gracchi", b: "mtst",
+    title: "Empty land, people without land",
+    hook: "In Rome the rich held vast public lands while the farmers who fought Rome's wars lost theirs. In São Paulo millions lack a decent home while buildings and plots stand empty. Two thousand years apart, the same question: who should have the land that is not being used?",
+    rhymes: [
+      { k: "The contradiction", a: "Wealthy families had taken over public land and worked it with enslaved captives, while small farmers lost theirs.", b: "A housing shortage of 6 to 8 million homes — and many empty buildings and plots." },
+      { k: "The proposal", a: "Limit how much public land one person could hold, and share the rest among poor citizens.", b: "Use unused land, especially plots meant for social housing, for homes." },
+      { k: "The method", a: "A law, pushed through by a tribune who had the tribune who vetoed it removed from office.", b: "Occupation — shacks of wood and plastic sheeting, kitchens and assemblies — combined with negotiation." },
+      { k: "How power answered", a: "Tiberius and about 300 supporters were clubbed to death; ten years later his brother Gaius was killed too.", b: "Eviction orders and police operations." },
+      { k: "What came of it", a: "A land commission distributed more than 3,000 square kilometres over the following years.", b: "Commitments to build housing under the federal 'My House, My Life' programme." }
+    ],
+    breaks: "The Gracchi were aristocrats, grandsons of a great general, trying to reform from the top through the law. The MTST are homeless families acting for themselves. And the endings split: the Gracchi were killed and their deaths are seen as the start of the Republic's decline; the MTST's best-known leader was elected to Congress."
+  },
+  {
+    id: "freedomprice",
+    a: "remenca1462", b: "ira",
+    title: "Freedom on paper, freedom in life",
+    hook: "Catalan serfs could leave their lords' land only by paying a ransom. In Mauritania, slavery was abolished in 1981 — and yet people are still held in servitude. Five centuries apart, the bound had to fight to make freedom real.",
+    rhymes: [
+      { k: "Bound", a: "The remences were tied to the land by the 'evil customs', and had to pay to be free.", b: "The Haratine were held in hereditary slavery by Beydane masters." },
+      { k: "The law said one thing", a: "In the mid-1400s King Alfonso V granted the peasants their liberty — then reversed himself under pressure from the nobles.", b: "Slavery was abolished in 1981, but only made a crime in 2007." },
+      { k: "Organising", a: "A peasants' syndicate, one of the earliest of its kind, whose book of meetings survives.", b: "IRA's sit-ins, hunger strikes and gatherings outside the homes of alleged slave owners." },
+      { k: "Leaders", a: "Francesc de Verntallat and Pere Joan Sala, who led two wars.", b: "Biram Dah Abeid, descended from enslaved people, jailed again and again." },
+      { k: "What they won", a: "In 1486 the king outlawed the worst abuses and let households buy their freedom.", b: "In 2010–11 the first slave owner jailed by Mauritanian police; by 2014, about twenty." }
+    ],
+    breaks: "The remences fought two wars, and won a deal: freedom, at a price of 60 sous per household. Mauritania's abolitionists use non-violent protest, and the law is already on their side — the fight is to make the state enforce it. One struggle was to change the law; the other is to make the law mean something."
+  },
+  {
+    id: "tobacco",
+    a: "tobacco", b: "tekel2009",
+    title: "Tobacco sold to the British",
+    hook: "In 1890 a shah sold Iran's entire tobacco trade to a British subject. In 2008 a Turkish government sold its state tobacco factories to British American Tobacco. Both times, the people whose living depended on tobacco refused to accept it.",
+    rhymes: [
+      { k: "The sale", a: "A 50-year monopoly over the production, sale and export of all Iranian tobacco, granted to Major G. F. Talbot.", b: "The factories of the state monopoly Tekel, bought by British American Tobacco for $1.72 billion." },
+      { k: "Who lost", a: "Iranian merchants, who could not compete with the privileges given to Europeans.", b: "8,247 of Tekel's 10,818 workers, laid off as all but one factory closed." },
+      { k: "How they fought", a: "Merchants protested in the major cities; a fatwa forbade smoking, and the boycott was widely obeyed — even, it was said, by the women of the shah's household.", b: "Workers marched on Ankara in midwinter and camped in a tent city for 78 days, with hunger strikes and a nationwide solidarity strike." },
+      { k: "Who stood with them", a: "The clergy.", b: "Doctors who opened a field clinic, unions across Europe — and, eventually, the whole union movement in Turkey." },
+      { k: "What came of it", a: "The shah cancelled the concession in January 1892 — and Iran paid the company £500,000.", b: "A court suspended part of the government's decision; the workers took down their tents and kept protesting." }
+    ],
+    breaks: "The tobacco boycott won outright: the concession was cancelled within two years, and the protest became a root of Iran's constitutional revolution. The Tekel workers could not undo the sale, and fought instead over the terms of their own jobs. And the boycotters were consumers and merchants, refusing to buy; the Tekel workers were producers, refusing to give up their work."
   }
 ];

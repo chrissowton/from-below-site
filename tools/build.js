@@ -214,7 +214,7 @@ if (BASE) {
   // Library texts and guides: the home page needs only their card details, so long fields load in the background
   const LIGHT = ["TEXTS", "GUIDES"], later = {};
   const lighten = k => { const arr = W[k] || []; later[k] = {}; return arr.map(o => { const c = {}, b = {}; Object.keys(o).forEach(f => { (JSON.stringify(o[f]).length <= 400 || f === "stories" ? c : b)[f] = o[f]; }); later[k][o.id] = b; return c; }); };
-  const coreData = {}; Object.keys(W).filter(k => !["EVENTS", "DEEP", "EXTRAS", "STORY_TRIAL", "MEDIA", "NATIONS"].includes(k)).forEach(k => { coreData[k] = LIGHT.includes(k) ? lighten(k) : W[k]; });
+  const coreData = {}; Object.keys(W).filter(k => !["EVENTS", "DEEP", "EXTRAS", "STORY_TRIAL", "MEDIA", "NATIONS", "FLAGHIST"].includes(k)).forEach(k => { coreData[k] = LIGHT.includes(k) ? lighten(k) : W[k]; });
   const coreText = js(coreData) + js(core) + js(deepLight), mediaCore = {}, mediaLater = {};
   Object.keys(W.MEDIA).forEach(m => { (coreText.includes(`"${m}"`) ? mediaCore : mediaLater)[m] = W.MEDIA[m]; });
   corePart += `\nwindow.MEDIA = ${js(mediaCore)};\n` + Object.keys(coreData).map(k => `window.${k} = ${js(coreData[k])};`).join("\n");
@@ -223,7 +223,7 @@ window.FB_FULL_READY = false;
 window.FB_FULL = new Promise(function (r) { window.__fbFullDone = r; });
 window.__fbMerge = function (B) { var by = {}; window.EVENTS.forEach(function (e) { by[e.id] = e; }); Object.keys(B).forEach(function (id) { var e = by[id]; if (e) { Object.assign(e, B[id]); e._body = null; } }); window.FB_FULL_READY = true; window.__fbFullDone(); };\n`;
   let fullPart = assetFiles.filter(f => !/world-110m/.test(f)).map(rawAssets).join("\n");
-  fullPart += `\nwindow.NATIONS = ${js(W.NATIONS || [])};\nObject.assign(window.MEDIA, ${js(mediaLater)});\nObject.assign(window.DEEP, ${js(W.DEEP || {})});\n` + LIGHT.map(k => `(function (L) { (window.${k} || []).forEach(function (o) { Object.assign(o, L[o.id] || {}); }); })(${js(later[k])});`).join("\n") + `\nwindow.__fbMerge(${js(bodies)});\n`;
+  fullPart += `\nwindow.NATIONS = ${js(W.NATIONS || [])};\nwindow.FLAGHIST = ${js(W.FLAGHIST || {})};\nObject.assign(window.MEDIA, ${js(mediaLater)});\nObject.assign(window.DEEP, ${js(W.DEEP || {})});\n` + LIGHT.map(k => `(function (L) { (window.${k} || []).forEach(function (o) { Object.assign(o, L[o.id] || {}); }); })(${js(later[k])});`).join("\n") + `\nwindow.__fbMerge(${js(bodies)});\n`;
   const write = (pre, body) => { const name = `${pre}-${crypto.createHash("sha1").update(body).digest("hex").slice(0, 10)}.js`; fs.writeFileSync(path.join(outDir, name), body); return "assets/bundle/" + name; };
   const coreUrl = write("core", corePart), fullUrl = write("full", fullPart);
   const tags = [`<link rel="preload" as="script" href="${fullUrl}">`, `<script src="${coreUrl}"></script>`];

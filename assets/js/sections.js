@@ -46,8 +46,8 @@
   FB.routes.connections = sub => {
     const NAT = window.NATIONS || [], ECH = window.ECHOES || [];
     const countries = new Set(EVENTS.map(e => e.country).filter(Boolean)).size;
-    const natCards = NAT.map(x => `<a class="hub-mini" href="#country/${FB.countrySlug ? FB.countrySlug(x.country) : ""}"><small>${esc(x.country)}</small><b>${esc(x.title)}</b></a>`).join("");
-    const echCards = ECH.map(x => `<a class="hub-mini" href="#echo/${x.id}"><small>Echo</small><b>${esc(x.title)}</b></a>`).join("");
+    const natCards = NAT.map(x => `<a class="hub-mini has-ico" href="#country/${FB.countrySlug ? FB.countrySlug(x.country) : ""}">${FB.flag ? FB.flag(x.country, "hm-flag") : ""}<span><small>${esc(x.country)}</small><b>${esc(x.title)}</b></span></a>`).join("");
+    const echCards = ECH.map(x => `<a class="hub-mini has-ico" href="#echo/${x.id}">${FB.mark ? `<span class="hm-ico">${FB.mark("echo", x.id)}</span>` : ""}<span><small>Echo</small><b>${esc(x.title)}</b></span></a>`).join("");
     FB.showPage(`<header class="pg-hero"><div class="wrap"><div class="eyebrow">Connections</div><h1 id="s-title">How the stories join up</h1>
         <p class="teaser">No struggle happens alone. Read the stories country by country, follow one struggle inspiring the next, watch a wave of change spread across a year, or set two stories centuries apart side by side.</p></div></header>
       <div class="pg-body"><div class="wrap">

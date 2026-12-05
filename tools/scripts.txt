@@ -76,6 +76,12 @@ data/media-72.js
 data/media-73.js
 data/media-74.js
 data/media-75.js
+data/media-76.js
+data/media-77.js
+data/media-78.js
+data/media-79.js
+data/media-80.js
+data/media-81.js
 data/events-1.js
 data/events-2.js
 data/events-3.js
@@ -173,6 +179,12 @@ data/events-95.js
 data/events-96.js
 data/events-97.js
 data/events-98.js
+data/events-99.js
+data/events-100.js
+data/events-101.js
+data/events-102.js
+data/events-103.js
+data/events-104.js
 data/moments.js
 data/threads.js
 data/making.js
@@ -192,8 +204,13 @@ data/texts-11.js
 data/objects.js
 data/nations.js
 data/nations-2.js
+data/nations-3.js
+data/nations-4.js
+data/nations-5.js
+data/nations-6.js
 data/echoes.js
 data/pathways.js
+data/flaghist.js
 data/glossary.js
 data/site.js
 data/extras-1.js
@@ -262,6 +279,7 @@ data/edits-10.js
 data/edits-11.js
 data/edits-12.js
 assets/js/app.js
+assets/js/marks.js
 assets/js/features.js
 assets/data/spain-provinces.js
 assets/data/namibia.js
