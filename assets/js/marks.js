@@ -33,7 +33,18 @@
       debts: '<path d="M5 3h14v18l-2.3-1.5-2.4 1.5-2.3-1.5-2.3 1.5-2.4-1.5L5 21z"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/>',
       emptyland: '<path d="M2.5 20.5h19"/><path d="M5 20.5V9l1.5-2L8 9v11.5M16 20.5V9l1.5-2L19 9v11.5"/><path d="M8 12h8M8 16h8"/>',
       freedomprice: '<path d="M3.5 13a4 4 0 1 0 8 0 4 4 0 0 0-8 0"/><path d="M11.5 13h1.5"/><path d="M16 9.4A4 4 0 1 1 15 16"/><path d="M14.5 6.2 13.8 3.5M17.8 6.6l1.7-2M11.5 7.2 9.8 5.4"/>',
-      tobacco: '<path d="M4.5 19.5C4.5 10.5 10 4.5 19.5 4.5c0 9.5-6 15-15 15z"/><path d="M4.5 19.5 14 10"/><path d="M9 15h4M11.5 12.5h3.5"/>'
+      tobacco: '<path d="M4.5 19.5C4.5 10.5 10 4.5 19.5 4.5c0 9.5-6 15-15 15z"/><path d="M4.5 19.5 14 10"/><path d="M9 15h4M11.5 12.5h3.5"/>',
+      unbeaten: '<path d="M8.5 21.5h7"/><path d="M9.5 21.5 8.5 12h7l-1 9.5"/><path d="M7.5 12h9"/><path d="M12 9.5c-2.4-1.6-2.4-4 0-7 2.4 3 2.4 5.4 0 7z"/>',
+      maroonqueen: '<path d="M2 20.5 9 7.5l4.2 7.3L16 10.5l6 10z"/><path d="M6.8 11.6 9 13l2.2-1.4"/>',
+      shun: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+      unexpected: '<path d="M4.5 19.5 15 9"/><circle cx="16.8" cy="7.2" r="2.4"/><path d="M19.5 2.8c1.2 1 1.6 2.2 1.1 3.6"/>',
+      atthedoor: '<path d="M6 21V3.5h12V21"/><path d="M2.5 21h19"/><circle cx="14.8" cy="12.5" r="1"/>',
+      candles: '<path d="M9.5 10.5h5v10.5h-5z"/><path d="M12 10.5V8.5"/><path d="M12 7.8c-1.7-1-1.7-2.9 0-4.8 1.7 1.9 1.7 3.8 0 4.8z"/><path d="M6.5 21h11"/>',
+      mothers: '<circle cx="12" cy="10" r="3.4"/><path d="M5.5 14C5.5 6.5 8.5 3 12 3s6.5 3.5 6.5 11"/><path d="M18.5 14l-2.2-1.6M5.5 14l2.2-1.6"/><path d="M5.5 21c.6-3.2 3.1-5.3 6.5-5.3s5.9 2.1 6.5 5.3"/>',
+      freehills: '<path d="M2 20.5 8 9l3.5 6"/><path d="M8.5 20.5 14.5 7l7.5 13.5z"/><path d="M14.5 7V3l3 1.2-3 1.3"/>',
+      shotforpay: '<path d="M4 20.5h16"/><path d="M6 20.5V11l6-5.5 6 5.5v9.5"/><path d="M10 20.5v-5h4v5"/><path d="M14.5 3.5l2.5 2.5M9.5 3.5 7 6"/>',
+      schoollaw: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.4 8 2.4 11 0v-4.5"/><path d="M21.5 9.5v5"/>',
+      bannedmeeting: '<path d="M3 11h4l9-5v12l-9-5H3z"/><path d="M7 13l1.5 6h2.5l-1-5"/><path d="M18 8.5l3.5 7M21.5 8.5 18 15.5"/>'
     },
     path: {
       vote: '<path d="M4 11h16v9.5H4z"/><path d="M9 15h6"/><path d="M7.5 11V3.5h9V11"/><path d="M10 7.3l1.5 1.5 2.7-2.8"/>',
@@ -71,6 +82,37 @@
     const hs = (storyIds || []).map(s => FB.byId[s]).filter(e => e && e.hero && FB.MEDIA[e.hero]).slice(0, 4);
     return `<div class="mk-art">${hs.length ? `<div class="mk-tiles n${hs.length}">${hs.map(e => `<span style="${FB.bg(e.hero, 300)}"></span>`).join("")}</div>` : ""}<span class="mk-badge">${FB.mark(kind, id)}</span>${extra}</div>`;
   };
+
+  /* a washed-out piece of the map, centred on a country's capital, for country cards */
+  const CAP = { India: [77.21, 28.61], China: [116.4, 39.9], Russia: [37.62, 55.76], "United Kingdom": [-0.13, 51.51], "United States": [-77.04, 38.9],
+    "South Africa": [28.19, -25.75], Ireland: [-6.26, 53.35], France: [2.35, 48.86], Germany: [13.4, 52.52], Japan: [139.69, 35.68], Australia: [149.13, -35.28],
+    Italy: [12.5, 41.9], Brazil: [-47.88, -15.79], Mexico: [-99.13, 19.43], Egypt: [31.24, 30.04], Iran: [51.39, 35.69], Spain: [-3.7, 40.42], Vietnam: [105.85, 21.03],
+    Argentina: [-58.38, -34.6], "South Korea": [126.98, 37.57], Nigeria: [7.49, 9.06], Chile: [-70.65, -33.45], Philippines: [120.98, 14.6], Indonesia: [106.85, -6.2], Kenya: [36.82, -1.29], Pakistan: [73.05, 33.68], Turkey: [32.85, 39.93], Canada: [-75.7, 45.42] };
+  let WF = null;
+  FB.mapCrop = (country, W = 360, H = 130, span = 26) => {
+    const c = CAP[country]; if (!c || !window.WORLD || !window.d3 || !window.topojson) return "";
+    WF = WF || topojson.feature(WORLD, WORLD.objects.countries).features.filter(f => f.id !== "010");
+    const proj = d3.geoMercator().center(c).scale(W / (span * Math.PI / 180)).translate([W * 0.74, H / 2]).clipExtent([[-2, -2], [W + 2, H + 2]]);
+    const path = d3.geoPath(proj), home = WF.find(f => d3.geoContains(f, c));
+    const grat = path(d3.geoGraticule().step([5, 5])());
+    const p = proj(c);
+    return `<svg class="mk-map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" class="mm-sea"/><path class="mm-grat" d="${grat}"/>${WF.map(f => { const d = path(f); return d ? `<path class="${f === home ? "mm-home" : "mm-land"}" d="${d}"/>` : ""; }).join("")}${p ? `<circle class="mm-cap" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>` : ""}</svg>`;
+  };
+  /* the flags carousel: arrows, thumbnails and a counter that follows swiping */
+  const fhGo = (sec, i) => { const t = sec.querySelector(".fh-track"), n = t.children.length; i = Math.max(0, Math.min(n - 1, i)); t.scrollTo({ left: t.children[i].offsetLeft - t.offsetLeft, behavior: "smooth" }); };
+  const fhAt = t => Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest(".fh-prev,.fh-next,.fh-thumb"); if (!b) return;
+    const sec = b.closest(".fh-sec"), t = sec.querySelector(".fh-track");
+    fhGo(sec, b.classList.contains("fh-thumb") ? +b.dataset.i : fhAt(t) + (b.classList.contains("fh-next") ? 1 : -1));
+  });
+  document.addEventListener("scroll", ev => {
+    const t = ev.target; if (!t.classList || !t.classList.contains("fh-track")) return;
+    const sec = t.closest(".fh-sec"), i = fhAt(t), n = t.children.length;
+    sec.querySelector(".fh-count").textContent = `${i + 1} / ${n}`;
+    sec.querySelectorAll(".fh-thumb").forEach((b, k) => b.classList.toggle("on", k === i));
+    sec.querySelector(".fh-prev").disabled = i === 0; sec.querySelector(".fh-next").disabled = i === n - 1;
+  }, true);
   FB.flagHist = c => {
     const H = window.FLAGHIST || {}, slug = FB.countrySlug ? FB.countrySlug(c).replace(/-/g, "") : "";
     const key = { "united-kingdom": "uk", "united-states": "us" }[FB.countrySlug ? FB.countrySlug(c) : ""] || slug;

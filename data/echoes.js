@@ -239,5 +239,161 @@ window.ECHOES = [
       { k: "What came of it", a: "The shah cancelled the concession in January 1892 — and Iran paid the company £500,000.", b: "A court suspended part of the government's decision; the workers took down their tents and kept protesting." }
     ],
     breaks: "The tobacco boycott won outright: the concession was cancelled within two years, and the protest became a root of Iran's constitutional revolution. The Tekel workers could not undo the sale, and fought instead over the terms of their own jobs. And the boycotters were consumers and merchants, refusing to buy; the Tekel workers were producers, refusing to give up their work."
+  },
+  /* ---- added 5 December 2026 ---- */
+  {
+    id: "unbeaten",
+    a: "spartacus", b: "haiti",
+    title: "The enslaved against the empire",
+    hook: "In 73 BCE about seventy gladiators fought their way out of a training school in Capua with kitchen knives. In 1791 enslaved people met by night at Bois Caïman and rose a week later. Both times, people held as property beat the armies of the greatest power of their age.",
+    rhymes: [
+      { k: "Underneath", a: "Rome's wars had brought hundreds of thousands of captives to Italy. Vast numbers laboured in mines and on the great estates of the south, often in brutal conditions.", b: "Saint-Domingue was the most profitable colony in the world, built on roughly half a million enslaved Africans, worked so hard that planters needed a constant supply of new captives just to keep their numbers up." },
+      { k: "The spark", a: "When their escape plot was betrayed, about 70 gladiators seized knives and spits from the kitchen and fought their way out.", b: "Representatives from plantations across the Northern Plain met at Bois Caïman — a political meeting and a Vodou ceremony — and swore to fight for their freedom." },
+      { k: "How it spread", a: "Enslaved herdsmen and farm workers flocked to join. The rebel army grew to some 120,000 men, women and children.", b: "Within weeks some 100,000 enslaved people in the north had joined, and within two months around 180 sugar plantations had been burned or destroyed." },
+      { k: "Against the armies", a: "They defeated a series of Roman armies, including both consuls of 72 BCE.", b: "Over twelve years they fought French colonial forces, Spain and a British invasion — and then Napoleon's expedition, which was destroyed by war and yellow fever." },
+      { k: "What came of it", a: "Crassus trapped them in the toe of Italy. Spartacus died fighting, and about 6,000 captured rebels were crucified along the Appian Way. Slavery went on for centuries.", b: "Slavery was abolished in all French colonies in 1794, and on 1 January 1804 Dessalines declared the independence of Haiti." }
+    ],
+    breaks: "Spartacus's army kept trying to get out — marching north towards the Alps, paying pirates to take them to Sicily — and was destroyed. Saint-Domingue's rebels stayed, took the colony itself and abolished slavery there. Yet even victory came with a bill: in 1825, with French warships off the coast, Haiti was made to pay its former enslavers for its freedom."
+  },
+  {
+    id: "maroonqueen",
+    a: "boudica", b: "nanny",
+    title: "Two women against an empire",
+    hook: "In Roman Britain in 60 CE, a widowed queen led her people against Rome. In the mountains of Jamaica in the 1720s and 1730s, a woman remembered as Queen Nanny led free communities against the British. Both are remembered today — and much of what we know of each comes from someone else's telling.",
+    rhymes: [
+      { k: "Where it began", a: "When the Iceni king died, his will was ignored. Romans seized land and enslaved Iceni; Boudica was flogged and her daughters raped, according to Tacitus.", b: "The Maroons were Africans who had escaped slavery on the sugar plantations, joined over decades by thousands more who fled." },
+      { k: "The ground", a: "The rebels rose while the Roman governor was away attacking Anglesey.", b: "Nanny Town stood high on a ridge above the Stony River, where a surprise attack was almost impossible." },
+      { k: "How they fought", a: "The rebels destroyed Camulodunum, defeated a Roman legion sent to relieve it, then burned Londinium and Verulamium.", b: "Masters of ambush who knew the mountains, the Maroons lost Nanny Town more than once — and simply built New Nanny Town." },
+      { k: "How it ended", a: "Suetonius defeated the Britons in one battle in the Midlands; Tacitus claims 80,000 were killed, including women and children.", b: "Unable to win, the British sued for peace. The treaty of 1740 recognised the Maroons' freedom and gave Nanny's people 500 acres." },
+      { k: "Who told the story", a: "What we know comes from Roman writers — Tacitus and Cassius Dio — who disagree even on how Boudica died.", b: "Much of what we know about Nanny comes from Maroon oral history." }
+    ],
+    breaks: "Boudica staked everything on a pitched battle and lost; Rome stayed for another 350 years. Nanny's people never had to win a battle — they only had to avoid losing one — and the empire came to them asking for terms. But the Maroons' peace had a price Boudica's people never paid: the treaty bound them to catch people escaping slavery, dividing them from the enslaved majority."
+  },
+  {
+    id: "shun",
+    a: "landwar", b: "bristolbus",
+    title: "The boycott",
+    hook: "In 1880 the tenants around Lough Mask stopped working for, serving or speaking to a land agent called Charles Boycott — and gave the world a word. In 1963, West Indians in Bristol stopped riding the buses of a company that would not employ them. Same weapon, eighty years apart.",
+    rhymes: [
+      { k: "The grievance", a: "Tenants faced high rents and eviction, with memories of the Great Famine still raw. Boycott was trying to serve eviction notices.", b: "The Bristol Omnibus Company would not employ Black or Asian people as drivers or conductors. There was no law against racial discrimination." },
+      { k: "The weapon", a: "Parnell urged people to shun anyone who took the farm of an evicted family — 'on the roadside … in the streets of the town … in the shop'.", b: "Inspired by the Montgomery bus boycott, the group announced that West Indians would stop using the city's buses. Many walked or shared lifts instead." },
+      { k: "Who joined", a: "Boycott's farm workers and servants left; shopkeepers refused to serve him; the postman stopped delivering his letters.", b: "Hundreds of students marched to the bus station; Tony Benn, Harold Wilson and Learie Constantine spoke against the colour bar." },
+      { k: "How power answered", a: "Fifty Orangemen were brought in to harvest Boycott's crops, guarded by a regiment of soldiers and more than 1,000 police. It cost far more than the crops were worth.", b: "Union officials and some local leaders called the campaign unrepresentative, and the union and company denied there was any colour bar." },
+      { k: "What came of it", a: "Boycott left Ireland on 1 December 1880. The Land Act of 1881 largely conceded fair rent, fixity of tenure and free sale.", b: "On 28 August 1963 the company ended the colour bar. Many credit the campaign with helping to build support for the Race Relations Acts of 1965 and 1968." }
+    ],
+    breaks: "Ireland's boycott was aimed at one man and made him a pariah; Bristol's was aimed at a company and needed the votes of its white workers to win. And in Ireland the organisation behind the boycott was the tenants' own Land League; in Bristol, part of the problem was a trade union — which apologised fifty years later."
+  },
+  {
+    id: "unexpected",
+    a: "matchwomen", b: "grunwick",
+    title: "The strikers nobody expected",
+    hook: "In 1888 about 1,400 match girls in Bow walked out of Bryant & May. In 1976 South Asian women walked out of a photo-processing works in north London. Both times these were women few people expected to strike — and both strikes changed what people thought a striker looked like.",
+    rhymes: [
+      { k: "The workplace", a: "Up to fourteen-hour days, fines for dirty feet or an untidy bench, and white phosphorus that caused 'phossy jaw'.", b: "Pay averaged £28 a week against a national average of £72, with compulsory overtime and humiliating treatment from managers. There was no union." },
+      { k: "The walk-out", a: "When a worker was dismissed on a pretext, about 1,400 women and girls stopped work; within days the whole factory had stopped.", b: "Told off for getting ready to leave, Jayaben Desai walked out: 'We are the lions, Mr Manager.' The company sacked all 137 strikers." },
+      { k: "Allies", a: "Annie Besant's paper ran a strike fund; a deputation met MPs at the House of Commons; the London Trades Council negotiated.", b: "Postal workers refused to handle Grunwick's mail, and trade unionists from across Britain — miners among them — joined mass pickets." },
+      { k: "How it ended", a: "Within three weeks fines and deductions were abolished, and the women founded the Union of Women Match Makers.", b: "A Court of Inquiry recommended reinstatement and recognition, but the owner refused. The strike was called off in June 1978, with neither won." },
+      { k: "What it changed", a: "The strike became one of the starting points of 'New Unionism' — the organising of unskilled workers that led to the dock strike of 1889.", b: "It changed the image of Asian women in British public life and showed that the union movement could unite behind workers of colour." }
+    ],
+    breaks: "The matchwomen won in three weeks; the Grunwick strikers lost after nearly two years, despite far more support. The difference was partly the boss: Bryant & May, a profitable company under public pressure, settled; George Ward refused even the recommendations of a government inquiry — and neither the courts nor, in the end, the TUC stopped him."
+  },
+  {
+    id: "atthedoor",
+    a: "tenants1907", b: "pah2009",
+    title: "Not this door",
+    hook: "In Buenos Aires in 1907 women blocked tenement doors with their brooms to keep out the police sent to evict their neighbours. In Barcelona from 2009, people gathered outside homes to stop the bailiffs. A century apart, the fight over housing came down to who stands in the doorway.",
+    rhymes: [
+      { k: "The squeeze", a: "Rents had tripled since 1870; up to ten people lived in a room, and dozens shared a single toilet.", b: "When the housing bubble burst, families who could not pay their mortgages were evicted — and many still owed the debt after losing the house." },
+      { k: "The spark", a: "A city tax rise was passed on to tenants as higher rents, and one conventillo on Calle Ituzaingó refused to pay.", b: "After the 'V for Housing' movement had campaigned against the cost of housing, the PAH was set up in Barcelona in February 2009." },
+      { k: "At the door", a: "In San Juan Street, women used their brooms to block the door against police sent to carry out an eviction.", b: "Members gather outside homes on the day of an eviction to stop the bailiffs, without violence." },
+      { k: "How it spread", a: "More than 2,000 dwellings went on strike, in Buenos Aires and other cities.", b: "By 2016 the PAH had stopped more than 2,000 evictions; by 2017 it had 220 local groups." },
+      { k: "How power answered", a: "Police killed a young anarchist, Miguel Pepe, carried out mass evictions and deported foreign-born activists.", b: "The prime minister called the PAH's protests outside politicians' homes undemocratic. In 2013 the PAH won Spain's national human rights prize." }
+    ],
+    breaks: "The 1907 strike was crushed: the evictions went ahead and rents stayed high. The PAH won national and European prizes, and its former spokesperson became mayor of Barcelona. And the opponent had changed: in 1907 a landlord wanted rent; in 2009 a bank wanted the house back — and often the debt as well."
+  },
+  {
+    id: "candles",
+    a: "candle", b: "candlelight2016",
+    title: "Candles against power",
+    hook: "In Bratislava in 1988, about 5,000 people stood silently holding candles and were attacked with water cannon. In Seoul in 2016, crowds with candles grew every Saturday until a president fell. A candle is not a weapon — and both times, that was the point.",
+    rhymes: [
+      { k: "The grievance", a: "A hard-line communist regime restricted religious practice; there had been no mass protest since 1969.", b: "A friend of the president with no official post had been reading confidential documents and helping to extract money from big business." },
+      { k: "Spreading the word", a: "The authorities refused permission; news spread through Vatican Radio, Radio Free Europe and Voice of America.", b: "The first protest drew about 20,000 people, and the numbers grew week by week." },
+      { k: "The protest", a: "About 5,000 people stood in Hviezdoslav Square holding candles, with thousands more in nearby streets.", b: "On 3 December some 2.3 million people rallied across the country, 1.6 million of them around Gwanghwamun Square." },
+      { k: "How power answered", a: "Police used water cannon, then batons, while senior officials watched from a hotel.", b: "The National Assembly voted to impeach the president; her supporters held large rallies of their own." },
+      { k: "What came of it", a: "The demonstration became the first major step towards the Velvet Revolution of November 1989.", b: "In March 2017 the Constitutional Court removed the president from office, without a single death." }
+    ],
+    breaks: "In Bratislava the candles faced a dictatorship that answered with water cannon, and the change took another year and a half to come. In Seoul they faced a democracy whose own institutions — parliament and the courts — did the removing. One was a few thousand people asking for religious freedom and civil rights; the other was millions demanding that a president answer for what she had done."
+  },
+  {
+    id: "mothers",
+    a: "plazademayo", b: "saturdaymothers",
+    title: "The mothers who come back every week",
+    hook: "In Buenos Aires from 1977, mothers of the disappeared walked in a circle in the Plaza de Mayo every Thursday. In Istanbul from 1995, mothers of people who vanished in custody sat in Galatasaray Square every Saturday. This echo is no accident: the Saturday Mothers took the Argentines as their model.",
+    rhymes: [
+      { k: "The missing", a: "Under the junta, people were seized at night and taken to secret centres. Human rights groups estimate around 30,000 disappeared.", b: "During military rule and the conflict in the south-east, many people disappeared in custody; one group recorded 792 disappearances and killings in 1992–96." },
+      { k: "The form", a: "Forbidden to gather, they walked in pairs, arm in arm, round the May Pyramid — a walk, not a demonstration.", b: "Every Saturday at noon they sit silently for half an hour, holding photographs of the missing." },
+      { k: "The sign", a: "White headscarves, first cloth nappies, later embroidered with their children's names.", b: "The faces of the missing, held up in photographs." },
+      { k: "How power answered", a: "In December 1977 security forces abducted twelve people connected with the Mothers, including their founder Azucena Villaflor, and killed them.", b: "Police attacked them almost every week; in 2018 their 700th vigil was banned and participants detained." },
+      { k: "Keeping on", a: "The Thursday march continues to this day. The amnesty laws were repealed in 2003 and trials resumed.", b: "They stopped in 1999 after especially harsh attacks — and came back in 2009, growing from about 30 people to thousands." }
+    ],
+    breaks: "The Argentine mothers outlasted the dictatorship that killed their founders, and saw officers tried and jailed. The Saturday Mothers are still sitting — and in 2021 the protesters themselves went on trial."
+  },
+  /* ---- added 5 December 2026, second batch ---- */
+  {
+    id: "freehills",
+    a: "palmares", b: "dagohoy1744",
+    title: "The free hills",
+    hook: "In the hills of north-east Brazil, people who had escaped slavery held out for almost a century. In the mountains of Bohol, a Philippine island, rebels against Spanish rule held out for 85 years. Two empires, two sets of hills, the same stubborn arithmetic: it is very hard to conquer people who know the ground and have nothing to go back to.",
+    rhymes: [
+      { k: "Where it began", a: "Enslaved Africans fled the sugar plantations; the Dutch–Portuguese war of the 1630s and 1640s let many more escape.", b: "When a Jesuit refused to bury Francisco Dagohoy's brother, Dagohoy called Bohol to arms in 1744, against forced labour, tribute and taxes." },
+      { k: "A state of their own", a: "Palmares became a kingdom of nine major settlements, perhaps 11,000 people, with crops, smithies and a council house.", b: "Dagohoy set up an independent government in the mountains; his followers grew from about 3,000 to some 20,000." },
+      { k: "How long", a: "From around 1605 until 1694 — almost a century.", b: "From 1744 until 1829 — 85 years, outlasting twenty Spanish governors-general." },
+      { k: "A deal", a: "In 1678 the king Ganga Zumba accepted a treaty with the Portuguese. Zumbi refused it, and many who accepted were re-enslaved.", b: "No treaty was made: Dagohoy's followers fought on long after his death." },
+      { k: "The end", a: "Hired bandeirantes destroyed the main settlement in 1694; Zumbi was betrayed and killed, and his head displayed in Recife.", b: "After a year of hard campaigning, Spanish rule was restored in 1829, and some 19,000 survivors were pardoned and resettled in the lowlands." }
+    ],
+    breaks: "Palmares ended in slaughter, with its leader's head on display in Recife; Bohol ended in a pardon and new villages in the lowlands. Those who gave in at Palmares were re-enslaved, and the conquerors were granted the land so the kingdom could not be rebuilt; the Boholanos who surrendered were resettled as subjects. And Palmares built a kingdom with a king, while the Bohol revolt outlived its founder by decades."
+  },
+  {
+    id: "shotforpay",
+    a: "iquique", b: "enugu1949",
+    title: "Shot for their pay",
+    hook: "In Iquique in 1907, nitrate miners who wanted to be paid in money rather than company tokens were machine-gunned in a school. In Enugu in 1949, coal miners who believed they were owed back pay were shot at their mine. Both times the miners were working for foreign-owned or colonial enterprises — and both times the dead became a cause.",
+    rhymes: [
+      { k: "The grievance", a: "Paid in tokens that could only be spent in company shops, with open vats that killed and maimed. Petitions had gone unanswered for years.", b: "Harsh conditions, physical punishment, and back pay the miners believed was being withheld by management." },
+      { k: "The tactic", a: "Thousands came down from the desert to the port with their families, gathered in a school and asked the government to mediate.", b: "Forbidden to strike, the miners slowed down — and then occupied the mine so they could not be locked out." },
+      { k: "The order", a: "A general under confidential orders gave the strike leaders one hour to disperse. Then the soldiers fired with rifles and machine guns.", b: "Police sent to remove the mine's explosives were ordered by a British superintendent to fire on the unarmed miners." },
+      { k: "The dead", a: "The official report said 195; most historians estimate more than 2,000. No death certificates were issued.", b: "Twenty-one miners were killed and 51 wounded." },
+      { k: "What came of it", a: "The massacre was officially silenced for decades — but the labour movement in the north kept growing, and its organiser Recabarren founded a workers' party in 1912.", b: "The shooting fuelled the movement for independence; in 2026 a Nigerian court ordered Britain to compensate the families." }
+    ],
+    breaks: "Iquique's killers were Chile's own army, sent by its government to force the miners back to work for the mostly foreign-owned companies; Enugu's were a colonial police force, ruling for a foreign power. That is why the two massacres led different ways: in Chile, towards a workers' party and the long fight inside the nation; in Nigeria, towards the fight to throw out the foreign power altogether."
+  },
+  {
+    id: "schoollaw",
+    a: "soweto", b: "penguins2006",
+    title: "The schoolchildren and the law",
+    hook: "In Soweto in 1976, schoolchildren marched against a decree forcing them to be taught in Afrikaans. In Chile in 2006, school students occupied their schools against an education law signed on the dictator's last day in power. Both times the people who rose were too young to vote — and the law they targeted stood for a whole system.",
+    rhymes: [
+      { k: "The law", a: "The Afrikaans Medium Decree required Black schools to teach maths and social studies in Afrikaans — 'the language of the oppressor', to many.", b: "The LOCE, which came into force on the last day of Pinochet's dictatorship, handed schools to private and municipal bodies." },
+      { k: "The system behind it", a: "'Bantu Education', a deliberately inferior system for Black South Africans under apartheid.", b: "A school system critics said left poorer pupils in under-funded state schools, in one of the most unequal countries in the world." },
+      { k: "Organising", a: "Students influenced by the Black Consciousness ideas of Steve Biko organised a march to Orlando Stadium.", b: "Students occupied the Instituto Nacional and dozens of other schools; the occupations spread across the country." },
+      { k: "How power answered", a: "Police opened fire. Hector Pieterson, aged 12, was among the first killed; at least 176 died in the uprising.", b: "The minister refused to negotiate while schools were occupied; on May Day, 1,024 students were arrested." },
+      { k: "What came of it", a: "A generation left to join the liberation movements; 16 June is now South Africa's Youth Day.", b: "The president met most of the short-term demands, and in 2009 the LOCE was repealed." }
+    ],
+    breaks: "Soweto's students faced a state that answered with bullets, and their victory came eighteen years later with the end of apartheid itself. Chile's students faced an elected government that answered with a commission and, three years later, a new law. Same age, same target — but one movement was up against a regime, the other against a policy."
+  },
+  {
+    id: "bannedmeeting",
+    a: "peterloo", b: "sabasaba1990",
+    title: "The meeting they tried to stop",
+    hook: "In Manchester in 1819, tens of thousands gathered peacefully to demand the vote, and cavalry cleared the field with sabres. In Nairobi in 1990, crowds gathered to demand multi-party democracy after the organisers had been arrested, and police met them with force. Both days became a name — 'Peterloo', 'Saba Saba' — and both helped win what they asked for.",
+    rhymes: [
+      { k: "The demand", a: "Universal suffrage and annual parliaments, in a system where Manchester had no MP and few men could vote.", b: "An end to the one-party state created by Section 2A of the constitution." },
+      { k: "Before the day", a: "The organisers worked hard to make the meeting peaceful and orderly; marchers came in their Sunday best.", b: "Days before the rally, the authorities arrested and detained its organisers, Kenneth Matiba, Charles Rubia and Raila Odinga." },
+      { k: "The day", a: "Magistrates sent in the Yeomanry to arrest the speakers; within ten minutes the field was cleared. Eighteen people died and hundreds were injured.", b: "Police dispersed the crowds at Kamukunji violently. At least twenty people were killed, and hundreds injured." },
+      { k: "The name", a: "A radical paper called it 'Peterloo', a bitter joke on the victory at Waterloo.", b: "It was named for its date: Saba Saba, 'seven seven', the seventh of the seventh." },
+      { k: "What came of it", a: "First, harsher laws on meetings and the press. Then, in 1832, the first Reform Act gave Manchester its own MPs.", b: "In December 1991 parliament repealed Section 2A and restored multi-party politics." }
+    ],
+    breaks: "Peterloo's reform came thirteen years later, and full adult suffrage took another century. Saba Saba's came in eighteen months, in a year when one-party states were being challenged across Africa. And Peterloo's meeting was allowed to begin before it was attacked; Saba Saba's was banned, its leaders already in cells."
   }
 ];

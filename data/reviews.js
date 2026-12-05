@@ -569,5 +569,22 @@ window.EXTRAS = window.EXTRAS || {};
   candlelight2016: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
   niunamenos2015: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
   poznan1956: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
-  anfasep1983: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." }
+  anfasep1983: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  nigeria1945: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  enugu1949: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  dagohoy1744: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  penguins2006: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  chile2019: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  radom1976: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  sabasaba1990: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  okara2000: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  manjeok1198: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  zealots1342: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  mixton1540: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  palenque1599: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  dacke1542: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  doman1659: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  charbouba1673: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  patrona1730: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  sannyasi1763: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." }
 });

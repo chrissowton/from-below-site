@@ -60,8 +60,8 @@ window.FLAGHIST = (function () {
       F("Flag of Germany (3-2 aspect ratio).svg", "1832 · 1848 · 1919–1933", "Black, red and gold", "below", "The colours of the Hambach Festival of 1832 and the revolution of 1848 — and of the Weimar Republic."),
       F("Flag of the German Empire.svg", "1871–1918", "Black, white and red", "state", "The flag of the German Empire under the Kaisers."),
       { gap: true, y: "1933–1945", n: "The Nazi flag", t: "The flag of the Nazi dictatorship is not shown." },
-      F("Flag of East Germany.svg", "1959–1990", "East Germany", "state", "In 1959 the German Democratic Republic added a hammer, a pair of compasses and a ring of rye to the black, red and gold."),
-      F("Flag of Germany.svg", "1949–", "Black, red and gold", "state", "The colours of 1848 again, for the Federal Republic — and for all Germany since 1990.")
+      F("Flag of Germany.svg", "1949–", "Black, red and gold", "state", "The colours of 1848 again, for the Federal Republic — and for all Germany since 1990."),
+      F("Flag of East Germany.svg", "1959–1990", "East Germany", "state", "In 1959 the German Democratic Republic added a hammer, a pair of compasses and a ring of rye to the black, red and gold.")
     ],
     australia: [
       F("Eureka Flag.svg", "1854", "The Eureka Flag", "below", "The Southern Cross flown by gold miners at the Eureka Stockade in 1854."),
@@ -114,6 +114,49 @@ window.FLAGHIST = (function () {
       F("Flag of Argentina (1818).svg", "1818", "The Sun of May", "state", "Manuel Belgrano's blue and white, with the sun added in 1818."),
       F("Flag of the Mapuches (1992).svg", "1992–", "The Wenufoye", "below", "The Mapuche flag, created in 1992 by the Council of All Lands."),
       F("Flag of Argentina.svg", "today", "Flag of Argentina", "state", "Belgrano's colours and the Sun of May.")
+    ],
+    nigeria: [
+      F("Flag of Nigeria (1914–1952).svg", "1914–1952", "The Colony and Protectorate of Nigeria", "state", "The British ensign with the badge of the colony created in 1914.", SA4("Benchill")),
+      F("Flag of Nigeria.svg", "1960–", "Green, white, green", "state", "Designed by the student Taiwo Akinkunmi, chosen from more than 3,000 entries in an open contest, and raised at midnight on 1 October 1960."),
+      F("Flag of Biafra.svg", "1967–1970", "Biafra", "state", "The flag of the breakaway Republic of Biafra during the civil war.", SA3("Mysid")),
+      F("Flag of the Ogoni people.svg", "", "The Ogoni flag", "below", "The flag of the Ogoni people, whose campaign against oil pollution forced Shell out of their land in 1993.")
+    ],
+    chile: [
+      F("Flag of Chile (1812-1814).svg", "1812–1814", "The flag of the Patria Vieja", "below", "The first flag of the independence movement, made by Javiera Carrera and first raised on 4 July 1812.", SA4("B1mbo")),
+      F("Flag of Chile.svg", "1817–", "La Estrella Solitaria", "state", "The 'Lone Star', adopted on 18 October 1817, during the war of independence."),
+      F("Flag of the Mapuches (1992).svg", "1992–", "The Wenufoye", "below", "The Mapuche flag, created in 1992 by the Council of All Lands.")
+    ],
+    philippines: [
+      F("Flag of Spain (1785–1873, 1875–1931).svg", "to 1898", "Spain", "state", "The flag of the empire that ruled the Philippines for more than three centuries.", SA3("HansenBCN")),
+      F("Philippine revolution flag pugadlawin.svg", "1896", "The Katipunan", "below", "A red flag with a white sun and the society's initials, KKK, flown at the start of the revolution."),
+      F("Flag of the Philippines (1898–1901).svg", "1898", "The first Philippine flag", "below", "The flag of the revolution's republic; independence was proclaimed under it on 12 June 1898."),
+      F("Flag of the United States (1912–1959).svg", "1912–1946", "The Stars and Stripes", "state", "The flag of American rule. From 1907 to 1919 the Philippine flag itself was banned."),
+      F("Flag of the Philippines.svg", "1946–", "Flag of the Philippines", "state", "The flag of the independent republic.")
+    ],
+    indonesia: [
+      F("Flag of the Dutch East India Company.svg", "1602–1799", "The Dutch East India Company", "state", "The Netherlands flag with the VOC monogram: the company that first built Dutch power in the archipelago."),
+      F("Flag of the Netherlands.svg", "to 1949", "The Dutch tricolour", "state", "The flag of Dutch rule. In Surabaya in 1945, youths tore its blue stripe off to make Indonesia's red and white."),
+      F("Flag of Indonesia.svg", "1945–", "Sang Saka Merah Putih", "below", "'The Heirloom Red-White', raised at the proclamation of independence on 17 August 1945 — four years before the Dutch handed over power.")
+    ],
+    kenya: [
+      F("Flag of Kenya (1895–1921).svg", "1895–1921", "British East Africa", "state", "The flag of the British East Africa colony."),
+      F("Flag of Kenya.svg", "1963–", "Flag of Kenya", "state", "Adopted at independence on 12 December 1963, and based on the flag of the nationalist party KANU.")
+    ],
+    pakistan: [
+      F("Flag of Muslim League.svg", "1906–1947", "The Muslim League", "below", "The flag of the All-India Muslim League, the party of the Pakistan movement."),
+      F("Flag of Pakistan.svg", "1947–", "Flag of Pakistan", "state", "Based on the Muslim League flag; adopted on 11 August 1947, three days before independence.")
+    ],
+    turkey: [
+      F("Flag of the Ottoman Empire (1844–1922).svg", "1844–1922", "The Ottoman Empire", "state", "The star and crescent of the late Ottoman Empire."),
+      F("Flag of Turkey.svg", "1923–", "Flag of Turkey", "state", "The republic kept the star and crescent.")
+    ],
+    canada: [
+      F("Metis Blue.svg", "1816–", "The Métis flag", "below", "First used by Métis resistance fighters before the Battle of Seven Oaks in 1816 — the oldest patriotic flag indigenous to Canada."),
+      F("Flag of the Patriote movement (Lower Canada).svg", "1832–1838", "The Patriotes", "below", "Green, white and red: the flag of the Patriote rebellion in Lower Canada, now Quebec."),
+      F("Flag of Canada (1921–1957).svg", "1921–1957", "The Red Ensign", "state", "Canada's flag in practice before 1965, with the Union Jack in the corner."),
+      F("Flag of Canada.svg", "1965–", "The Maple Leaf", "state", "First raised on 15 February 1965, now National Flag of Canada Day."),
+      F("Flag of Mohawk Warrior Society.svg", "", "The Mohawk Warrior Society flag", "below", "Designed by the Kanien'kehá:ka artist and writer Karoniaktajeh Louis Hall."),
+      F("Flag of Nunavut.svg", "1999–", "Nunavut", "state", "The flag of the Inuit-led territory created in 1999, designed by the Inuk artist Andrew Qappik.")
     ],
     southkorea: [
       F("Flag of Korea (1882–1910).svg", "1882–1910", "The first Taegukgi", "state", "Korea's flag before Japanese annexation in 1910."),

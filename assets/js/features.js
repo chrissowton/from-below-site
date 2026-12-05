@@ -107,11 +107,14 @@
       const where = e => esc(e.country || String(e.place || "").split(",").pop().trim());
       const short = d => { const m = String(d || "").match(/^(\d{1,2}) (\w{3})\w* (\d{4})$/); return m ? `${m[1]} ${m[2]} ${m[3]}` : esc(d); };
       const top = (e, dup) => `<button type="button" class="tk-item" data-go="${e.id}"${dup ? ' tabindex="-1"' : ""}><b>${where(e)}</b><span class="tk-t">${esc(e.title)}</span></button>`;
-      const half = Math.ceil(og.length / 2), og2 = og.slice(half).concat(og.slice(0, half)); /* the lower strip: same items and format, starting half-way round */
+      /* the two strips share no stories, so the same story is never on screen twice: top takes every other story, bottom the rest.
+         Each strip repeats its own list until it is long enough to fill a wide screen. */
+      const fill = l => { let r = l.slice(); while (l.length && r.length < 16) r = r.concat(l); return r; };
+      const ogA = fill(og.filter((_, i) => i % 2 === 0)), ogB = fill(og.filter((_, i) => i % 2 === 1).concat(og.length === 1 ? og : []));
       const run = (f, dup, list = og) => list.map(e => f(e, dup)).filter(Boolean).join('<span class="tk-sep" aria-hidden="true">◆</span>') + '<span class="tk-sep" aria-hidden="true">◆</span>';
       const strip = (cls, f, list, quiet) => `<div class="tk-view ${cls}"${quiet ? ' aria-hidden="true"' : ""}><div class="tk-track"><div class="tk-run">${run(f, !!quiet, list)}</div><div class="tk-run" aria-hidden="true">${run(f, true, list)}</div></div></div>`;
       ogList.innerHTML = `<div class="tk-label"><span class="tk-dot" aria-hidden="true"></span><span><span class="tk-still">Still </span>unfolding</span></div>
-        <div class="tk-strips">${strip("tk-top", top, og)}${strip("tk-bot", top, og2, true)}</div>
+        <div class="tk-strips">${strip("tk-top", top, ogA)}${strip("tk-bot", top, ogB, true)}</div>
         <div class="tk-ctl"><button type="button" class="tk-all" aria-expanded="false" aria-controls="tk-panel">All ${og.length} <span aria-hidden="true">▾</span></button>
         <button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker"><span aria-hidden="true">❚❚</span></button></div>`;
       ogList.insertAdjacentHTML("afterend", `<div class="tk-panel" id="tk-panel" hidden><p>Stories where events have not yet run their course. Each one says what to watch for next.</p><div class="tk-chips">${og.map(e => `<button type="button" class="tk-chip" data-go="${e.id}"><b>${where(e)} · ${short(e.date) || yr(e.year)}</b><span>${esc(e.title)}</span>${(e.ongoing.watch || []).length ? `<small>Watch: ${esc(e.ongoing.watch[0])}</small>` : ""}</button>`).join("")}</div></div>`);
@@ -152,7 +155,7 @@
   }
   if (exMore) {
     const sugg = contactUrl("suggestion", "Story suggestion: ", "Event:\nPlace and date:\nWhy it matters:\nGood sources (with links):\n");
-    exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twenty countries</span></button>
+    exMore.innerHTML = `<button type="button" class="ex-link" data-go="countries"><b>🌍 Countries from below</b><span>Every country's stories — and national stories for twenty-eight countries</span></button>
       <button type="button" class="ex-link" data-go="reference"><b>People, Library &amp; Glossary</b><span>Everyone named, the radical texts, and key words explained</span></button>
       ${sugg ? `<a class="ex-link" href="${sugg}" target="_blank" rel="noopener"><b>Suggest a story ↗</b><span>Tell us what is missing</span></a>` : ""}`;
   }

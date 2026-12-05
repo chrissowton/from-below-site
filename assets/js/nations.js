@@ -59,15 +59,17 @@
     const pre = "ns-" + slug(c);
     const FH = FB.flagHist(c);
     const fcred = f => f.lic === "Public domain" ? "" : `<small class="fh-cred">${esc(f.by)} · ${f.lu ? `<a href="${f.lu}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}</small>`;
-    const flagsSec = FH ? `<section class="pg-sec fh-sec"><h2>Flags through history</h2>
+    /* flags through history: a carousel to flick through, placed with "How it is remembered" rather than at the top */
+    const flagsSec = FH ? `<section class="pg-sec fh-sec"><div class="fh-head"><h2>Flags through history</h2>
+          <div class="fh-nav"><button type="button" class="fh-prev" aria-label="Previous flag" disabled>‹</button><span class="fh-count" aria-live="polite">1 / ${FH.length}</span><button type="button" class="fh-next" aria-label="Next flag">›</button></div></div>
         <p class="fh-intro">The flags flown over ${esc(c)} by those in power — and the flags raised by people pushing from below.</p>
-        <ol class="fh-row">${FH.map(f => f.gap ? `<li class="fh-item fh-gap"><span class="fh-img fh-none" aria-hidden="true">—</span><small>${esc(f.y)}</small><b>${esc(f.n)}</b><p>${esc(f.t)}</p></li>`
-          : `<li class="fh-item fh-${f.k}"><a class="fh-img" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="${esc(f.n)} — on Wikimedia Commons"><img src="${fileUrl(f.f, 240)}" alt="${esc(f.n)}" loading="lazy" decoding="async"></a>
-            <small>${esc(f.y)}${f.y ? " · " : ""}<em>${f.k === "below" ? "From below" : "State"}</em></small><b>${esc(f.n)}</b><p>${esc(f.t)}</p>${fcred(f)}</li>`).join("")}</ol>
+        <div class="fh-car"><ol class="fh-track">${FH.map((f, i) => f.gap ? `<li class="fh-slide fh-gap" aria-label="${i + 1} of ${FH.length}"><span class="fh-img fh-none" aria-hidden="true">—</span><div class="fh-txt"><small>${esc(f.y)}</small><b>${esc(f.n)}</b><p>${esc(f.t)}</p></div></li>`
+          : `<li class="fh-slide fh-${f.k}" aria-label="${i + 1} of ${FH.length}"><a class="fh-img" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, "_"))}" target="_blank" rel="noopener" title="${esc(f.n)} — on Wikimedia Commons"><img src="${fileUrl(f.f, 480)}" alt="${esc(f.n)}" loading="lazy" decoding="async"></a>
+            <div class="fh-txt"><small>${esc(f.y)}${f.y ? " · " : ""}<em>${f.k === "below" ? "From below" : "State"}</em></small><b>${esc(f.n)}</b><p>${esc(f.t)}</p>${fcred(f)}</div></li>`).join("")}</ol></div>
+        <div class="fh-thumbs">${FH.map((f, i) => `<button type="button" class="fh-thumb fh-${f.gap ? "gap" : f.k}${i ? "" : " on"}" data-i="${i}" aria-label="${esc(f.n)}${f.y ? ", " + esc(f.y) : ""}">${f.gap ? `<span class="fh-tnone">—</span>` : `<img src="${fileUrl(f.f, 120)}" alt="" loading="lazy" decoding="async">`}<small>${esc(String(f.y).split(/[–·]/)[0].trim() || "")}</small></button>`).join("")}</div>
         <p class="fh-note">Flag images from Wikimedia Commons; public domain unless marked.</p></section>` : "";
     const story = n ? `
       <section class="pg-sec ns-intro"><div class="prose">${n.intro}</div></section>
-      ${flagsSec}
       <section class="pg-sec"><h2>The story it tells — and the record</h2>
         <div class="ns-told">${n.told.map(([claim, rec]) => `<div class="ns-tcard"><div class="ns-claim"><small>The story</small><b>“${esc(claim.replace(/\.$/, ""))}”</b></div><div class="ns-rec"><small>The record</small><p>${fn(rec, pre)}</p></div></div>`).join("")}</div>
       </section>
@@ -80,6 +82,7 @@
         ${ch.stories.filter(id => byId[id]).length ? `<div class="ns-stories"><small>Read the stories</small><div class="ns-chips">${ch.stories.filter(id => byId[id]).map(id => chip(byId[id])).join("")}</div></div>` : ""}
       </section>`).join("")}
       <section class="pg-sec"><h2>How it is remembered</h2><div class="prose">${fn(n.memory, pre)}</div></section>
+      ${flagsSec}
       <section class="pg-sec"><h2>Where people disagree</h2><div class="debate-note">These are arguments, not settled facts. Each is set out as fairly as we can.</div><div class="prose">${fn(n.debates, pre)}</div></section>
       <section class="pg-sec"><div class="sources"><h3>Sources</h3><ol>${n.sources.map(([t, u], i) => `<li id="${pre}-${i + 1}">${t}${u ? ` <a href="${u}" target="_blank" rel="noopener">Link ↗</a>` : ""}</li>`).join("")}</ol></div>
         <p class="ns-note">This national story was written on 4 December 2026 from the sources listed and the stories on this site. Figures are given as ranges where historians disagree. <a href="#method">How we write and check</a>.</p></section>` : "";

@@ -46,8 +46,11 @@
   FB.routes.connections = sub => {
     const NAT = window.NATIONS || [], ECH = window.ECHOES || [];
     const countries = new Set(EVENTS.map(e => e.country).filter(Boolean)).size;
-    const natCards = NAT.map(x => `<a class="hub-mini has-ico" href="#country/${FB.countrySlug ? FB.countrySlug(x.country) : ""}">${FB.flag ? FB.flag(x.country, "hm-flag") : ""}<span><small>${esc(x.country)}</small><b>${esc(x.title)}</b></span></a>`).join("");
-    const echCards = ECH.map(x => `<a class="hub-mini has-ico" href="#echo/${x.id}">${FB.mark ? `<span class="hm-ico">${FB.mark("echo", x.id)}</span>` : ""}<span><small>Echo</small><b>${esc(x.title)}</b></span></a>`).join("");
+    const natCards = NAT.map(x => `<a class="hub-mini has-ico hm-map" href="#country/${FB.countrySlug ? FB.countrySlug(x.country) : ""}">${FB.mapCrop ? FB.mapCrop(x.country) : ""}${FB.flag ? FB.flag(x.country, "hm-flag") : ""}<span><small>${esc(x.country)}</small><b>${esc(x.title)}</b></span></a>`).join("");
+    /* each echo card shows the more striking of its two pictures, washed out behind the text */
+    const ECHBG = { fruit: "a", hungry: "a", standstill: "b", theday: "b", camp: "a", medium: "a", bread: "a", polltax: "a", mask: "a", land: "b", insult: "a", cloth: "a", assemblies: "a", debts: "b", emptyland: "b", freedomprice: "a", tobacco: "a", unbeaten: "b", maroonqueen: "a", shun: "a", unexpected: "a", atthedoor: "a", candles: "b", mothers: "a", freehills: "a", shotforpay: "a", schoollaw: "b", bannedmeeting: "a" };
+    const echBg = x => { const e = FB.byId[x[ECHBG[x.id] || "a"]] || FB.byId[x.a]; return e && e.hero && FB.MEDIA[e.hero] ? `<span class="hm-photo" style="${FB.bg(e.hero, 500)}"></span>` : ""; };
+    const echCards = ECH.map(x => `<a class="hub-mini has-ico hm-pic" href="#echo/${x.id}">${echBg(x)}${FB.mark ? `<span class="hm-ico">${FB.mark("echo", x.id)}</span>` : ""}<span><small>Echo</small><b>${esc(x.title)}</b></span></a>`).join("");
     FB.showPage(`<header class="pg-hero"><div class="wrap"><div class="eyebrow">Connections</div><h1 id="s-title">How the stories join up</h1>
         <p class="teaser">No struggle happens alone. Read the stories country by country, follow one struggle inspiring the next, watch a wave of change spread across a year, or set two stories centuries apart side by side.</p></div></header>
       <div class="pg-body"><div class="wrap">

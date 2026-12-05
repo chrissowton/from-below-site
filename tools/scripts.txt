@@ -82,6 +82,10 @@ data/media-78.js
 data/media-79.js
 data/media-80.js
 data/media-81.js
+data/media-82.js
+data/media-83.js
+data/media-84.js
+data/media-85.js
 data/events-1.js
 data/events-2.js
 data/events-3.js
@@ -185,6 +189,10 @@ data/events-101.js
 data/events-102.js
 data/events-103.js
 data/events-104.js
+data/events-105.js
+data/events-106.js
+data/events-107.js
+data/events-108.js
 data/moments.js
 data/threads.js
 data/making.js
@@ -208,6 +216,8 @@ data/nations-3.js
 data/nations-4.js
 data/nations-5.js
 data/nations-6.js
+data/nations-7.js
+data/nations-8.js
 data/echoes.js
 data/pathways.js
 data/flaghist.js
