@@ -948,6 +948,28 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
     document.body.appendChild(fr); fr.contentDocument.open(); fr.contentDocument.write(pdoc); fr.contentDocument.close();
     fire(fr.contentWindow); setTimeout(() => fr.remove(), 60000);
   }
+  /* ---------- contact form: opens the visitor's email app with the message filled in ---------- */
+  (function contactForm() {
+    const f = document.getElementById("contact-form"); if (!f) return;
+    f.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const el = f.elements, name = el.name.value.trim(), topic = el.topic.value, msg = el.msg.value.trim();
+      if (!msg) { el.msg.focus(); el.msg.classList.add("ct-need"); return; }
+      el.msg.classList.remove("ct-need");
+      const body = msg + (name ? "\n\n— " + name : "");
+      location.href = "mailto:chris@frombelow.world?subject=" + encodeURIComponent("From Below: " + topic) + "&body=" + encodeURIComponent(body);
+    });
+  })();
+  /* ---------- phone menu: the top links behind a button on narrow screens ---------- */
+  (function phoneMenu() {
+    const btn = document.querySelector(".nav-burger"), nav = document.getElementById("topnav"); if (!btn || !nav) return;
+    const set = on => { document.body.classList.toggle("nav-open", on); btn.setAttribute("aria-expanded", String(on)); };
+    btn.addEventListener("click", ev => { ev.stopPropagation(); set(!document.body.classList.contains("nav-open")); });
+    nav.addEventListener("click", ev => { if (ev.target.closest("a")) set(false); });
+    document.addEventListener("click", ev => { if (!ev.target.closest("#topnav")) set(false); });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape") set(false); });
+    window.addEventListener("hashchange", () => set(false));
+  })();
   /* ---------- search suggestions: the rest of the word in grey, and a list of matches ---------- */
   (function searchSuggest() {
     const inp = document.getElementById("q"); if (!inp) return;
@@ -959,10 +981,37 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
     const add = (label, kind, extra = {}) => { const k = kind + "|" + norm(label); if (!label || seen.has(k)) return; seen.add(k); ents.push({ label, kind, n: norm(label), ...extra }); };
     FB.EVENTS.forEach(e => add(e.title, "Story", { id: e.id, sub: `${FB.yr(e.year)} · ${e.country || ""}` }));
     const cc = {}; FB.EVENTS.forEach(e => { if (e.country) cc[e.country] = (cc[e.country] || 0) + 1; });
-    Object.entries(cc).forEach(([c, n]) => add(c, "Place", { w: n }));
+    const cslug = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    Object.entries(cc).forEach(([c, n]) => add(c, "Country", { w: n, to: "country/" + cslug(c), sub: `${n} ${n === 1 ? "story" : "stories"}` }));
     FB.EVENTS.forEach(e => (e.people || []).forEach(p => add(strip(p.n).replace(/\s*\(.*?\)\s*/g, " ").trim(), "Person", { w: 1 })));
     Object.values(FB.THEMES || {}).forEach(t => add(t, "Theme", { w: 20 }));
-    (window.GLOSSARY || []).forEach(g => add(g.term, "Key word", { w: 3 }));
+    (window.GLOSSARY || []).forEach(g => add(g.term, "Key word", { w: 3, to: "glossary/" + g.id }));
+    /* the rest of the site: echoes, national stories, pathways, threads, moments, deep dives, texts.
+       Built when first needed, and again once the full data has loaded. */
+    let L = null, Lfull = false;
+    function linked() {
+      if (L && (Lfull || !window.FB_FULL_READY)) return L;
+      Lfull = !!window.FB_FULL_READY; L = [];
+      const t = e => ((byId[e] || {}).title || "").split(":")[0];
+      const put = (label, kind, to, sub, extra) => L.push({ label, kind, to, sub, n: norm(label), k: norm(strip((extra || "") + " " + (sub || ""))) });
+      (window.ECHOES || []).forEach(x => put(x.title, "Echo", "echo/" + x.id, `${t(x.a)} · ${t(x.b)}`, x.hook));
+      (window.NATIONS || []).forEach(x => put(x.title, "National story", "country/" + cslug(x.country), x.country, x.teaser));
+      (window.PATHWAYS || []).forEach(x => put(x.title, "Pathway", "path/" + x.id, "", x.teaser));
+      (window.THREADS || []).forEach(x => put(x.title, "Thread", "thread/" + x.id, "", x.teaser));
+      (window.MOMENTS || []).forEach(x => put(x.title, "Moment", "moment/" + x.id, x.years, x.teaser));
+      Object.values(window.DEEP || {}).forEach(x => put(x.title, "Deep dive", "deep/" + x.id, x.years, x.teaser));
+      (window.TEXTS || []).forEach(x => put(x.title, "Text", "text/" + x.id, `${x.author || ""}${x.year ? " · " + yr(x.year) : ""}`, x.teaser));
+      return L;
+    }
+    const wordsOf = x => x.split(/[^a-z0-9'-]+/);
+    function findLinked(q, max) {
+      if (q.length < 2) return [];
+      const inTitle = x => x.n.startsWith(q) || wordsOf(x.n).some(w => w.startsWith(q)) || (q.length >= 4 && x.n.includes(q));
+      const inRest = x => q.length >= 3 && wordsOf(x.k).some(w => w.startsWith(q));
+      const all = linked();
+      return [...all.filter(inTitle), ...all.filter(x => !inTitle(x) && inRest(x))].slice(0, max);
+    }
+    FB.searchLinked = (v, max = 6) => { const ts = norm(v).trim(); return ts ? findLinked(ts, max) : []; };
     const freq = {};
     FB.EVENTS.forEach(e => norm(strip(`${e.title} ${e.teaser} ${e.place}`)).split(/[^a-z0-9'-]+/).forEach(w => { w = w.replace(/^'+|'+$/g, ""); if (w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w)) freq[w] = (freq[w] || 0) + 1; }));
     ents.forEach(x => x.n.split(/[^a-z0-9'-]+/).forEach(w => { if (w.length >= 4 && !STOP.has(w)) freq[w] = (freq[w] || 0) + (x.kind === "Place" ? 6 * (x.w || 1) : x.kind === "Theme" ? 30 : x.kind === "Story" ? 0 : 2); }));
@@ -988,17 +1037,18 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
         const startsWord = x => x.n.split(/[^a-z0-9'-]+/).some(w => w.startsWith(q)) || x.n.startsWith(q);
         const stories = ents.filter(x => x.kind === "Story" && (startsWord(x) || (q.length >= 4 && x.n.includes(q)))).slice(0, 5);
         const others = ents.filter(x => x.kind !== "Story" && startsWord(x)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (b.w || 0) - (a.w || 0)).slice(0, 5);
-        items = [...others.slice(0, 4), ...stories];
+        const more = findLinked(q, 4);
+        items = [...others.slice(0, more.length ? 3 : 4), ...more, ...stories].slice(0, 11);
       }
       const hl = t => { const n = norm(t), i = n.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length)); };
-      list.innerHTML = items.map((x, i) => `<li role="option" id="qs-${i}" data-i="${i}"><span class="qs-k">${x.kind === "Story" ? "Story" : x.kind}</span><span class="qs-l">${hl(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span>${x.kind === "Story" ? '<span class="qs-go">Open →</span>' : ""}</li>`).join("");
+      list.innerHTML = items.map((x, i) => `<li role="option" id="qs-${i}" data-i="${i}"><span class="qs-k">${x.kind === "Story" ? "Story" : x.kind}</span><span class="qs-l">${hl(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span>${x.kind === "Story" || x.to ? '<span class="qs-go">Open →</span>' : ""}</li>`).join("");
       list.hidden = !items.length || document.activeElement !== inp;
       inp.setAttribute("aria-expanded", String(!list.hidden));
     }
     function mark() { list.querySelectorAll("li").forEach((li, i) => li.classList.toggle("on", i === sel)); inp.setAttribute("aria-activedescendant", sel >= 0 ? "qs-" + sel : ""); }
     function choose(x) {
       list.hidden = true; ghost.innerHTML = "";
-      if (x.kind === "Story") { inp.value = ""; inp.dispatchEvent(new Event("input")); FB.go(x.id); return; }
+      if (x.kind === "Story" || x.to) { inp.value = ""; inp.dispatchEvent(new Event("input")); FB.go(x.to || x.id); return; }
       inp.value = x.label; inp.dispatchEvent(new Event("input")); inp.focus();
     }
     function accept() { if (!completion) return false; inp.value += completion; completion = ""; inp.dispatchEvent(new Event("input")); return true; }

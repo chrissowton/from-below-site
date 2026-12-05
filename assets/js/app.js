@@ -474,6 +474,8 @@
     qInfo.innerHTML = !ts.length ? `Type a key word — such as a place, a person, a cause or a year.`
       : !n ? `No stories found for <b>${esc(ts.join(" "))}</b>. Try a shorter or different word.`
       : `${n} ${n === 1 ? "story matches" : "stories match"} <b>${esc(ts.join(" "))}</b>${searchMode === "body" ? " (mentioned in the full text)" : ""}. <button type="button" class="linkbtn" id="q-clear">Clear search</button>`;
+    const more = window.FB && FB.searchLinked ? FB.searchLinked(qIn.value, 6) : [];
+    if (more.length) qInfo.insertAdjacentHTML("beforeend", `<span class="q-more">Also on From Below: ${more.map(x => `<a href="#${esc(x.to)}"><small>${esc(x.kind)}</small> ${esc(x.label)}</a>`).join("")}</span>`);
     const c = document.getElementById("q-clear"); if (c) c.onclick = () => { qIn.value = ""; doSearch(); qIn.focus(); };
   }
   qIn.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(doSearch, 180); });
@@ -823,7 +825,7 @@
   }
   function route() {
     const id = location.hash.slice(1);
-    if (!window.FB_FULL_READY && window.FB_FULL && id && !["about", "stories", "explore"].includes(id)) {   // full text still loading
+    if (!window.FB_FULL_READY && window.FB_FULL && id && !["about", "stories", "explore", "contact"].includes(id)) {   // full text still loading
       vc.innerHTML = crowdLoader(); open();
       window.FB_FULL.then(() => { if (location.hash.slice(1) === id) route(); });
       return;
@@ -836,7 +838,7 @@
     else {
       view.classList.remove("open"); document.body.style.overflow = ""; current = null; topCheck();
       document.title = "From Below — an atlas of radical history";
-      if (["about", "stories", "explore"].includes(id)) { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
+      if (["about", "stories", "explore", "contact"].includes(id)) { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
     }
   }
   function open() { toTop.hidden = true; view.classList.add("open"); document.body.style.overflow = "hidden"; hideTip(); setTimeout(() => document.getElementById("v-close").focus({ preventScroll: true }), 60); }

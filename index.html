@@ -8,12 +8,20 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="From Below — an atlas of radical history">
 <meta property="og:description" content="Hundreds of stories of the strikers, marchers, mothers and students who changed history — on a world map, fully sourced.">
-<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Chartist_meeting,_Kennington_Common.jpg?width=1200">
+<meta property="og:image" content="https://frombelow.world/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From Below — History, from below. A world map of radical history.">
+<meta property="og:url" content="https://frombelow.world/">
+<meta property="og:site_name" content="From Below">
+<link rel="canonical" href="https://frombelow.world/">
+<meta name="theme-color" content="#B5432F">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -21,13 +29,14 @@
 <script>try{if(JSON.parse(localStorage.getItem("fb-night")))document.documentElement.classList.add("night")}catch(e){}</script>
 <header class="topbar"><div class="wrap">
   <a class="logo" href="#"><img src="assets/img/logo-white.svg" alt="" width="36" height="36">From Below<span class="logo-tip" aria-hidden="true"><b>Δ Delta</b> — the sign for change, rising from below.</span></a>
-  <nav><a href="#" data-nav-map>Map</a><a href="#stories">Stories</a><a href="#connections">Connections</a><a href="#learn">Learn</a><a href="#about">About</a><a class="nav-support" id="nav-support" href="#" target="_blank" rel="noopener" hidden>♥ Support</a></nav>
+  <nav id="topnav"><a href="#" data-nav-map>Map</a><a href="#stories">Stories</a><a href="#connections">Connections</a><a href="#learn">Learn</a><a href="#about">About</a><a class="nav-support" id="nav-support" href="#" target="_blank" rel="noopener" hidden>♥ Support</a></nav>
   <button type="button" class="night-tog" aria-pressed="false" title="Night mode" aria-label="Night mode"><span aria-hidden="true">☾</span></button>
   <label class="lang notranslate" title="Translate this site with Google Translate">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
     <span class="sr">Language</span>
     <select id="lang" aria-label="Translate this site"></select>
   </label>
+  <button type="button" class="nav-burger" aria-expanded="false" aria-controls="topnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -168,11 +177,27 @@
       <li><a href="https://nvdatabase.swarthmore.edu" target="_blank" rel="noopener">Global Nonviolent Action Database</a> — case studies of nonviolent campaigns since ancient times.</li>
       <li><a href="https://depts.washington.edu/moves/" target="_blank" rel="noopener">Mapping American Social Movements</a> — detailed maps of US movements since the 1890s.</li>
     </ul>
+    <h2>Privacy</h2>
+    <p>From Below has no adverts, no accounts and no tracking or analytics. Your browser loads fonts from Google Fonts, map tools from a code library service and pictures from Wikimedia Commons, so those services see your IP address. Settings such as night mode, and anything you save, are kept only in your own browser. The language menu uses Google Translate: its script loads with the page, and if you choose a language the page text is sent to Google, which sets a cookie to remember your choice. The Support button takes you to Ko-fi, which has its own privacy policy.</p>
   </div>
-</div></div></section>
+</div>
+  <div class="contact" id="contact">
+    <div class="ct-intro">
+      <h2>Let us know what you think</h2>
+      <p>We’d love to hear from you — what you enjoyed, a story you think belongs here, how you’re using the site in a classroom or a campaign, a source we should read, or anything else on your mind.</p>
+      <p class="ct-mail">Or write to us directly: <a href="mailto:chris@frombelow.world">chris@frombelow.world</a></p>
+    </div>
+    <form class="ct-form" id="contact-form" novalidate>
+      <label><span>Your name <i>(optional)</i></span><input type="text" name="name" autocomplete="name"></label>
+      <label><span>What’s it about?</span><select name="topic">
+        <option>General thoughts</option><option>A story to add</option><option>Using From Below in teaching</option><option>A source or detail</option><option>Something else</option></select></label>
+      <label class="ct-wide"><span>Your message</span><textarea name="msg" rows="5" required></textarea></label>
+      <div class="ct-wide ct-row"><button type="submit" class="ct-send">Send your message</button><small>This opens your email app with your message ready to send.</small></div>
+    </form>
+  </div></div></section>
 
 <footer class="site"><div class="wrap">
-  <div><strong>From Below</strong> · an atlas of radical history.<br>Text licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Images from Wikimedia Commons — see <a href="#credits">credits</a>.</div>
+  <div><strong>From Below</strong> · an atlas of radical history.<br>Text licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Images from Wikimedia Commons — see <a href="#credits">credits</a>. <a href="#contact">Get in touch</a>.</div>
   <div>Figures such as crowd sizes and casualty numbers are often disputed.<br>Where sources differ, we give a range and cite them.</div>
   <div class="support-foot" id="support-foot" hidden></div>
 </div></footer>
