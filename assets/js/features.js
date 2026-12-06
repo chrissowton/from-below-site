@@ -94,9 +94,9 @@
   const exL = document.getElementById("ex-library");
   if (exL) exL.innerHTML = (window.TEXTS || []).map(t => { const h = (t.hero || heroOf(t.heroStory)); return `<article class="ex-card lib-card"><div class="ex-img" style="${h ? bg(h, 600) : ""}"></div><div class="ex-body"><small class="pw-level">${esc(t.kind)} · ${t.when ? esc(t.when) : yr(t.year)}</small><h3>${esc(t.title)}</h3><p>${esc(t.teaser)}</p><div class="ex-btns"><button type="button" class="btn-play" data-go="text/${t.id}">Read it →</button></div></div></article>`; }).join("");
   if (exG) exG.innerHTML = (window.GUIDES || []).map(g => { const h = heroOf(g.heroStory); return `<article class="ex-card gd-card"><div class="ex-img" style="${h ? bg(h, 600) : ""}"></div><div class="ex-body"><small class="pw-level">Issue guide${g.sections ? ` · ${g.sections.length} chapters` : ""}</small><h3>${esc(g.title)}</h3><p>${esc(g.teaser)}</p><div class="ex-btns"><button type="button" class="btn-play" data-go="guide/${g.id}">Read the guide →</button></div></div></article>`; }).join("");
-  if (exP) exP.innerHTML = PATHWAYS.map(p => `<article class="ex-card pw-card">
+  if (exP) exP.innerHTML = [...PATHWAYS.filter(p => p.classroom), ...PATHWAYS.filter(p => !p.classroom)].map(p => `<article class="ex-card pw-card">
       ${FB.markArt("path", p.id, p.steps.map(s => s.id))}
-      <div class="ex-body"><small class="pw-level">Pathway · ${p.steps.length} stories</small><h3>${esc(p.title)}</h3><p>${esc(p.teaser)}</p>
+      <div class="ex-body"><small class="pw-level">${p.classroom ? "Classroom pathway" : "Pathway"} · ${p.steps.length} stories${p.teach ? ` · ages ${esc(p.teach.age)}` : ""}</small><h3>${esc(p.title)}</h3><p>${esc(p.teaser)}</p>
         <div class="ex-btns"><button type="button" class="btn-play" data-go="path/${p.id}">Start the pathway →</button></div></div>
     </article>`).join("");
   const ogList = document.getElementById("og-list");
@@ -513,6 +513,46 @@
     return true;
   };
 
+  /* ---------- the teacher's box on a pathway page ---------- */
+  const glossBy = Object.fromEntries((window.GLOSSARY || []).map(g => [String(g.term).toLowerCase(), g]));
+  function teachBox(p) {
+    const t = p.teach; if (!t) return "";
+    const word = w => { const g = glossBy[w.toLowerCase()]; return g ? `<a class="tch-w" href="#glossary/${esc(g.id)}">${esc(w)}</a>` : `<span class="tch-w">${esc(w)}</span>`; };
+    return `<section class="pg-sec tch-box" aria-labelledby="tch-h">
+      <h2 id="tch-h">For teachers</h2>
+      <dl class="tch-facts"><div><dt>Ages</dt><dd>${esc(t.age)}</dd></div><div><dt>Time</dt><dd>${esc(t.lessons)}</dd></div><div><dt>Stories</dt><dd>${p.steps.length}</dd></div></dl>
+      ${t.fits ? `<p class="tch-fits"><b>Fits:</b> ${esc(t.fits)}</p>` : ""}
+      ${t.words && t.words.length ? `<h3>Key words</h3><p class="tch-words">${t.words.map(word).join("")}</p>` : ""}
+      ${t.tasks && t.tasks.length ? `<h3>Activity ideas</h3><ul class="tch-tasks">${t.tasks.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <p class="tch-more">The "Look for" prompts above work as starter questions. Each story can be printed, read in a shorter version or translated. <a href="#teach">More for teachers →</a></p>
+    </section>`;
+  }
+
+  /* ---------- For teachers: one page that gathers everything useful for a classroom ---------- */
+  FB.routes.teach = () => {
+    const card = p => `<li class="tch-item"><button type="button" class="tch-open" data-go="path/${p.id}"><span class="tch-ico">${FB.mark("path", p.id)}</span><span><b>${esc(p.title)}</b><small>${p.teach ? `Ages ${esc(p.teach.age)} · ${esc(p.teach.lessons)} · ` : ""}${p.steps.length} stories</small>${p.teach && p.teach.fits ? `<em>${esc(p.teach.fits)}</em>` : ""}</span></button></li>`;
+    const cls = PATHWAYS.filter(p => p.classroom), oth = PATHWAYS.filter(p => !p.classroom);
+    const nQ = EVENTS.filter(e => e.questions && e.questions.length).length;
+    FB.showPage(`${pageHero("Learn · For teachers", "Using From Below in the classroom", "Free, sourced and openly licensed stories of ordinary people who changed history, with routes through them built for lessons.", heroOf(byId.matchwomen ? "matchwomen" : (cls[0] || PATHWAYS[0]).steps[0].id), `<button type="button" class="btn-play big" data-go="path/${(cls[0] || PATHWAYS[0]).id}">Try a classroom pathway →</button>`)}
+      <div class="pg-body"><div class="wrap narrow">
+        <section class="pg-sec"><h2>What every story gives you</h2>
+          <ul class="tch-tasks">
+            <li><b>The same structure every time:</b> background, key people, what happened, what happened next, and why it matters, so students know where to look.</li>
+            <li><b>"What do others say?"</b> sets out the debates and differing interpretations, not just one account.</li>
+            <li><b>Numbered references</b> for every claim, so students can check the evidence and follow it further.</li>
+            <li><b>Questions to discuss</b> ${nQ >= EVENTS.length ? "with every story" : `in ${nQ} stories`}, plus pictures and, in most stories, a source from the time.</li>
+            <li><b>Quick read</b> for a shorter version, <b>Print</b> for a clean copy, and a <b>language menu</b> to read the site in other languages.</li>
+          </ul>
+        </section>
+        <section class="pg-sec"><h2>Classroom pathways</h2><p>Routes of five to seven stories built around topics often taught at school, each with a "look for" question per story, a big question to finish, key words and activity ideas.</p><ul class="tch-list">${cls.map(card).join("")}</ul></section>
+        <section class="pg-sec"><h2>Themes across the world</h2><p>The same format, following one kind of struggle across countries and centuries.</p><ul class="tch-list">${oth.map(card).join("")}</ul></section>
+        <section class="pg-sec"><h2>More ways in</h2><p><a href="#echoes">Echoes</a> pair two struggles centuries apart, good for comparison tasks. <a href="#countries">Countries from below</a> tell national histories through ordinary people. The <a href="#library">Library</a> has radical texts in their authors' own words, and the <a href="#glossary">Glossary</a> explains key words.</p></section>
+        <section class="pg-sec"><h2>Free to use and adapt</h2><p>There are no logins and no adverts. The text is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, so you can copy and adapt it for your classes as long as you credit From Below. Pictures come from Wikimedia Commons with their own licences, listed on each story.</p>
+          <p>Teaching with the site, or found something that should be added? <a href="#contact">We'd love to hear from you</a>.</p></section>
+      </div></div>`, "For teachers");
+    return true;
+  };
+
   /* ---------- Pathway pages, and the banner shown on stories in a pathway ---------- */
   FB.routes.path = id => {
     const p = pathById[id]; if (!p) return false;
@@ -522,7 +562,8 @@
         <p class="pg-lede">${esc(p.intro || "")}</p>
         <ol class="pw-list">${steps.map((s, i) => `<li><span class="mo-n">${i + 1}</span><div>${storyLink(s.id, ` data-pw="${i}"`)}<p class="pw-look"><b>Look for:</b> ${esc(s.look || "")}</p></div></li>`).join("")}</ol>
         ${p.closing ? `<aside class="questions"><h3>The big question</h3><ol><li>${esc(p.closing)}</li></ol></aside>` : ""}
-        <p class="pg-note">Every story has the same sections, numbered references, a "What do others say?" section, and a source from the time. Use <b>Quick read</b> for a shorter version, and <b>Print</b> for a clean copy.</p>
+        ${teachBox(p)}
+        <p class="pg-note">Every story has the same sections, numbered references and a "What do others say?" section, and most have a source from the time. Use <b>Quick read</b> for a shorter version, and <b>Print</b> for a clean copy.</p>
         <section class="pg-sec"><h2>Other pathways</h2>${otherCards(PATHWAYS, "path", p.id)}</section>
       </div></div>`, p.title);
     const start = i => { session.set("path", { id: p.id }); go(steps[i].id); };
@@ -996,7 +1037,8 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
       const put = (label, kind, to, sub, extra) => L.push({ label, kind, to, sub, n: norm(label), k: norm(strip((extra || "") + " " + (sub || ""))) });
       (window.ECHOES || []).forEach(x => put(x.title, "Echo", "echo/" + x.id, `${t(x.a)} · ${t(x.b)}`, x.hook));
       (window.NATIONS || []).forEach(x => put(x.title, "National story", "country/" + cslug(x.country), x.country, x.teaser));
-      (window.PATHWAYS || []).forEach(x => put(x.title, "Pathway", "path/" + x.id, "", x.teaser));
+      (window.PATHWAYS || []).forEach(x => put(x.title, "Pathway", "path/" + x.id, x.teach ? "Ages " + x.teach.age : "", x.teaser + " " + (x.teach ? (x.teach.fits || "") + " " + (x.teach.words || []).join(" ") : "")));
+      put("For teachers", "Page", "teach", "Using From Below in the classroom", "teacher teachers teaching classroom lesson lessons school GCSE A level curriculum");
       (window.THREADS || []).forEach(x => put(x.title, "Thread", "thread/" + x.id, "", x.teaser));
       (window.MOMENTS || []).forEach(x => put(x.title, "Moment", "moment/" + x.id, x.years, x.teaser));
       Object.values(window.DEEP || {}).forEach(x => put(x.title, "Deep dive", "deep/" + x.id, x.years, x.teaser));

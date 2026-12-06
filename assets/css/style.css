@@ -1929,3 +1929,29 @@ html.night .fh-nav button{background:transparent;color:inherit;border-color:curr
 .ct-send{background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 24px;font:700 15.5px var(--body);cursor:pointer}
 .ct-send:hover{filter:brightness(1.1)}
 @media (max-width:860px){.contact{grid-template-columns:1fr;gap:24px;margin-top:44px;padding-top:40px}.ct-form{grid-template-columns:1fr}}
+/* teachers: the box on pathway pages and the For teachers page */
+.tch-box{background:#f6f1ea;border:1.5px solid #e6dccf;border-radius:16px;padding:24px 26px;margin-top:34px}
+.tch-box h2{margin-top:0}
+.tch-box h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:20px 0 8px}
+.tch-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 10px}
+.tch-facts div{display:flex;flex-direction:column}
+.tch-facts dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.tch-facts dd{margin:0;font-weight:700;font-size:18px}
+.tch-fits{margin:8px 0 0}
+.tch-words{display:flex;flex-wrap:wrap;gap:6px}
+.tch-w{display:inline-block;background:#fff;border:1.5px solid #e0d4c4;border-radius:99px;padding:3px 11px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
+a.tch-w:hover,a.tch-w:focus-visible{border-color:var(--red);color:var(--red)}
+.tch-tasks{padding-left:20px;margin:6px 0}
+.tch-tasks li{margin:6px 0;line-height:1.5}
+.tch-more{margin:16px 0 0;font-size:15px}
+.tch-list{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tch-open{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid #e6dccf;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}
+.tch-open:hover,.tch-open:focus-visible{border-color:var(--red)}
+.tch-open b{display:block;font-size:16.5px;line-height:1.3}
+.tch-open small{display:block;font-weight:700;font-size:13px;color:var(--red);margin-top:3px}
+.tch-open em{display:block;font-style:normal;font-size:13.5px;opacity:.8;margin-top:4px;line-height:1.4}
+.tch-ico{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.tch-ico svg{width:21px;height:21px}
+@media (max-width:700px){.tch-list{grid-template-columns:1fr}.tch-box{padding:20px 18px}}
+body.night .tch-box{background:#26221e;border-color:#3a342e}
+body.night .tch-w,body.night .tch-open{background:#1f1b18;border-color:#3a342e}

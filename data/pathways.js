@@ -76,6 +76,8 @@ window.PATHWAYS = [
     { id: "matchwomen", look: "How did unskilled women win a strike?" },
     { id: "lawrence", look: "How did workers who spoke many languages organise together?" },
     { id: "winnipeg", look: "What happens when a whole city goes on strike?" },
+    { id: "generalstrike1926", look: "Why did 1.7 million workers strike for the miners, and why did they give up after nine days?" },
+    { id: "delano1965", look: "How did Filipino and Mexican farmworkers, set against each other, build one union?" },
     { id: "solidarity", look: "How did a trade union challenge a communist government?" },
     { id: "grunwick", look: "Why did Asian women's strike win support from other workers?" }
   ],

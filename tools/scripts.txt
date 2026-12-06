@@ -86,6 +86,7 @@ data/media-82.js
 data/media-83.js
 data/media-84.js
 data/media-85.js
+data/media-86.js
 data/events-1.js
 data/events-2.js
 data/events-3.js
@@ -193,6 +194,8 @@ data/events-105.js
 data/events-106.js
 data/events-107.js
 data/events-108.js
+data/events-109.js
+data/events-110.js
 data/moments.js
 data/threads.js
 data/making.js
@@ -220,6 +223,7 @@ data/nations-7.js
 data/nations-8.js
 data/echoes.js
 data/pathways.js
+data/pathways-teach.js
 data/flaghist.js
 data/glossary.js
 data/site.js
@@ -248,6 +252,7 @@ data/primary-21.js
 data/primary-22.js
 data/primary-24.js
 data/primary-25.js
+data/primary-26.js
 data/voices-1.js
 data/voices-2.js
 data/voices-3.js

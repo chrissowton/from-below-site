@@ -586,5 +586,16 @@ window.EXTRAS = window.EXTRAS || {};
   doman1659: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
   charbouba1673: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
   patrona1730: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
-  sannyasi1763: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." }
+  sannyasi1763: { date: "2026-12-05", note: "New story, written 5 December 2026; every date and figure checked against the full text of the cited sources when written." },
+  montgomery1955: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  greensboro1960: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  mow1963: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  delano1965: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  sharpeville1960: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  amritsar1919: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  quitindia1942: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  generalstrike1926: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  hongkong2019: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  floyd2020: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." },
+  climatestrike2018: { date: "2026-12-06", note: "New story, written 6 December 2026; every date and figure checked against the cited sources when written." }
 });

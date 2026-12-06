@@ -59,7 +59,16 @@
       disappeared: '<circle cx="12" cy="7" r="3.6" stroke-dasharray="2.2 2"/><path d="M4.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5" stroke-dasharray="2.2 2"/>',
       early: '<path d="M12 9.5V21.5"/><path d="M7 2.5v4a5 5 0 0 0 10 0v-4"/><path d="M12 2.5v9"/>',
       indigenous: '<path d="M20 3.5C11.5 3.5 5.5 9.5 5.5 18L3.5 20.5"/><path d="M20 3.5c0 8.5-6 14.5-14.5 14.5"/><path d="M9.5 14.5l3.5-.8M11.5 11.2l4.6-.9M14.3 8.2l3.6-.8"/>',
-      recent: '<rect x="6.5" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h2"/><path d="M19.2 8a4.4 4.4 0 0 1 0 5.5M21.5 5.8a7.6 7.6 0 0 1 0 10"/>'
+      recent: '<rect x="6.5" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h2"/><path d="M19.2 8a4.4 4.4 0 0 1 0 5.5M21.5 5.8a7.6 7.6 0 0 1 0 10"/>',
+      britain: '<path d="M5 3.5h10.5l3.5 3.5v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8 11h8M8 14h8M8 17h5"/>',
+      industry: '<path d="M3 21V11l5 3V11l5 3V11l5 3V4h3v17z"/><path d="M7 18h2M12 18h2M17 18h2"/>',
+      y1848: '<path d="M5 21.5V3"/><path d="M5 3.5h12l-2.5 3.5L17 10.5H5"/><path d="M3 21.5h6"/><path d="M12 21.5l3-5 3 5M13.2 19.5h3.6"/>',
+      britempire: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.4 3.8 8.5S14.6 18.1 12 20.5M12 3.5C9.4 5.9 8.2 8.9 8.2 12s1.2 6.1 3.8 8.5"/><path d="M5.5 5.5l13 13"/>',
+      nazism: '<path d="M12 21.5v-8"/><path d="M12 13.5c-2.8 0-4.5-1.9-4.5-4.3C7.5 6.2 9.6 3.5 12 2.5c2.4 1 4.5 3.7 4.5 6.7 0 2.4-1.7 4.3-4.5 4.3z"/><path d="M12 17.5c-1.6-1.6-3.6-2-5.5-1.7M12 19c1.6-1.6 3.6-2 5.5-1.7"/>',
+      russia: '<path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
+      ironcurtain: '<path d="M3 20.5V5.5h18v15"/><path d="M3 9.5h18M3 14.5h18M8 5.5v4M16 5.5v4M12 9.5v5M6 14.5v6M18 14.5v6"/><path d="M11 14.5l1.5 2-1 2 1.5 2"/>',
+      civilrights: '<path d="M4.5 3.5h15v8.5h-15z"/><path d="M12 12v9.5"/><path d="M8 7.8h8"/><path d="M9 21.5h6"/>',
+      ourtime: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/><path d="M3.5 8.5v4.5h2l3 2V6.5l-3 2z"/>'
     },
     thread: {
       nonviolence: '<circle cx="13.5" cy="4" r="1.8"/><path d="M10 21.5l2.2-6.3-2.2-3 2-4.2 3.2 3H19"/><path d="M12.2 15.2l3.3 6.3"/><path d="M8.5 3v18.5"/><path d="M8.5 10.5l2.5-1.7"/>',

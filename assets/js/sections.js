@@ -20,7 +20,7 @@
     connections: ["connections", a => a || ""], countries: ["connections", () => "countries"], country: ["connections", () => "countries"],
     echoes: ["connections", () => "echoes"], echo: ["connections", () => "echoes"], deep: ["connections", () => "deep"],
     moment: ["connections", () => "moments"], thread: ["connections", () => "threads"],
-    learn: ["learn", a => a || ""], reference: ["learn", () => ""], path: ["learn", () => "paths"], guide: ["learn", () => "guides"],
+    learn: ["learn", a => a || ""], reference: ["learn", () => ""], path: ["learn", () => "paths"], teach: ["learn", () => "paths"], guide: ["learn", () => "guides"],
     library: ["learn", () => "library"], text: ["learn", () => "library"], people: ["learn", () => "people"], glossary: ["learn", () => "glossary"], sources: ["learn", () => "sources"],
     behind: ["about", () => "behind"], method: ["about", () => "method"], making: ["about", () => "making"], official: ["about", () => "official"], coverage: ["about", () => "coverage"]
   };
@@ -86,7 +86,7 @@
     const w = vc.querySelector(".pg-body .wrap");
     if (w) {
       w.insertAdjacentHTML("afterbegin",
-        hubSec("paths", "paths", "Pathways", "Guided routes through six or seven stories — a good way in if you don't know where to start.", rowOf("ex-paths")) +
+        hubSec("paths", "paths", "Pathways", "Guided routes through five to seven stories — a good way in if you don't know where to start. Classroom pathways come first, each with notes for teachers.", rowOf("ex-paths"), ["#teach", "For teachers"]) +
         hubSec("guides", "guides", "Issue guides", "Longer reads that follow one injustice across centuries and continents — what happened, how people resisted, and why it still matters.", rowOf("ex-guides")));
       w.insertAdjacentHTML("beforeend", hubSec("library", "library", "From the Library", "Radical texts in their authors' own words — declarations, pamphlets and poems, introduced and linked to the stories.", rowOf("ex-library"), ["#library", "The whole Library"]));
     }
@@ -108,7 +108,7 @@
     const D = [
       { k: "stories", t: "Stories", href: "#stories", line: `${EVENTS.length} stories of people who pushed back — every one sourced and fact-checked.`, links: [["#stories", "All stories"], ["#exb-og", "Still unfolding"], ["#exb-soon", "Coming up"]] },
       { k: "connections", t: "Connections", href: "#connections", line: "How the stories join up: by country, by wave, by thread — and across the centuries.", links: [["#countries", "Countries"], ["#echoes", "Echoes"], ["#connections/deep", "Deep dives"], ["#connections/moments", "Moments"], ["#connections/threads", "Threads"]] },
-      { k: "learn", t: "Learn", href: "#learn", line: "Ways in for newcomers and classrooms, and everything to look up.", links: [["#learn/paths", "Pathways"], ["#learn/guides", "Issue guides"], ["#library", "Library"], ["#people", "People"], ["#glossary", "Glossary"], ["#sources", "Sources"]] },
+      { k: "learn", t: "Learn", href: "#learn", line: "Ways in for newcomers and classrooms, and everything to look up.", links: [["#learn/paths", "Pathways"], ["#teach", "For teachers"], ["#learn/guides", "Issue guides"], ["#library", "Library"], ["#people", "People"], ["#glossary", "Glossary"], ["#sources", "Sources"]] },
       { k: "about", t: "About", href: "#about", line: "Who makes this, how the facts are checked, and how history itself gets made.", links: [["#about", "About the atlas"], ["#behind", "Behind the history"], ["#method", "Our method"]] }
     ];
     doorsBox.innerHTML = D.map(d => `<div class="door door-${d.k}"><a class="door-main" href="${d.href}"><b>${esc(d.t)}</b><span>${esc(d.line)}</span></a>
