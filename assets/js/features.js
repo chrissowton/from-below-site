@@ -1038,6 +1038,8 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
       (window.ECHOES || []).forEach(x => put(x.title, "Echo", "echo/" + x.id, `${t(x.a)} · ${t(x.b)}`, x.hook));
       (window.NATIONS || []).forEach(x => put(x.title, "National story", "country/" + cslug(x.country), x.country, x.teaser));
       (window.PATHWAYS || []).forEach(x => put(x.title, "Pathway", "path/" + x.id, x.teach ? "Ages " + x.teach.age : "", x.teaser + " " + (x.teach ? (x.teach.fits || "") + " " + (x.teach.words || []).join(" ") : "")));
+      (window.CITIES || []).forEach(x => put(x.title, "City", "city/" + x.id, x.country, x.name + " " + x.teaser + " walk walking tour"));
+      put("Radical cities", "Page", "cities", "Cities, walks and places to visit", "city cities walk walks walking tour tours places visit");
       put("For teachers", "Page", "teach", "Using From Below in the classroom", "teacher teachers teaching classroom lesson lessons school GCSE A level curriculum");
       (window.THREADS || []).forEach(x => put(x.title, "Thread", "thread/" + x.id, "", x.teaser));
       (window.MOMENTS || []).forEach(x => put(x.title, "Moment", "moment/" + x.id, x.years, x.teaser));
