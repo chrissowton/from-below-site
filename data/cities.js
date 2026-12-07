@@ -101,14 +101,17 @@ window.CITIES = [
 {
   id: "glasgow", name: "Glasgow", country: "United Kingdom", lat: 55.86, lon: -4.25, r: 25,
   title: "Radical Glasgow", heroStory: "georgesquare1919",
-  teaser: "'Red Clydeside': the women's rent strikes of 1915, the peace crusade, and tanks on the streets after the Battle of George Square.",
+  teaser: "From the Calton weavers shot in 1787, through 'Red Clydeside' and the rent strikes, to the shipyard work-in of 1971 and the neighbours of Kenmure Street.",
   intro: `<p>In the years around the First World War, Glasgow and the shipyards and factories of the Clyde became known as "Red Clydeside". The city was crowded and its housing among the worst in Europe. When landlords raised rents in 1915, while men were away at war, working-class women in Govan and Partick led a rent strike that forced the government to freeze rents across Britain.</p>
-<p>Women from the same streets marched for peace in 1916. In January 1919 a strike for a 40-hour week ended in the Battle of George Square, and the government — fearing revolution — sent troops and tanks into the city. Glasgow's radicals went on to shape British politics for decades, though historians still argue about how close to revolution the city really came.</p>`,
+<p>Women from the same streets marched for peace in 1916. In January 1919 a strike for a 40-hour week ended in the Battle of George Square, and the government — fearing revolution — sent troops and tanks into the city. Glasgow's radicals went on to shape British politics for decades, though historians still argue about how close to revolution the city really came.</p>
+<p>The story runs both earlier and later. In 1787 soldiers shot six striking weavers in Calton, and in 1820 the city was at the heart of the Radical War. In 1971 shipyard workers took over the yards of Upper Clyde Shipbuilders rather than see them closed, and in 2021 hundreds of neighbours in Pollokshields surrounded an immigration van until the two men inside were freed.</p>`,
   walks: [
-    { title: "From George Square to Govan", time: "About 2 hours, using the Subway to Govan", dist: "About 5 km",
+    { title: "From George Square to Govan", time: "About 2½ hours, using the Subway to Govan", dist: "About 6 km",
       stops: [
         { name: "George Square", lat: 55.8612, lon: -4.2502, story: "georgesquare1919", note: "Where police charged the strikers on 31 January 1919." },
+        { name: "Calton Burial Ground, Abercromby Street", lat: 55.8540, lon: -4.2318, story: "calton1787", note: "Founded by the Calton weavers in 1787. Three of the weavers shot in Duke Street that September are buried here." },
         { name: "Glasgow Green and the People's Palace", lat: 55.8513, lon: -4.2368, story: "peacecrusade1916", note: "The city's meeting ground for protests for two centuries. The People's Palace museum tells the history of the city's people." },
+        { name: "The Fairfield yard, Govan Road", lat: 55.8636, lon: -4.3048, story: "ucs1971", note: "One of the yards occupied in the Upper Clyde Shipbuilders work-in of 1971–72. The old Fairfield offices are now a heritage centre." },
         { name: "Mary Barbour's statue, Govan Cross", lat: 55.8622, lon: -4.3117, story: "glasgow", note: "Unveiled in 2018, the statue of the leader of the rent strike shows her leading a crowd of tenants." }
       ] }
   ],
@@ -126,16 +129,19 @@ window.CITIES = [
 {
   id: "manchester", name: "Manchester", country: "United Kingdom", lat: 53.48, lon: -2.24, r: 20, extra: ["suffragettes"],
   title: "Radical Manchester", heroStory: "peterloo",
-  teaser: "The first industrial city: the Blanketeers, Peterloo, the birth of the suffragettes, and the fight against Section 28.",
+  teaser: "The first industrial city: the Blanketeers, Peterloo, the 1842 general strike, the cotton workers who backed Lincoln, the suffragettes and the Pan-African Congress of 1945.",
   intro: `<p>Manchester was the world's first industrial city, and its cotton mills made it the birthplace of new kinds of protest. In 1817 unemployed weavers set out to march to London with blankets on their backs. Two years later, on St Peter's Field, cavalry charged a peaceful crowd of some 60,000 people demanding the vote, killing at least 15 — the Peterloo Massacre.</p>
-<p>In 1903 Emmeline Pankhurst founded the Women's Social and Political Union in her home on Nelson Street, starting the militant suffragette campaign. And in 1988 Manchester saw one of the largest demonstrations against Section 28, the law banning the "promotion" of homosexuality. The city's People's History Museum is now Britain's national museum of democracy.</p>`,
+<p>In 1903 Emmeline Pankhurst founded the Women's Social and Political Union in her home on Nelson Street, starting the militant suffragette campaign. In 1842 the city was at the centre of a great general strike, and on New Year's Eve 1862 cotton workers, thrown out of work by the American Civil War, wrote to Abraham Lincoln to support the fight against slavery. In 1945 the Fifth Pan-African Congress met in a town hall on Grosvenor Street, with future leaders of Ghana, Kenya and Malawi among the delegates. And in 1988 Manchester saw one of the largest demonstrations against Section 28, the law banning the "promotion" of homosexuality. The city's People's History Museum is now Britain's national museum of democracy.</p>`,
   walks: [
-    { title: "From Peterloo to the Pankhurst Centre", time: "About 2 hours (with a short bus ride)", dist: "About 4 km",
+    { title: "From Peterloo to the Pankhurst Centre", time: "About 2½ hours (with a short bus ride)", dist: "About 4.5 km",
       stops: [
         { name: "People's History Museum", lat: 53.4817, lon: -2.2532, note: "The national museum of democracy, with the world's largest collection of trade union and protest banners." },
+        { name: "Lincoln Square", lat: 53.4806, lon: -2.2464, story: "lincoln1862", note: "Abraham Lincoln's statue, with words from the Manchester workers' letter of 1862 and Lincoln's reply." },
         { name: "The Peterloo Memorial, Windmill Street", lat: 53.4772, lon: -2.2470, story: "peterloo", note: "Unveiled in 2019 for the 200th anniversary, near where the crowd gathered on St Peter's Field." },
+        { name: "The Free Trade Hall, Peter Street", lat: 53.4778, lon: -2.2475, story: "lincoln1862", note: "Built on the site of Peterloo. Here, on New Year's Eve 1862, working people voted to back Lincoln against slavery. It is now a hotel." },
         { name: "Emmeline Pankhurst's statue, St Peter's Square", lat: 53.4778, lon: -2.2433, story: "suffragettes", note: "'Rise Up, Women', unveiled in 2018." },
         { name: "Albert Square", lat: 53.4794, lon: -2.2453, story: "section28", note: "Where thousands rallied against Section 28 in February 1988." },
+        { name: "Chorlton-on-Medlock Town Hall, Grosvenor Street", lat: 53.4703, lon: -2.2387, story: "panafrican1945", note: "The Fifth Pan-African Congress met here in October 1945. Only the front survives; look for the plaques." },
         { name: "The Pankhurst Centre, Nelson Street", lat: 53.4613, lon: -2.2290, story: "suffragettes", note: "Emmeline Pankhurst's home, where the WSPU was founded in 1903. Now a women's centre and museum." }
       ] }
   ],
@@ -384,15 +390,18 @@ window.CITIES = [
 {
   id: "dublin", name: "Dublin", country: "Ireland", lat: 53.35, lon: -6.26, r: 20,
   title: "Radical Dublin", heroStory: "easter1916",
-  teaser: "The Gaelic League, the Lockout of 1913, and the Easter Rising — all within a few streets of the General Post Office.",
+  teaser: "The Lockout of 1913 and the Easter Rising, the Contraceptive Train, the fight to save Viking Wood Quay, and the shop workers who struck against apartheid.",
   intro: `<p>At the start of the 20th century Dublin had some of the worst slums in Europe: tens of thousands of families lived in single rooms in decaying tenements. Out of this came two great movements. One was cultural: the Gaelic League, founded in 1893 to save the Irish language. The other was labour: in 1913 Jim Larkin's Irish Transport and General Workers' Union fought the employers in the Dublin Lockout, and lost after five months of hunger.</p>
-<p>Three years later, at Easter 1916, members of the Irish Volunteers and James Connolly's Irish Citizen Army — born in the Lockout — seized the General Post Office and declared an Irish Republic. The Rising was crushed in a week and its leaders executed, but it changed Irish history. Almost everything happened within a short walk of O'Connell Street.</p>`,
+<p>Three years later, at Easter 1916, members of the Irish Volunteers and James Connolly's Irish Citizen Army — born in the Lockout — seized the General Post Office and declared an Irish Republic. The Rising was crushed in a week and its leaders executed, but it changed Irish history. Almost everything happened within a short walk of O'Connell Street.</p>
+<p>Later generations found new causes. In 1971 women of the Irish Women's Liberation Movement took the train to Belfast to buy contraceptives, illegal in the Republic. In 1978 some 20,000 people marched to save the Viking remains at Wood Quay. And in 1984 workers at Dunnes Stores on Henry Street began a strike against apartheid that lasted almost three years.</p>`,
   walks: [
-    { title: "Liberty Hall to the Garden of Remembrance", time: "About 1½ hours", dist: "About 1.5 km",
+    { title: "Liberty Hall to the Garden of Remembrance", time: "About 2 hours", dist: "About 3 km",
       stops: [
         { name: "Liberty Hall, Eden Quay", lat: 53.3478, lon: -6.2547, story: "dublinlockout", note: "Headquarters of Larkin's union during the Lockout. The Citizen Army marched from here on Easter Monday 1916; the hall today is a modern building on the same site." },
+        { name: "Connolly Station", lat: 53.3531, lon: -6.2467, story: "contraceptivetrain1971", note: "A short walk north-east along the quays. Where the women of the Contraceptive Train set off for Belfast on 22 May 1971, and came back waving their purchases." },
         { name: "Jim Larkin's statue, O'Connell Street", lat: 53.3489, lon: -6.2602, story: "dublinlockout", note: "Larkin, arms raised, outside the former Clerys store, where he addressed a banned meeting in 1913 before police charged the crowd." },
         { name: "The General Post Office", lat: 53.3494, lon: -6.2603, story: "easter1916", note: "The rebels' headquarters in 1916. Bullet marks can still be seen on its columns, and it houses a museum." },
+        { name: "Henry Street", lat: 53.3497, lon: -6.2627, story: "dunnes1984", note: "In the Dunnes Stores shop here, Mary Manning refused to sell a South African grapefruit in 1984. A plaque remembers the strikers." },
         { name: "Garden of Remembrance, Parnell Square", lat: 53.3540, lon: -6.2640, story: "easter1916", note: "Opened in 1966 for all who died for Irish freedom." }
       ] }
   ],

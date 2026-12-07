@@ -634,5 +634,14 @@ window.EXTRAS = window.EXTRAS || {};
   tragicweek1909: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
   memorialday1937: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
   sophiatown1955: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
-  mexico1985: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." }
+  mexico1985: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  calton1787: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  ucs1971: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  kenmure2021: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  contraceptivetrain1971: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  woodquay1978: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  dunnes1984: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  plugplot1842: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  lincoln1862: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  panafrican1945: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." }
 });
