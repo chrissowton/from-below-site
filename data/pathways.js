@@ -13,7 +13,9 @@ window.PATHWAYS = [
     { id: "senecafalls", look: "Why was demanding the vote for women so controversial, even among the organisers?" },
     { id: "nzvote", look: "How did women in New Zealand win the vote first?" },
     { id: "finland1906", look: "How did a general strike lead to votes for women?" },
-    { id: "selma", look: "Why did Black Americans still have to fight for the vote in 1965?" }
+    { id: "freedomsummer1964", look: "What did it cost a Black sharecropper in Mississippi to try to vote?" },
+    { id: "selma", look: "Why did Black Americans still have to fight for the vote in 1965?" },
+    { id: "chile1988", look: "How did Chileans use a dictator's own vote to remove him?" },
   ],
   closing: "Was the vote won mainly by petitions, by protest or by the fear of revolution?"
 },
@@ -61,6 +63,7 @@ window.PATHWAYS = [
     { id: "leipzig1989", look: "Why did no one shoot on 9 October 1989?" },
     { id: "velvet1989", look: "What made this revolution 'velvet'?" },
     { id: "tiananmen", look: "Why did non-violence not succeed in Beijing?" },
+    { id: "saffron2007", look: "Why was it so powerful when monks refused alms from soldiers?" },
     { id: "sudan2019", look: "What happens when the army survives the revolution?" }
   ],
   closing: "When does non-violent resistance succeed, and when does it fail?"
@@ -73,6 +76,7 @@ window.PATHWAYS = [
   steps: [
     { id: "tolpuddle", look: "Why were six farm labourers transported to Australia?" },
     { id: "haymarket", look: "Why is 1 May celebrated as workers' day around the world?" },
+    { id: "pullman1894", look: "Why did railway workers across America refuse to move one company's cars, and how was the strike broken?" },
     { id: "matchwomen", look: "How did unskilled women win a strike?" },
     { id: "lawrence", look: "How did workers who spoke many languages organise together?" },
     { id: "winnipeg", look: "What happens when a whole city goes on strike?" },
@@ -94,6 +98,7 @@ window.PATHWAYS = [
     { id: "chipko", look: "Why did village women hug the trees?" },
     { id: "ogoni", look: "What did the Ogoni people pay for opposing an oil company?" },
     { id: "greenbelt", look: "How did planting trees become a political act?" },
+    { id: "mabo1992", look: "How did one man's court case overturn the idea that Australia had belonged to no one?" },
     { id: "standingrock", look: "Why did Indigenous people call themselves 'water protectors'?" }
   ],
   closing: "Who should decide how land and water are used — and who usually does?"
@@ -142,6 +147,7 @@ window.PATHWAYS = [
     { id: "haiti", look: "Why is the Haitian Revolution unique in world history?" },
     { id: "germancoast", look: "How did the authorities respond, and why so harshly?" },
     { id: "bussa", look: "Why did the enslaved people of Barbados believe freedom was near?" },
+    { id: "urr1850", look: "How did enslaved people free themselves, and who helped them?" },
     { id: "martinique1848", look: "Who really ended slavery in Martinique: the government in Paris, or the enslaved themselves?" }
   ],
   closing: "Why have the actions of enslaved people often been left out of the story of abolition?"
@@ -189,6 +195,8 @@ window.PATHWAYS = [
     { id: "tupackatari", look: "What did Túpac Katari and Bartolina Sisa want, and how are they remembered?" },
     { id: "wavehill", look: "How did a strike over pay become a struggle for land?" },
     { id: "alcatraz", look: "What did the occupiers want, and how did federal policy change afterwards?" },
+    { id: "woundedknee1973", look: "Why did the occupiers choose the site of an old massacre?" },
+    { id: "landmarch1975", look: "How did a march from marae to marae change how New Zealand saw Māori land?" },
     { id: "oka", look: "Why was a golf course worth a 78-day standoff?" },
     { id: "sarayaku", look: "What did the Sarayaku win in court, and why does it matter for others?" }
   ],

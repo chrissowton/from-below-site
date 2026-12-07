@@ -91,6 +91,7 @@
       { id: "baptistwar", look: "How did an enslaved strike for wages become the largest rising in the British Caribbean?" },
       { id: "india1857", look: "Why did a mutiny by soldiers become a wider rebellion?" },
       { id: "morantbay", look: "What were the marchers asking for, and why did the governor's response cause a scandal in Britain?" },
+      { id: "champaran1917", look: "How did peasants and Gandhi challenge the indigo planters?" },
       { id: "amritsar1919", look: "Why did one massacre turn so many Indians against British rule?" },
       { id: "iraq1920", look: "Why did people with different religions and backgrounds unite against British rule?" },
       { id: "aba", look: "How did Igbo and Ibibio women use their own traditions of protest?" },
@@ -118,6 +119,7 @@
     steps: [
       { id: "cablestreet", look: "Who blocked the fascist march, and why?" },
       { id: "ringelblum1940", look: "Why was collecting and hiding documents a form of resistance?" },
+      { id: "warsawghetto1943", look: "Why did the fighters choose to resist when they knew they could not win?" },
       { id: "febstrike", look: "What made the workers of Amsterdam walk out, and what happened to them?" },
       { id: "whiterose1942", look: "What did the White Rose leaflets say, and why was spreading them so dangerous?" },
       { id: "denmark1943", look: "What made the rescue of Denmark's Jews possible?" }
@@ -141,6 +143,7 @@
     intro: "Russia's 20th century is often told through Nicholas II, Lenin and Stalin. These stories follow the workers, peasants and soldiers who marched, struck and rebelled, before and after 1917.",
     steps: [
       { id: "bloodysunday1905", look: "Why did a peaceful march to the tsar end in a massacre, and what did it start?" },
+      { id: "potemkin1905", look: "How did a complaint about rotten food turn into a mutiny?" },
       { id: "lena1912", look: "What did the Lena gold miners strike over, and why did the shootings spread unrest across Russia?" },
       { id: "womensday1917", look: "Who started the February Revolution, and why do textbooks often leave them out?" },
       { id: "kronstadt", look: "Why did sailors who had helped the Bolsheviks rise against them?" },
@@ -222,7 +225,9 @@
     intro: "Many of these movements were organised on phones, spread across borders in days and had no single leader. Their outcomes are still argued over. Read them as recent history: what do we know, how do we know it, and what might we learn as more evidence appears?",
     steps: [
       { id: "tahrir2011", look: "How did eighteen days of protest bring down a president, and what came after?" },
+      { id: "occupy2011", look: "What did 'We are the 99%' mean, and why did Occupy refuse to make demands?" },
       { id: "gezi", look: "How did a protest about trees in a park become something much bigger?" },
+      { id: "euromaidan2014", look: "How did a protest about the EU become a revolution, and what followed?" },
       { id: "standingrock", look: "Why did a pipeline bring thousands of people to North Dakota?" },
       { id: "climatestrike2018", look: "How did one student's protest become a worldwide movement?" },
       { id: "hongkong2019", look: "Why did the protesters keep going after the bill was withdrawn, and what did it cost them?" },

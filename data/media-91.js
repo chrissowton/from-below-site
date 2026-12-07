@@ -1,0 +1,13 @@
+/* Media for four city stories (2026-12-07, batch 25). Licences and descriptions checked on Wikimedia Commons. */
+Object.assign(window.MEDIA, {
+  twStreet: { f: "Semana Trágica en Barcelona.jpg", cap: "Barcelona during the Tragic Week, 28 July 1909.", by: "Enrique Castellá", lic: "Public domain" },
+  twRoundup: { f: "TragicWeekroundup.jpg", cap: "Civil Guards round up some of the thousand people arrested after the Tragic Week, 1909.", by: "Unknown photographer", lic: "Public domain" },
+  twParis: { f: "Manifestation Ferrer, 17 octobre (1909 à Paris après l'exécution de Francisco Ferrer, anarchiste espagnol) - btv1b6912519k.jpg", cap: "A demonstration in Paris on 17 October 1909, four days after Francisco Ferrer was executed.", by: "Agence Rol (Bibliothèque nationale de France)", lic: "Public domain" },
+  mdField: { f: "Photograph titled \"The Chicago Memorial Day Incident\" - NARA - 306197.jpg", cap: "'The Chicago Memorial Day Incident': police and marchers on the field outside the Republic Steel mill, 30 May 1937.", by: "Unknown photographer (US National Archives)", lic: "Public domain" },
+  mdHearing: { f: "Senate Civil Liberties Hearing. Washington, D.C., July 2. The Senate Civil Liberties Committee played to a full house today as they screened the moves of the Memorial Day Chicago riot at the LCCN2016871947.jpg", cap: "A packed Senate hearing in Washington watches the suppressed newsreel of the massacre, 2 July 1937.", by: "Harris & Ewing (Library of Congress)", lic: "Public domain" },
+  soChurch: { f: "ChurchofChristtheKing.jpg", cap: "The Church of Christ the King in Sophiatown, where Trevor Huddleston preached. It survived the demolitions.", by: "ShiningWolf", lic: "CC0", lu: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  soMural: { f: "HuddlestonMural.jpg", cap: "A mural on the wall of the Church of Christ the King, Sophiatown.", by: "Josef Langerman", lic: "CC BY-SA 4.0", lu: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  soXuma: { f: "DrXumasHouse.jpg", cap: "The house of Dr A. B. Xuma, a former ANC president, one of the few Sophiatown homes to survive.", by: "ShiningWolf", lic: "CC BY-SA 3.0", lu: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  mxCUD: { f: "DoctoresConjuntoCUD.JPG", cap: "The entrance to housing in Colonia Doctores built by the earthquake victims' coordinating committee (CUD) after 1985.", by: "Thelmadatter", lic: "Public domain" },
+  mxQuake: { f: "1985 Mexico Earthquake - Nuevo Leon building 2.jpg", cap: "The partly collapsed Nuevo León apartment building in Tlatelolco, September 1985.", by: "United States Geological Survey", lic: "Public domain" }
+});
