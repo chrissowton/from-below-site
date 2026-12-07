@@ -239,6 +239,7 @@ data/nations-6.js
 data/nations-7.js
 data/nations-8.js
 data/cities.js
+data/bigq.js
 data/echoes.js
 data/pathways.js
 data/pathways-teach.js
@@ -351,4 +352,5 @@ assets/js/fun.js
 assets/js/nations.js
 assets/js/echoes.js
 assets/js/cities.js
+assets/js/bigq.js
 assets/js/sections.js

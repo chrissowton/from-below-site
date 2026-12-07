@@ -11,14 +11,14 @@
 
   /* ---------- the sections and their parts ---------- */
   const SEC = {
-    connections: { label: "Connections", href: "#connections", parts: [["", "Overview", "#connections"], ["countries", "Countries", "#countries"], ["cities", "Cities", "#cities"], ["echoes", "Echoes", "#echoes"], ["deep", "Deep dives", "#connections/deep"], ["moments", "Moments", "#connections/moments"], ["threads", "Threads", "#connections/threads"]] },
+    connections: { label: "Connections", href: "#connections", parts: [["", "Overview", "#connections"], ["countries", "Countries", "#countries"], ["cities", "Cities", "#cities"], ["echoes", "Echoes", "#echoes"], ["big", "Big questions", "#big"], ["deep", "Deep dives", "#connections/deep"], ["moments", "Moments", "#connections/moments"], ["threads", "Threads", "#connections/threads"]] },
     learn: { label: "Learn", href: "#learn", parts: [["", "Overview", "#learn"], ["paths", "Pathways", "#learn/paths"], ["guides", "Issue guides", "#learn/guides"], ["library", "Library", "#library"], ["people", "People", "#people"], ["glossary", "Glossary", "#glossary"], ["sources", "Sources & voices", "#sources"]] },
     about: { label: "About", href: "#about", parts: [["about", "About the atlas", "#about"], ["behind", "Behind the history", "#behind"], ["method", "Our method", "#method"], ["making", "Making history", "#making"], ["official", "The official story", "#official"], ["coverage", "What's covered", "#coverage"]] }
   };
   // which section, and which part of it, each kind of page belongs to
   const WHERE = {
     connections: ["connections", a => a || ""], countries: ["connections", () => "countries"], country: ["connections", () => "countries"], cities: ["connections", () => "cities"], city: ["connections", () => "cities"],
-    echoes: ["connections", () => "echoes"], echo: ["connections", () => "echoes"], deep: ["connections", () => "deep"],
+    echoes: ["connections", () => "echoes"], echo: ["connections", () => "echoes"], big: ["connections", () => "big"], deep: ["connections", () => "deep"],
     moment: ["connections", () => "moments"], thread: ["connections", () => "threads"],
     learn: ["learn", a => a || ""], reference: ["learn", () => ""], path: ["learn", () => "paths"], teach: ["learn", () => "paths"], guide: ["learn", () => "guides"],
     library: ["learn", () => "library"], text: ["learn", () => "library"], people: ["learn", () => "people"], glossary: ["learn", () => "glossary"], sources: ["learn", () => "sources"],
@@ -57,6 +57,7 @@
         ${hubSec("countries", "countries", "Countries", `Every country's stories on one page — and for ${NAT.length} countries, a national story told from below, warts and all. ${countries} countries in all.`, `<div class="hub-minis">${natCards}</div>`, ["#countries", "All countries"])}
         ${hubSec("cities", "countries", "Radical cities", "Cities that have seen rebellion again and again — each with its stories on a timeline, a walking route, places to visit and notes for teachers.", `<div class="hub-minis">${(window.CITIES || []).map(c => { const hk = FB.cityHero ? FB.cityHero(c) : null; return `<a class="hub-mini has-ico hm-pic" href="#city/${c.id}">${hk ? `<span class="hm-photo" style="${FB.bg(hk, 500)}"></span>` : ""}${FB.cityFlag ? FB.cityFlag(c, "hm-flag") : ""}<span><small>${esc(c.country)} · ${(FB.cityStories ? FB.cityStories(c.id) : []).length} stories</small><b>${esc(c.title)}</b></span></a>`; }).join("")}</div>`, ["#cities", "All cities"])}
         ${hubSec("echoes", "echoes", "Echoes", "Stories centuries apart that rhyme — and where each echo breaks. There's a game too: guess the echo.", `<div class="hub-minis">${echCards}</div>`, ["#echoes", "All echoes and the game"])}
+        ${(window.BIGQ || []).length ? hubSec("big", "echoes", "Big questions", "The case against colonialism, racism and capitalism: six charges each, every one shown by a story — roll the die — then what defenders say and where historians disagree.", `<div class="hub-minis">${(FB.bigQs ? FB.bigQs() : []).map(q => `<a class="hub-mini has-ico hm-pic" href="#big/${q.id}"><span class="hm-photo" style="${FB.byId[q.charges[0].story] && FB.byId[q.charges[0].story].hero ? FB.bg(FB.byId[q.charges[0].story].hero, 500) : ""}"></span><span><small>Big question · six charges</small><b>${esc(q.title)}</b></span></a>`).join("")}</div>`, ["#big", "All big questions"]) : ""}
         ${hubSec("deep", "deep", "Deep dives", "Detailed maps of a single country or conflict, with many short, sourced incidents and a timeline.", rowOf("ex-deep"))}
         ${hubSec("moments", "moments", "Moments", "Years when change spread from place to place. Press play to watch each one unfold on the map.", rowOf("ex-moments"))}
         ${hubSec("threads", "threads", "Threads", "How one struggle inspired another — followed across the world.", rowOf("ex-threads"))}
@@ -108,7 +109,7 @@
     if (!doorsBox) return;
     const D = [
       { k: "stories", t: "Stories", href: "#stories", line: `${EVENTS.length} stories of people who pushed back — every one sourced and fact-checked.`, links: [["#stories", "All stories"], ["#exb-og", "Still unfolding"], ["#exb-soon", "Coming up"]] },
-      { k: "connections", t: "Connections", href: "#connections", line: "How the stories join up: by country, by wave, by thread — and across the centuries.", links: [["#countries", "Countries"], ["#cities", "Cities"], ["#echoes", "Echoes"], ["#connections/deep", "Deep dives"], ["#connections/moments", "Moments"], ["#connections/threads", "Threads"]] },
+      { k: "connections", t: "Connections", href: "#connections", line: "How the stories join up: by country, by wave, by thread — and across the centuries.", links: [["#countries", "Countries"], ["#cities", "Cities"], ["#echoes", "Echoes"], ["#big", "Big questions"], ["#connections/deep", "Deep dives"], ["#connections/moments", "Moments"], ["#connections/threads", "Threads"]] },
       { k: "learn", t: "Learn", href: "#learn", line: "Ways in for newcomers and classrooms, and everything to look up.", links: [["#learn/paths", "Pathways"], ["#teach", "For teachers"], ["#learn/guides", "Issue guides"], ["#library", "Library"], ["#people", "People"], ["#glossary", "Glossary"], ["#sources", "Sources"]] },
       { k: "about", t: "About", href: "#about", line: "Who makes this, how the facts are checked, and how history itself gets made.", links: [["#about", "About the atlas"], ["#behind", "Behind the history"], ["#method", "Our method"]] }
     ];
