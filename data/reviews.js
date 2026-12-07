@@ -643,5 +643,6 @@ window.EXTRAS = window.EXTRAS || {};
   dunnes1984: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
   plugplot1842: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
   lincoln1862: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
-  panafrican1945: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." }
+  panafrican1945: { date: "2026-12-07", note: "New story, written 7 December 2026; every date and figure checked against the cited sources when written." },
+  bilin2005: { date: "2026-12-07", note: "New story, written 7 December 2026 to be even-handed on a contested subject; every date and figure checked against the cited sources." }
 });

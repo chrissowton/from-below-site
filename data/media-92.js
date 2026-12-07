@@ -15,3 +15,8 @@ Object.assign(window.MEDIA, {
   cyPanAfPlaque: { f: "Manchester-fifth-pan-african-conference-1.jpg", cap: "The plaque remembering the Fifth Pan-African Congress, Manchester.", by: "KGGucwa", lic: "CC BY-SA 3.0" },
   cyPanAfHall: { f: "Chorlton-upon-Medlock Town Hall plaque - geograph.org.uk - 7311601.jpg", cap: "A plaque on the former Chorlton-on-Medlock Town Hall, where the congress met.", by: "Gerald England", lic: "CC BY-SA 2.0" }
 });
+Object.assign(window.MEDIA, {
+  bqBilinMarch: { f: "Bil'in demonstration 01.jpg", cap: "A Friday demonstration in Bil'in against the wall, February 2009.", by: "shimriz", lic: "CC BY 2.0" },
+  bqBilinIdf: { f: "Bil'in demonstration, February 2011.jpg", cap: "Demonstrators in Bil'in, February 2011 — a photograph released by the Israel Defense Forces.", by: "Israel Defense Forces", lic: "CC BY 2.0" },
+  bqBilinOlives: { f: "Bil'in (7).JPG", cap: "Olive trees uprooted to build the wall at Bil'in, March 2005.", by: "Mahmoud Burnat", lic: "CC BY-SA 3.0" }
+});

@@ -1040,7 +1040,7 @@ ${sec(10, more ? `<ul>${more}</ul>` : "")}
       (window.PATHWAYS || []).forEach(x => put(x.title, "Pathway", "path/" + x.id, x.teach ? "Ages " + x.teach.age : "", x.teaser + " " + (x.teach ? (x.teach.fits || "") + " " + (x.teach.words || []).join(" ") : "")));
       (window.CITIES || []).forEach(x => put(x.title, "City", "city/" + x.id, x.country, x.name + " " + x.teaser + " walk walking tour"));
       (window.BIGQ || []).forEach(x => put(x.title, "Big question", "big/" + x.id, x.short, x.teaser + " problem with critique against case " + x.charges.map(c => c.t).join(" ")));
-      put("Big questions", "Page", "big", "The case against colonialism, racism, capitalism", "problem with case against critique dice");
+      put("Big questions", "Page", "big", "The case against colonialism, racism, capitalism, communism, caste, settler colonialism and more", "problem with case against critique dice");
       put("Radical cities", "Page", "cities", "Cities, walks and places to visit", "city cities walk walks walking tour tours places visit");
       put("For teachers", "Page", "teach", "Using From Below in the classroom", "teacher teachers teaching classroom lesson lessons school GCSE A level curriculum");
       (window.THREADS || []).forEach(x => put(x.title, "Thread", "thread/" + x.id, "", x.teaser));

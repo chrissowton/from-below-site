@@ -10,3 +10,8 @@ lincoln1862: { primary: { media: "cyCottonWindow", kind: "Stained-glass window",
   about: "Made for a convalescent home for cotton workers in Southport, more than thirty years after the Cotton Famine.",
   questions: ["Why might people still want to remember the Cotton Famine in 1896?", "Who paid for this window, and how might that shape what it shows?", "What is the difference between a source made at the time and one made later to remember?"] } }
 });
+Object.assign(window.EXTRAS, {
+bilin2005: { primary: { media: "bqBilinOlives", kind: "Photograph", made: "Bil'in, 21 March 2005",
+  about: "Taken by a villager, Mahmoud Burnat, as the village's olive trees were cleared for the wall. He called it the 'Apartheid Wall'; Israel calls it a security fence.",
+  questions: ["Why might a villager choose to photograph olive trees rather than the fence itself?", "How might the person's choice of words in the caption shape how we read the photo?", "What would an Israeli army photograph of the same day show — and leave out?"] } }
+});

@@ -78,7 +78,7 @@
       return true;
     }
     FB.showPage(`<header class="pg-hero bq-hero"><div class="wrap"><div class="eyebrow">Connections</div><h1 id="s-title">Big questions</h1>
-        <p class="teaser">What exactly is wrong with colonialism, racism or capitalism? Each page sets out six charges their critics make, each one shown by a real story — then what defenders say and where historians disagree. Roll the die to start anywhere.</p></div></header>
+        <p class="teaser">What exactly is wrong with colonialism, racism, capitalism, communism — or the state itself? Each page sets out six charges their critics make, each one shown by a real story — then what defenders say and where historians disagree. Roll the die to start anywhere.</p></div></header>
       <div class="pg-body"><div class="wrap"><section class="pg-sec"><div class="bq-cards">${all.map(q => `<a class="bq-card" href="#big/${q.id}">
           <span class="bq-mini">${q.charges.slice(0, 6).map(c => `<span style="${bgs(c.story, 300)}"></span>`).join("")}</span>
           <span class="bq-cbody"><small>Six charges · ${esc(q.short)}</small><b>${esc(q.title)}</b><span>${esc(q.teaser)}</span></span></a>`).join("")}</div></section>
